@@ -1,5 +1,0 @@
-duckdb==1.5.6
-lingua-language-detector==2.2.0
-pandas
-numpy
-scikit-learn

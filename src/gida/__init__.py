@@ -1,0 +1,1 @@
+"""Akıllı Gıda Etiketi Analizi."""

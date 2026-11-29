@@ -1,8 +1,17 @@
-# Veri dosyaları Google Drive'da tutulur
+# Büyük veri dosyaları: betiklerle yeniden üretilir (python -m gida.veri)
+data/ham/
+data/ara/
+data/islenmis/
 *.parquet
 *.csv.gz
-reports/
-.ipynb_checkpoints/
+
+# Ortam ve araçlar
+.venv/
+*.egg-info/
 __pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Gizli bilgiler
 .env
-*.pdf
