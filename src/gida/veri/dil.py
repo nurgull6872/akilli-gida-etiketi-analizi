@@ -27,11 +27,14 @@ def _dedektor():
     return LanguageDetectorBuilder.from_languages(*DILLER).with_preloaded_language_models().build()
 
 
-def dil_bul(metinler: list, esik: float = ESIK) -> list[tuple[str | None, float | None]]:
+def dil_bul(
+    metinler: list, esik: float = ESIK, parca: int = 20_000
+) -> list[tuple[str | None, float | None]]:
     """Her metin için (dil_kodu, güven) döndürür. Boş metinler için (None, None).
 
     Dil kodu ISO 639-1 (tr, fr, de...) ya da güven eşiğin altındaysa `belirsiz`.
-    Bütün işlemci çekirdeklerini kullanır.
+    Bütün işlemci çekirdeklerini kullanır. Metinler parça parça işlenir; her metin için
+    14 dilin güven skoru döndüğünden hepsini birden işlemek gereksiz bellek tüketir.
     """
     sonuc: list[tuple[str | None, float | None]] = [(None, None)] * len(metinler)
     dolu = [
@@ -39,13 +42,17 @@ def dil_bul(metinler: list, esik: float = ESIK) -> list[tuple[str | None, float 
         for i, m in enumerate(metinler)
         if isinstance(m, str) and m.strip()
     ]
-    if not dolu:
-        return sonuc
-    guvenler = _dedektor().compute_language_confidence_values_in_parallel([m for _, m in dolu])
-    for (i, _), degerler in zip(dolu, guvenler, strict=True):
-        en_iyi = degerler[0]
-        kod = en_iyi.language.iso_code_639_1.name.lower()
-        sonuc[i] = (kod if en_iyi.value >= esik else "belirsiz", round(en_iyi.value, 3))
+    for bas in range(0, len(dolu), parca):
+        grup = dolu[bas : bas + parca]
+        guvenler = _dedektor().compute_language_confidence_values_in_parallel([m for _, m in grup])
+        for (i, _), degerler in zip(grup, guvenler, strict=True):
+            en_iyi = degerler[0]
+            kod = en_iyi.language.iso_code_639_1.name.lower()
+            sonuc[i] = (kod if en_iyi.value >= esik else "belirsiz", round(en_iyi.value, 3))
+        if len(dolu) > parca:
+            print(f"\r  {min(bas + parca, len(dolu)):,} / {len(dolu):,} metin", end="", flush=True)
+    if len(dolu) > parca:
+        print()
     return sonuc
 
 

@@ -18,6 +18,7 @@ import duckdb
 import pandas as pd
 
 from gida.ayarlar import AB_ULKELER, SEED
+from gida.veri.baglanti import baglanti
 
 # Ürün başına kullanılabilirlik bayrakları. Hem veri kümesinde hem keşif sorgularında aynı tanım.
 BAYRAKLAR = """
@@ -37,7 +38,7 @@ def baglan(slim: Path) -> duckdb.DuckDBPyConnection:
         tr_barkod  barkod 868/869 ile başlıyor (GS1'in Türkiye önekleri)
         ns_var     Nutri-Score a-e arasında (unknown, not-applicable ve boşlar hariç)
     """
-    con = duckdb.connect()
+    con = baglanti()
     con.sql(f"""
         CREATE OR REPLACE VIEW off AS
         SELECT *,

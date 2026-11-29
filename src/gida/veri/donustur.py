@@ -7,8 +7,9 @@ saniyeler sürer.
 
 from pathlib import Path
 
-import duckdb
 import pandas as pd
+
+from gida.veri.baglanti import baglanti
 
 # Okuma ayarları:
 # - delim='\t': dosya sekmeyle ayrılmış
@@ -78,7 +79,7 @@ def slim_hazir_mi(slim: Path) -> bool:
     """Dosya var mı ve SECILECEK listesindeki bütün sütunları içeriyor mu?"""
     if not slim.exists():
         return False
-    mevcut = set(duckdb.sql(f"DESCRIBE SELECT * FROM '{slim.as_posix()}'").df()["column_name"])
+    mevcut = set(baglanti().sql(f"DESCRIBE SELECT * FROM '{slim.as_posix()}'").df()["column_name"])
     return _gereken_sutunlar() <= mevcut
 
 
@@ -93,7 +94,7 @@ def parquete_cevir(csv: Path, slim: Path, zorla: bool = False) -> Path:
         return slim
     slim.parent.mkdir(parents=True, exist_ok=True)
     print("CSV Parquet'e çevriliyor (birkaç dakika sürebilir)...")
-    duckdb.sql(f"""
+    baglanti().sql(f"""
         COPY (
           SELECT {SECILECEK}
           FROM read_csv('{csv.as_posix()}', {CSV_OKUMA})
@@ -112,7 +113,7 @@ def sutun_doluluk(csv: Path, cikti: Path, zorla: bool = False) -> pd.DataFrame:
         return pd.read_csv(cikti)
 
     kaynak = f"read_csv('{csv.as_posix()}', {CSV_OKUMA})"
-    sutunlar = duckdb.sql(f"DESCRIBE SELECT * FROM {kaynak}").df()["column_name"].tolist()
+    sutunlar = baglanti().sql(f"DESCRIBE SELECT * FROM {kaynak}").df()["column_name"].tolist()
 
     parcalar = ['count(*) AS "n|tum"', f'count(*) FILTER (WHERE {TR_KOSULU}) AS "n|tr"']
     for c in sutunlar:
@@ -121,7 +122,7 @@ def sutun_doluluk(csv: Path, cikti: Path, zorla: bool = False) -> pd.DataFrame:
             f'count("{c}") FILTER (WHERE {TR_KOSULU}) AS "{c}|tr"',
             f'any_value("{c}") FILTER (WHERE {TR_KOSULU}) AS "{c}|ornek"',
         ]
-    satir = duckdb.sql(f"SELECT {', '.join(parcalar)} FROM {kaynak}").df().iloc[0]
+    satir = baglanti().sql(f"SELECT {', '.join(parcalar)} FROM {kaynak}").df().iloc[0]
     n_tum, n_tr = satir["n|tum"], satir["n|tr"]
 
     doluluk = pd.DataFrame(

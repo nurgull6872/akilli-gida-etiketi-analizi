@@ -90,9 +90,10 @@ def dil_ve_bolme(zorla: bool = False) -> pd.DataFrame:
 
 def hepsini_calistir(zorla: bool = False, doluluk: bool = False) -> None:
     ham_veriyi_indir()
-    if doluluk:
-        y = yollar()
-        donustur.sutun_doluluk(y.ham_csv, RAPORLAR / "sutun_doluluk.csv", zorla=zorla)
     parquete_cevir(zorla)
     veri_kumesini_olustur(zorla)
     dil_ve_bolme(zorla)
+    if doluluk:  # yalnızca keşif amaçlı; en ağır sorgu olduğu için en sonda
+        print("Sütun doluluk raporu hesaplanıyor (uzun sürebilir)...")
+        y = yollar()
+        donustur.sutun_doluluk(y.ham_csv, RAPORLAR / "sutun_doluluk.csv", zorla=zorla)
