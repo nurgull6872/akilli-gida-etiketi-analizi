@@ -1,6 +1,6 @@
 """Ham CSV dökümünü sütun bazlı Parquet'e çevirme ve sütun doluluk raporu.
 
-CSV her açılışta baştan sona taranır (211 sütun, ~9 GB açık metin). Parquet ise
+CSV her açılışta baştan sona taranır (211 sütun, ~14 GB açık metin). Parquet ise
 yalnızca istenen sütunları okur. Dönüşüm bir kez yapılır; sonraki bütün sorgular
 saniyeler sürer.
 """

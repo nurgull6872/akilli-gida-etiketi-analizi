@@ -1,0 +1,212 @@
+sutun,tum_%,tr_%,tr_ornek
+code,100.0,100.0,3760077150219
+url,100.0,100.0,https://world-en.openfoodfacts.org/product/3760077150219
+creator,100.0,100.0,eatshalal
+created_t,100.0,100.0,1527963218
+created_datetime,100.0,100.0,2018-06-02T18:13:38Z
+last_modified_t,100.0,100.0,1772536453
+last_modified_datetime,100.0,100.0,2026-03-03T11:14:13Z
+last_modified_by,97.1,96.4,new-nutrition-bot
+last_updated_t,100.0,100.0,1794921463.88345
+last_updated_datetime,100.0,100.0,2026-11-17T13:17:43Z
+product_name,93.0,78.1,Kadaif 500 GR S. V. X 20 Arev
+abbreviated_product_name,0.6,0.0,Alpro Mandeldrink Ungesüßt
+generic_name,3.9,0.9,Hazelnut & Chocolate Spread
+quantity,31.8,38.8,500 g
+packaging,7.6,2.6,"Plastique, Sachet, Frais"
+packaging_tags,7.6,2.6,"en:plastic,en:bag,en:fresh"
+packaging_en,7.6,2.6,"Plastic,bag,fresh"
+packaging_text,0.7,0.2,"1 05-PP Deckel zur Wiederverwertung,  1 21-PAP Deckel zur Wiederverwertung,  1 7"
+brands,64.2,53.3,Filo Murat
+brands_tags,64.2,53.2,xx:Filo Murat
+brands_en,64.2,53.2,Filo Murat
+categories,22.5,8.9,"Plant-based foods and beverages, Plant-based foods, Breakfasts, Spreads, Plant-b"
+categories_tags,40.1,33.3,"en:plant-based-foods-and-beverages,en:plant-based-foods,en:cereals-and-potatoes,"
+categories_en,40.1,33.3,"Plant-based foods and beverages,Plant-based foods,Cereals and potatoes,Cereals a"
+origins,1.1,0.7,(Türkei ?)
+origins_tags,3.9,2.4,en:united-kingdom
+origins_en,3.9,2.4,United Kingdom
+manufacturing_places,1.8,0.6,turquie
+manufacturing_places_tags,4.5,1.4,EMB 92002L
+labels,14.5,5.1,"Fair trade, Fairtrade International"
+labels_tags,26.6,10.3,en:green-dot
+labels_en,26.6,10.3,Green Dot
+emb_codes,1.9,0.2,TR-34-K-021625
+emb_codes_tags,4.5,0.6,fsc-c014047
+first_packaging_code_geo,0.0,0.0,None
+cities,0.0,0.0,None
+cities_tags,2.0,0.0,"saint-saviol-vienne-france,saint-saviol-vienne-france"
+purchase_places,1.1,0.5,Émirats arabes unis
+stores,4.6,0.8,zoom
+countries,67.2,53.7,Turkey
+countries_tags,99.5,99.4,"en:france,en:germany,en:turkey,en:united-kingdom"
+countries_en,99.5,99.4,"France,Germany,Turkey,United Kingdom"
+ingredients_text,27.5,17.1,"Farine de _blé_, eau, amidon de maïs, huile de tournesol, sel, conservateur : E2"
+ingredients_tags,27.5,17.0,"en:wheat-flour,en:cereal-flour,en:wheat,en:flour,en:cereal,en:water,en:corn-star"
+ingredients_analysis_tags,29.2,19.1,"en:palm-oil-free,en:vegan,en:vegetarian"
+allergens,2.7,0.5,en:E220
+allergens_en,15.9,8.4,gluten
+traces,0.8,0.4,"en:nuts,fr:dioxyde de soufre"
+traces_tags,5.0,3.5,en:soybeans
+traces_en,5.0,3.5,soybeans
+serving_size,32.6,20.0,30 g
+serving_quantity,32.2,19.6,30.0
+no_nutrition_data,0.3,0.5,on
+additives_n,27.4,16.3,1
+additives,0.0,0.0,None
+additives_tags,15.0,7.8,en:e202
+additives_en,15.0,7.8,E202 - Potassium sorbate
+nutriscore_score,29.2,16.8,14
+nutriscore_grade,98.6,95.9,d
+nova_group,24.2,11.8,3
+pnns_groups_1,98.7,96.0,Cereals and potatoes
+pnns_groups_2,98.7,96.0,Bread
+food_groups,31.2,26.5,en:bread
+food_groups_tags,31.2,26.5,"en:cereals-and-potatoes,en:bread"
+food_groups_en,31.2,26.5,"Cereals and potatoes,Bread"
+states,100.0,100.0,"en:to-be-completed, en:nutrition-facts-completed, en:ingredients-completed, en:e"
+states_tags,100.0,100.0,"en:to-be-completed,en:nutrition-facts-completed,en:ingredients-completed,en:expi"
+states_en,100.0,100.0,"To be completed,Nutrition facts completed,Ingredients completed,Expiration date "
+brand_owner,6.4,0.2,KINDER
+environmental_score_score,21.2,17.5,65
+environmental_score_grade,98.6,96.0,b
+nutrient_levels_tags,32.7,20.0,"en:fat-in-moderate-quantity,en:saturated-fat-in-low-quantity,en:sugars-in-low-qu"
+product_quantity,30.4,36.4,500
+owner,2.4,0.1,org-ferrero-france-commerciale
+data_quality_errors_tags,3.8,3.7,en:nutrition-packaging-as-sold-100g-salt-does-not-match-sodium
+unique_scans_n,37.1,43.3,1
+popularity_tags,37.0,43.3,"bottom-25-percent-scans-2019,bottom-20-percent-scans-2019,top-85-percent-scans-2"
+completeness,100.0,100.0,0.875
+last_image_t,75.4,83.8,1548942998
+last_image_datetime,75.4,83.8,2019-01-31T13:56:38Z
+main_category,40.1,33.3,en:phyllo-dough
+main_category_en,40.1,33.3,Phyllo dough
+image_url,72.8,80.6,https://images.openfoodfacts.org/images/products/376/007/715/0219/front_fr.20.40
+image_small_url,72.8,80.6,https://images.openfoodfacts.org/images/products/376/007/715/0219/front_fr.20.20
+image_ingredients_url,25.2,20.4,https://images.openfoodfacts.org/images/products/376/007/715/0219/ingredients_fr
+image_ingredients_small_url,25.2,20.4,https://images.openfoodfacts.org/images/products/376/007/715/0219/ingredients_fr
+image_nutrition_url,48.1,35.2,https://images.openfoodfacts.org/images/products/400/840/029/0126/nutrition_en.5
+image_nutrition_small_url,48.1,35.2,https://images.openfoodfacts.org/images/products/400/840/029/0126/nutrition_en.5
+energy-kj_100g,53.1,41.1,1191.306
+energy-kcal_100g,71.9,52.1,282.5619
+energy_100g,72.1,52.2,1191.306
+energy-from-fat_100g,0.0,0.0,902
+fat_100g,71.3,51.4,6.1716
+saturated-fat_100g,65.4,46.6,0.7436364
+butyric-acid_100g,2.4,0.6,0.00637
+caproic-acid_100g,2.4,0.6,0.00637
+caprylic-acid_100g,2.4,0.6,0.00637
+capric-acid_100g,2.4,0.6,0.00637
+lauric-acid_100g,2.4,0.6,0.00637
+myristic-acid_100g,2.4,0.6,0.009532
+palmitic-acid_100g,2.4,0.6,0.47147586
+stearic-acid_100g,2.4,0.6,0.19838054
+arachidic-acid_100g,0.0,0.0,None
+behenic-acid_100g,0.0,0.0,None
+lignoceric-acid_100g,0.0,0.0,None
+cerotic-acid_100g,0.0,0.0,0
+montanic-acid_100g,0.0,0.0,None
+melissic-acid_100g,0.0,0.0,None
+unsaturated-fat_100g,0.0,0.0,None
+monounsaturated-fat_100g,4.3,1.0,1.6197336
+omega-9-fat_100g,0.0,0.0,None
+polyunsaturated-fat_100g,4.2,1.0,3.483709
+omega-3-fat_100g,0.2,0.1,1.5
+omega-6-fat_100g,0.2,0.0,0
+alpha-linolenic-acid_100g,2.3,0.6,0.037693
+eicosapentaenoic-acid_100g,2.4,0.6,0.00637
+docosahexaenoic-acid_100g,2.4,0.6,0.00637
+linoleic-acid_100g,2.3,0.6,3.446136
+arachidonic-acid_100g,2.2,0.6,0.00637
+gamma-linolenic-acid_100g,0.0,0.0,None
+dihomo-gamma-linolenic-acid_100g,0.0,0.0,None
+oleic-acid_100g,2.3,0.6,1.559008
+elaidic-acid_100g,0.0,0.0,None
+gondoic-acid_100g,0.0,0.0,0.832
+mead-acid_100g,0.0,0.0,None
+erucic-acid_100g,0.0,0.0,None
+nervonic-acid_100g,0.0,0.0,None
+trans-fat_100g,10.6,2.2,0
+cholesterol_100g,16.9,3.6,0
+carbohydrates_100g,71.3,51.6,49.0565
+sugars_100g,67.0,47.7,0.93488
+added-sugars_100g,21.4,14.0,0
+sucrose_100g,5.6,1.7,0.327208
+glucose_100g,5.8,1.7,0.05843
+fructose_100g,5.8,1.7,0.05843
+galactose_100g,5.5,1.7,0
+lactose_100g,5.8,1.7,0.05843
+maltose_100g,5.6,1.7,0.607672
+maltodextrins_100g,0.0,0.0,0.0016
+psicose_100g,0.0,0.0,None
+starch_100g,6.8,2.3,43.40119
+polyols_100g,5.9,1.8,0
+erythritol_100g,0.0,0.0,None
+isomalt_100g,0.0,0.0,None
+maltitol_100g,0.0,0.0,None
+sorbitol_100g,0.0,0.0,None
+fiber_100g,38.6,25.1,4.05372
+soluble-fiber_100g,0.1,0.0,None
+polydextrose_100g,0.0,0.0,None
+insoluble-fiber_100g,0.1,0.0,None
+proteins_100g,71.4,51.5,5.671556
+casein_100g,0.0,0.0,None
+serum-proteins_100g,0.0,0.0,0.0053
+nucleotides_100g,0.0,0.0,None
+salt_100g,62.6,41.5,2.54536672
+added-salt_100g,0.0,0.0,None
+sodium_100g,62.6,41.5,1.00449395
+alcohol_100g,6.9,2.7,0
+vitamin-a_100g,10.9,2.5,0
+beta-carotene_100g,5.4,1.7,0.00000305325
+vitamin-d_100g,8.8,2.5,0.00000008281
+vitamin-e_100g,7.2,2.5,0.003481307
+vitamin-k_100g,1.4,0.6,0
+vitamin-c_100g,11.3,2.8,0.000146075
+vitamin-b1_100g,6.7,2.1,0.000151918
+vitamin-b2_100g,6.7,2.1,0.0000037263
+vitamin-pp_100g,6.3,1.8,0.000032233
+vitamin-b6_100g,6.8,2.4,0.000064776
+vitamin-b9_100g,6.3,2.0,0.00001511711
+folates_100g,0.2,0.0,0.000323333333333333
+vitamin-b12_100g,6.4,2.1,0
+biotin_100g,0.1,0.0,0.00005
+pantothenic-acid_100g,6.1,1.9,0.000280464
+silica_100g,0.0,0.0,0.0074271
+bicarbonate_100g,0.0,0.0,0.2013
+potassium_100g,12.5,3.1,0.164605136
+chloride_100g,2.3,0.6,1.589554542
+calcium_100g,16.1,4.1,0.018270521
+phosphorus_100g,7.4,2.6,0.134392305
+iron_100g,16.2,3.8,0.0013389305
+magnesium_100g,7.5,2.6,0.0433024905
+zinc_100g,7.4,2.6,0.001144292
+copper_100g,7.1,2.4,0.0001764214
+manganese_100g,7.1,2.4,0.001342291194
+fluoride_100g,0.2,0.0,0.000026
+selenium_100g,6.7,2.2,0.00000677283
+chromium_100g,0.0,0.0,None
+molybdenum_100g,0.0,0.0,None
+iodine_100g,5.7,1.7,0.00005404636
+caffeine_100g,1.5,0.6,0
+taurine_100g,0.0,0.0,None
+methylsulfonylmethane_100g,0.0,0.0,None
+hydroxymethylbutyrate_100g,0.0,0.0,None
+ph_100g,0.0,0.0,1.7
+fruits-vegetables-legumes_100g,17.3,12.5,0
+collagen-meat-protein-ratio_100g,0.0,0.0,None
+cocoa_100g,0.2,0.0,30
+chlorophyl_100g,0.0,0.0,None
+carbon-footprint_100g,0.0,0.0,0
+glycemic-index_100g,0.0,0.0,None
+water-hardness_100g,0.0,0.0,None
+choline_100g,1.4,0.6,0
+phylloquinone_100g,5.5,1.7,0.0000002548
+beta-glucan_100g,0.0,0.0,None
+inositol_100g,0.0,0.0,None
+carnitine_100g,0.0,0.0,None
+sulphate_100g,0.0,0.0,0.016724
+nitrate_100g,0.0,0.0,None
+acidity_100g,0.0,0.0,None
+carbohydrates-total_100g,0.1,0.0,27
+water_100g,5.7,1.8,29.8483577

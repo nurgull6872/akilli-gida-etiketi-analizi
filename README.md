@@ -25,8 +25,8 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 
 | | |
 |---|---|
-| **Veri** | [Open Food Facts](https://world.openfoodfacts.org/data) (~4,5 milyon ürün, ODbL lisansı) |
-| **Kapsam** | Türkiye ürünleri + eğitim ve karşılaştırma için Avrupa ürünleri havuzu (deneylerde kullanılan miktar ayarlanabilir) |
+| **Veri** | [Open Food Facts](https://world.openfoodfacts.org/data) (~4,9 milyon ürün, ODbL lisansı) |
+| **Kapsam** | 17.316 Türkiye ürünü (5.276 Türkiye etiketli + 12.040 Türk barkodlu) + eğitim ve karşılaştırma için 420.665 Avrupa ürünlük havuz (deneylerde kullanılan miktar ayarlanabilir). Sayılar 28 Kasım 2026 dökümüne göre |
 | **Birincil ölçüt** | Makro-F1 (Nutri-Score sınıfları dengesiz) |
 | **Ortam** | Python 3.12+, DuckDB, pandas, scikit-learn, lingua. Her şey yerel bilgisayarda çalışır |
 
@@ -45,7 +45,7 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 ## Şimdiye kadar yapılanlar
 
 ### 1. Büyük veriyi belleğe yüklemeden işlemek
-Open Food Facts dökümü sıkıştırılmış hâliyle ~1,2 GB, açık hâliyle ~9 GB ve 211 sütun. Bu dosyayı pandas ile belleğe yüklemek yerine **DuckDB** ile bir kez sütun bazlı **Parquet**'e çevirdim. Sonraki bütün sorgular dakikalar yerine saniyeler sürüyor. Sütun seçmeden önce 211 sütunun hepsi için doluluk oranını (tüm veri ve Türkiye ürünleri ayrı ayrı) tek taramada hesapladım.
+Open Food Facts dökümü sıkıştırılmış hâliyle ~1,5 GB, açık hâliyle ~14 GB ve 211 sütun. Bu dosyayı pandas ile belleğe yüklemek yerine **DuckDB** ile bir kez sütun bazlı **Parquet**'e çevirdim. Sonraki bütün sorgular dakikalar yerine saniyeler sürüyor. Sütun seçmeden önce 211 sütunun hepsi için doluluk oranını (tüm veri ve Türkiye ürünleri ayrı ayrı) tek taramada hesapladım.
 
 ### 2. Türkiye ürünlerini doğru bulmak
 - Ülke etiketi olarak yalnızca `en:turkey` aranınca **601 ürünün kaçtığını** fark ettim. Ülkenin uluslararası adı 2022'de değiştiği için veritabanında `en:turkiye` diye ikinci bir etiket oluşmuş.
