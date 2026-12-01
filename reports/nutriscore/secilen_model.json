@@ -1,0 +1,11 @@
+{
+  "n_ab": 0,
+  "agirlik": "yok",
+  "girdi": "ad_icindekiler",
+  "model": "logreg",
+  "ayar": {
+    "C": 1.0,
+    "class_weight": "balanced"
+  },
+  "dogrulama_tr_makro_f1": 0.5185
+}

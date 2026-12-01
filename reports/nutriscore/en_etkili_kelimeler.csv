@@ -1,0 +1,151 @@
+sinif,kaynak,ozellik,agirlik
+a,ad,bohnen,1.1047
+a,ad,pasta,0.8314
+a,ad,bulgur,0.7867
+a,ad,buğday,0.7849
+a,ad,laktozsuz yoğurt,0.7809
+a,ad,protein,0.7779
+a,ad,450,0.7744
+a,ad,suyu,0.7455
+a,ad,okra,0.7411
+a,ad,kg,0.7282
+a,ad,yulaf ezmesi,0.727
+a,ad,bezelye,0.6918
+a,ad,riz,0.6879
+a,ad,maden,0.6873
+a,ad,maden suyu,0.6873
+b,ad,süt,1.1487
+b,ad,su,1.0212
+b,ad,kefir,0.9855
+b,ad,humus,0.9503
+b,ad,tropical,0.9204
+b,ad,tea,0.9074
+b,ad,caykur,0.8977
+b,ad,couscous,0.8336
+b,ad,yogurt,0.8066
+b,ad,glutensiz,0.7774
+b,ad,nutymax,0.7645
+b,ad,pirinç,0.7086
+b,ad,medium,0.6791
+b,ad,oz,0.6776
+b,ad,zeytinyağı,0.6685
+c,ad,ayran,1.1602
+c,ad,ajvar,0.7888
+c,ad,tava,0.7491
+c,ad,pepsi,0.7392
+c,ad,fasulye,0.6628
+c,ad,hot,0.6428
+c,ad,snack,0.6414
+c,ad,melon,0.6379
+c,ad,reis,0.6096
+c,ad,meyveli yoğurt,0.5944
+c,ad,abricots,0.5801
+c,ad,kuru,0.5796
+c,ad,poivrons,0.5752
+c,ad,apple,0.5716
+c,ad,figues,0.5669
+d,ad,jam,1.0075
+d,ad,olives,0.7154
+d,ad,bar,0.7148
+d,ad,grenade,0.6477
+d,ad,raisins,0.6437
+d,ad,labne,0.6046
+d,ad,klasik,0.6023
+d,ad,sandwich,0.5603
+d,ad,meyve,0.5429
+d,ad,lays,0.5389
+d,ad,findik,0.5249
+d,ad,sauce,0.5204
+d,ad,ketchup,0.5159
+d,ad,grape,0.5101
+d,ad,beurre,0.5066
+e,ad,cake,0.7162
+e,ad,dubai,0.6899
+e,ad,sour,0.6555
+e,ad,delight,0.6333
+e,ad,candy,0.618
+e,ad,helva,0.6012
+e,ad,uludağ,0.6011
+e,ad,ruffles,0.5992
+e,ad,gong,0.5774
+e,ad,chocolate,0.5641
+e,ad,nectar,0.5466
+e,ad,turkish delight,0.5379
+e,ad,cookie,0.5371
+e,ad,papita,0.5309
+e,ad,dimes,0.4968
+a,icindekiler,durum,1.2639
+a,icindekiler,durum wheat,0.8149
+a,icindekiler,bulgur,0.6883
+a,icindekiler,lentils,0.579
+a,icindekiler,couscous,0.5721
+a,icindekiler,gluten,0.5384
+a,icindekiler,curcuma,0.5314
+a,icindekiler,spinach,0.531
+a,icindekiler,tuna,0.5285
+a,icindekiler,badem,0.5265
+a,icindekiler,peanuts 100,0.5215
+a,icindekiler,bohnen,0.5196
+a,icindekiler,yulaf ezmesi,0.511
+a,icindekiler,su,0.4936
+a,icindekiler,menthe,0.4923
+b,icindekiler,uht,0.7275
+b,icindekiler,sütü,0.6992
+b,icindekiler,tea,0.6719
+b,icindekiler,black tea,0.6421
+b,icindekiler,inek sütü,0.6206
+b,icindekiler,lactase,0.6077
+b,icindekiler,suola,0.5979
+b,icindekiler,yerfıstığı,0.584
+b,icindekiler,kichererbsen salz,0.5822
+b,icindekiler,carrot,0.5784
+b,icindekiler,natürel,0.5735
+b,icindekiler,inek,0.5706
+b,icindekiler,café,0.5591
+b,icindekiler,lactase enzyme,0.5316
+b,icindekiler,yoğurt su,0.5286
+c,icindekiler,oil,0.7283
+c,icindekiler,sunflower oil,0.7075
+c,icindekiler,hurma,0.6185
+c,icindekiler,cow,0.5952
+c,icindekiler,chia,0.5853
+c,icindekiler,milk sugar,0.5671
+c,icindekiler,fındık badem,0.5225
+c,icindekiler,fat cow,0.5073
+c,icindekiler,domates,0.5018
+c,icindekiler,orange juice,0.4979
+c,icindekiler,figues,0.4917
+c,icindekiler,cow milk,0.487
+c,icindekiler,hydrolyzed,0.48
+c,icindekiler,kichererbsen,0.465
+c,icindekiler,mısır nişastası,0.462
+d,icindekiler,yağı,0.5659
+d,icindekiler,e150,0.5493
+d,icindekiler,glucose,0.5406
+d,icindekiler,getrocknete,0.487
+d,icindekiler,cacahuète,0.4568
+d,icindekiler,pectin,0.4417
+d,icindekiler,rennet,0.4338
+d,icindekiler,in,0.4226
+d,icindekiler,rennet salt,0.4213
+d,icindekiler,de grenade,0.4155
+d,icindekiler,knoblauch,0.415
+d,icindekiler,schwefeldioxid,0.406
+d,icindekiler,suyu konsantresi,0.3889
+d,icindekiler,sirke,0.3842
+d,icindekiler,seeds,0.3841
+e,icindekiler,palm,0.7871
+e,icindekiler,price,0.6767
+e,icindekiler,de,0.676
+e,icindekiler,fat,0.5644
+e,icindekiler,sugar,0.5284
+e,icindekiler,miel,0.5254
+e,icindekiler,powder,0.462
+e,icindekiler,şeker,0.4612
+e,icindekiler,milk powder,0.4453
+e,icindekiler,aroma,0.4432
+e,icindekiler,şurubu,0.4106
+e,icindekiler,yağ,0.401
+e,icindekiler,lecithin,0.3992
+e,icindekiler,water sugar,0.399
+e,icindekiler,beef,0.3952
