@@ -1,6 +1,6 @@
 # Akıllı Gıda Etiketi Analizi
 
-> **Durum: Devam ediyor.** Veri hazırlama ve sızıntısız veri bölme aşamaları tamamlandı. Model aşamaları sırada.
+> **Durum: Devam ediyor.** Veri hattı ve Nutri-Score temel modeli tamamlandı. Dil modelleri ve alerjen çıkarımı sırada.
 
 Ambalajın arkasındaki içindekiler listesi küçük puntoyla yazılır, E-kodlu katkı maddeleri anlaşılmaz, alerjen uyarıları gözden kaçabilir. Bu projede bir ürünün içindekiler metni ve ambalaj görsellerinden yola çıkarak:
 
@@ -35,12 +35,15 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 | Dosya | İçerik |
 |---|---|
 | `src/gida/veri/` | Veri hattı: indirme, Parquet'e çevirme, veri kümesini oluşturma, dil tespiti, bölme |
-| `tests/` | Veri kümesi, bölme ve dil tespiti testleri |
+| `src/gida/model/` | Nutri-Score temel modeli, deneyler ve ölçütler |
+| `src/gida/onisleme.py` | Metin ön işleme: eğitimde ve serviste aynı fonksiyon |
+| `tests/` | Veri kümesi, bölme, dil tespiti, ön işleme, ölçüt ve model testleri |
 | `notebooks/01_veri_hazirlama.ipynb` | Veri hattının ilk yarısını çalıştırır ve veriyi keşfeder: sütun doluluğu, Türkiye etiket varyantları, eleme tablosu |
 | `notebooks/02_dil_ve_bolme.ipynb` | Dil tespiti ve bölmelerin sonuçlarını inceler: dil dağılımı, elle doğrulama, sızıntı kontrolleri |
+| `notebooks/03_nutriscore_temel_model.ipynb` | Nutri-Score deneylerinin sonuçlarını yorumlar: Avrupa verisi, model seçimi, bölme karşılaştırması, test |
 | `data/kaynak.json` | Kullanılan Open Food Facts dökümünün indirme tarihi ve SHA-256 özeti |
 | `data/dil_dogrulama_etiketli.csv` | Dil tespitini elle kontrol etmek için her gruptan 20 olmak üzere etiketlenmiş 60 örnek |
-| `reports/` | Veri hattının ürettiği özet tablolar |
+| `reports/` | Veri hattının özet tabloları; `reports/nutriscore/` altında deney sonuçları ve grafikler |
 
 ## Şimdiye kadar yapılanlar
 
@@ -65,7 +68,7 @@ Uygun Avrupa ürünlerinin hepsini alıp `ab_sira` sütunuyla sabit bir rastgele
 ### 5. Marka bazlı, sızıntısız veri bölme
 Aynı markanın ürünleri birbirine çok benziyor ("Çikolatalı Gofret" / "Fındıklı Gofret"). Bir marka hem eğitim hem test kümesine düşerse model markayı ezberleyip gerçekte olduğundan iyi görünür. Bu yüzden:
 - `StratifiedGroupKFold` ile **marka bazlı** %70 / %15 / %15 bölme yaptım: bir markanın bütün ürünleri tek bir kümede. Tabaka etiketi `grup + Nutri-Score`, yani hem Türkiye/Avrupa oranı hem sınıf dağılımı kümelerde korunuyor.
-- Karşılaştırma için bir de **rastgele bölme** oluşturdum. İki bölmedeki skor farkı, marka sızıntısının etkisini ölçecek.
+- Karşılaştırma için bir de **rastgele bölme** oluşturdum. İki bölmedeki skor farkı marka sızıntısının etkisini ölçüyor: temel modelde rastgele bölme Türkiye skorunu ~8 puan şişirdi (bkz. 8. bölüm).
 - Bölmeden sonra marka sızıntısı ve aynı ürün adının farklı kümelerde geçip geçmediği otomatik olarak kontrol ediliyor.
 - **Bilinen sınırlama:** Aynı marka farklı yazımlarla geçebiliyor (`marks-spencer`, `m-s`). Bu yüzden marka sızıntısı tamamen sıfırlanamıyor.
 
@@ -79,13 +82,32 @@ Proje ilk olarak Colab'da, dosyaları Google Drive'da tutarak başladı. Sonra h
 - Open Food Facts verisi her gün değiştiği için kullanılan dökümün tarihi ve SHA-256 özeti `data/kaynak.json` dosyasında tutuluyor.
 - Paket sürümleri `pyproject.toml` içinde sabit. Testler ve kod denetimi (ruff) her gönderimde GitHub Actions'ta çalışıyor.
 
+### 8. Nutri-Score temel modeli
+Ürün adı ve içindekiler metninden Nutri-Score'u tahmin eden ilk modeli kurdum: kelime ve harf parçası öznitelikleri (TF-IDF) üzerinde lojistik regresyon ve doğrusal SVM. Besin değerleri hiçbir zaman girdi değil; bir test bunu denetliyor. Bütün seçimleri doğrulama kümesinde yaptım, test kümesine en sonda bir kez baktım. Türkiye kümeleri küçük olduğu için (~430 ürün) skorları %95 güven aralığıyla veriyorum.
+
+| Soru | Sonuç |
+|---|---|
+| Temel model ne kadar iyi? | Türkiye test kümesinde **makro-F1 0,505** [0,449–0,551]. Tahminlerin %83'ü gerçek sınıfa en fazla bir basamak uzak. Çoğunluk sınıfı alt sınırı 0,107 |
+| Avrupa verisi Türk ürünlerinde işe yarıyor mu? | **Bu modelde hayır.** Avrupa ürünleri eklendikçe Avrupa skoru 0,32'den 0,67'ye çıkıyor ama Türkiye skoru artmıyor (yalnızca Türkiye verisiyle 0,518, 294 bin Avrupa ürünüyle 0,487). Türkiye ve Avrupa ürünlerine eşit toplam ağırlık vermek de yetmedi |
+| Ürün adı ne kadar katkı sağlıyor? | ~6 puan: yalnızca içindekilerle en iyi sonuç 0,458 |
+| Rastgele bölme skoru ne kadar şişirir? | ~8 puan: marka bazlı 0,518, rastgele 0,597 |
+
+![Avrupa verisi miktarına göre makro-F1](reports/nutriscore/ab_miktari.png)
+
+- Avrupa etiketleri çoğunlukla Fransızca/Almanca, Türk ürünlerininki Türkçe/İngilizce. Kelimelere ve harf parçalarına bakan bir model diller arasında anlam aktaramıyor. Aynı soruyu çok dilli bir dil modeliyle (ör. XLM-R) yeniden soracağım.
+- En kolay sınıflar uçlar (A %71, E %66), en zoru C (%24; çoğu D sanılıyor). Orta sınıflar besin değerlerindeki küçük farklarla ayrılıyor; içindekiler metni bunu ayırt etmeye yetmiyor.
+- Model mantıklı ipuçlarına bakıyor: A için bulgur ve mercimek, B için süt ve kefir, E için palm yağı, şeker, helva ve lokum.
+
+Ayrıntılar ve bütün tablolar: `notebooks/03_nutriscore_temel_model.ipynb`.
+
 ## Yol haritası
 
 - [x] Veri hazırlama ve veri kümesi oluşturma
 - [x] Dil tespiti ve marka bazlı bölme
 - [x] Kodun pakete taşınması, testler ve CI
+- [x] Nutri-Score temel modeli (TF-IDF + doğrusal modeller), Avrupa verisi ve bölme deneyleri
 - [ ] Keşifsel veri analizi (sınıf dağılımı, metin uzunlukları, görsel örnekleri)
-- [ ] Nutri-Score sınıflandırma: klasik ML temel modelleri ve Türkçe dil modeli (BERTurk)
+- [ ] Nutri-Score için Türkçe ve çok dilli dil modelleri (BERTurk, XLM-R)
 - [ ] Ambalaj görsellerinden OCR ile içindekiler metni çıkarma
 - [ ] Alerjen ve katkı maddesi çıkarımı
 - [ ] Büyük dil modeliyle sade Türkçe açıklama
@@ -107,5 +129,18 @@ pytest                          # testler
 Büyük veri dosyaları `data/ham`, `data/ara` ve `data/islenmis` klasörlerine yazılır ve Git'e girmez. Başka bir diske yazmak için `GIDA_VERI_DIZINI` ortam değişkenini ayarlayın. Hazır olan adımlar atlanır; baştan hesaplamak için `python -m gida.veri --zorla`.
 
 Not defterleri (**01 → 02**) aynı fonksiyonları çağırır, bu yüzden önce komutu çalıştırmak gerekmez.
+
+Nutri-Score deneyleri (sırasıyla; ayrıntılar `src/gida/model/nutriscore.py` başında):
+
+```bash
+python -m gida.model.nutriscore ab                       # Avrupa verisi miktarı
+python -m gida.model.nutriscore ab --agirlik grup_esit   # aynısı, ağırlıklı
+python -m gida.model.nutriscore secim --n-ab 0           # model ve ayar seçimi
+python -m gida.model.nutriscore avrupa                   # seçilen model + Avrupa verisi
+python -m gida.model.nutriscore bolme                    # marka bazlı / rastgele bölme
+python -m gida.model.nutriscore test                     # test kümesi, bir kez
+```
+
+Sonuçlar `reports/nutriscore/` altına yazılır; `notebooks/03_nutriscore_temel_model.ipynb` bunları okuyup yorumlar.
 
 Open Food Facts verisi her gün güncellendiği için sonuçlar indirme tarihine göre biraz değişebilir. Kullanılan sürüm `data/kaynak.json` dosyasında.

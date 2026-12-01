@@ -2,6 +2,7 @@
 data/ham/
 data/ara/
 data/islenmis/
+data/modeller/
 *.parquet
 *.csv.gz
 

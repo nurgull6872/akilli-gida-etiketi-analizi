@@ -1,0 +1,9 @@
+girdi,agirlik,model,ayar,n_egitim,n_egitim_ab,sure_sn,grup,n,dogruluk,makro_f1,pm1_dogruluk,qwk,makro_f1_alt,makro_f1_ust
+ad_icindekiler,grup_esit,logreg,"{""C"": 1.0, ""class_weight"": ""balanced""}",23189,21064,256.3,TR,434,0.523,0.4736,0.8341,0.6131,0.4196,0.5249
+ad_icindekiler,grup_esit,logreg,"{""C"": 1.0, ""class_weight"": ""balanced""}",23189,21064,256.3,TR_ulke,239,0.5063,0.4771,0.8201,0.6184,0.4068,0.5471
+ad_icindekiler,grup_esit,logreg,"{""C"": 1.0, ""class_weight"": ""balanced""}",23189,21064,256.3,TR_barkod,195,0.5436,0.4678,0.8513,0.6057,0.389,0.541
+ad_icindekiler,grup_esit,logreg,"{""C"": 1.0, ""class_weight"": ""balanced""}",23189,21064,256.3,AB,63099,0.5966,0.5819,0.8689,0.7274,,
+ad_icindekiler,grup_esit,logreg,"{""C"": 1.0, ""class_weight"": ""balanced""}",72220,70095,718.2,TR,434,0.5392,0.4883,0.8548,0.644,0.4325,0.5395
+ad_icindekiler,grup_esit,logreg,"{""C"": 1.0, ""class_weight"": ""balanced""}",72220,70095,718.2,TR_ulke,239,0.523,0.4917,0.8326,0.6318,0.4224,0.5603
+ad_icindekiler,grup_esit,logreg,"{""C"": 1.0, ""class_weight"": ""balanced""}",72220,70095,718.2,TR_barkod,195,0.559,0.4844,0.8821,0.6569,0.4064,0.5572
+ad_icindekiler,grup_esit,logreg,"{""C"": 1.0, ""class_weight"": ""balanced""}",72220,70095,718.2,AB,63099,0.6352,0.6214,0.8908,0.7673,,
