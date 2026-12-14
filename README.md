@@ -1,6 +1,6 @@
 # Akıllı Gıda Etiketi Analizi
 
-> **Durum: Devam ediyor.** Veri hattı ve Nutri-Score temel modeli tamamlandı. Dil modelleri ve alerjen çıkarımı sırada.
+> **Durum: Devam ediyor.** Veri hattı, Nutri-Score temel modeli ve keşifsel analiz tamamlandı. Dil modelleri ve alerjen çıkarımı sırada.
 
 Ambalajın arkasındaki içindekiler listesi küçük puntoyla yazılır, E-kodlu katkı maddeleri anlaşılmaz, alerjen uyarıları gözden kaçabilir. Bu projede bir ürünün içindekiler metni ve ambalaj görsellerinden yola çıkarak:
 
@@ -36,14 +36,16 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 |---|---|
 | `src/gida/veri/` | Veri hattı: indirme, Parquet'e çevirme, veri kümesini oluşturma, dil tespiti, bölme |
 | `src/gida/model/` | Nutri-Score temel modeli, deneyler ve ölçütler |
+| `src/gida/veri/kesif.py` | Keşifsel analiz yardımcıları: metin uzunlukları, alerjen ve katkı maddesi sıklıkları, görsel indirme |
 | `src/gida/onisleme.py` | Metin ön işleme: eğitimde ve serviste aynı fonksiyon |
 | `tests/` | Veri kümesi, bölme, dil tespiti, ön işleme, ölçüt ve model testleri |
 | `notebooks/01_veri_hazirlama.ipynb` | Veri hattının ilk yarısını çalıştırır ve veriyi keşfeder: sütun doluluğu, Türkiye etiket varyantları, eleme tablosu |
 | `notebooks/02_dil_ve_bolme.ipynb` | Dil tespiti ve bölmelerin sonuçlarını inceler: dil dağılımı, elle doğrulama, sızıntı kontrolleri |
 | `notebooks/03_nutriscore_temel_model.ipynb` | Nutri-Score deneylerinin sonuçlarını yorumlar: Avrupa verisi, model seçimi, bölme karşılaştırması, test |
+| `notebooks/04_kesifsel_analiz.ipynb` | Keşifsel analiz: sınıf dağılımı, metin uzunlukları, alerjenler, katkı maddeleri, görsel örnekleri |
 | `data/kaynak.json` | Kullanılan Open Food Facts dökümünün indirme tarihi ve SHA-256 özeti |
 | `data/dil_dogrulama_etiketli.csv` | Dil tespitini elle kontrol etmek için her gruptan 20 olmak üzere etiketlenmiş 60 örnek |
-| `reports/` | Veri hattının özet tabloları; `reports/nutriscore/` altında deney sonuçları ve grafikler |
+| `reports/` | Veri hattının özet tabloları; `reports/nutriscore/` altında deney sonuçları, `reports/eda/` altında keşifsel analiz tabloları ve grafikler |
 
 ## Şimdiye kadar yapılanlar
 
@@ -100,13 +102,23 @@ Proje ilk olarak Colab'da, dosyaları Google Drive'da tutarak başladı. Sonra h
 
 Ayrıntılar ve bütün tablolar: `notebooks/03_nutriscore_temel_model.ipynb`.
 
+### 9. Keşifsel veri analizi
+Modellere devam etmeden önce veriye sonraki adımların gözüyle baktım (`notebooks/04_kesifsel_analiz.ipynb`, 12 Aralık 2026 dökümü):
+
+- **Türkiye ürünleri atıştırmalık ağırlıklı.** E sınıfı Türkiye'de %37-42, Avrupa'da %26. En sık kategoriler bisküvi, şekerleme, çikolata ve lokum; bunların çoğu E sınıfında. İki havuzun ürün karışımının farklı olması, Avrupa verisinin neden yardım etmediğini kısmen açıklıyor olabilir.
+- **Metin uzunluğu güçlü bir ipucu.** Türkiye'de medyan içindekiler uzunluğu A sınıfında 4 kelime, E sınıfında 38 kelime. Dil modellerinin 512 parça sınırını aşan metin neredeyse yok; asıl zorluk metinlerin dörtte birinin 10 kelimeden kısa olması.
+- **Alerjen etiketi neredeyse yok.** Metni olan ürünlerin yalnızca %2-4'ünde alerjen bilgisi var. Alerjen çıkarımını bu etiketlerle eğitmek mümkün değil; sözlük ve kural tabanlı başlayıp elle etiketlenmiş küçük bir kümeyle değerlendireceğim.
+- **İşlenmişlik sınıfla birlikte artıyor.** Ortalama katkı maddesi sayısı A'dan E'ye 0,4'ten 2,3'e çıkıyor; palm yağı Türkiye'de E sınıfı ürünlerin %27'sinde geçiyor.
+
+![Nutri-Score sınıf dağılımı](reports/eda/sinif_orani.png)
+
 ## Yol haritası
 
 - [x] Veri hazırlama ve veri kümesi oluşturma
 - [x] Dil tespiti ve marka bazlı bölme
 - [x] Kodun pakete taşınması, testler ve CI
 - [x] Nutri-Score temel modeli (TF-IDF + doğrusal modeller), Avrupa verisi ve bölme deneyleri
-- [ ] Keşifsel veri analizi (sınıf dağılımı, metin uzunlukları, görsel örnekleri)
+- [x] Keşifsel veri analizi (sınıf dağılımı, metin uzunlukları, alerjen ve katkı maddeleri, görsel örnekleri)
 - [ ] Nutri-Score için Türkçe ve çok dilli dil modelleri (BERTurk, XLM-R)
 - [ ] Ambalaj görsellerinden OCR ile içindekiler metni çıkarma
 - [ ] Alerjen ve katkı maddesi çıkarımı
@@ -128,7 +140,7 @@ pytest                          # testler
 
 Büyük veri dosyaları `data/ham`, `data/ara` ve `data/islenmis` klasörlerine yazılır ve Git'e girmez. Başka bir diske yazmak için `GIDA_VERI_DIZINI` ortam değişkenini ayarlayın. Hazır olan adımlar atlanır; baştan hesaplamak için `python -m gida.veri --zorla`.
 
-Not defterleri (**01 → 02**) aynı fonksiyonları çağırır, bu yüzden önce komutu çalıştırmak gerekmez.
+Not defterleri (**01 → 02**, ardından **04**) aynı fonksiyonları çağırır, bu yüzden önce komutu çalıştırmak gerekmez.
 
 Nutri-Score deneyleri (sırasıyla; ayrıntılar `src/gida/model/nutriscore.py` başında):
 
