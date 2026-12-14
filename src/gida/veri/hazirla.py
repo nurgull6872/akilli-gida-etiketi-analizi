@@ -25,7 +25,12 @@ def _eskimis(cikti: Path, girdi: Path) -> bool:
 def ham_veriyi_indir() -> None:
     y = yollar()
     indir.indir(CSV_URL, y.ham_csv)
-    if not KAYNAK_BILGISI.exists():
+    if not indir.kaynak_bilgisi_guncel_mi(y.ham_csv, KAYNAK_BILGISI):
+        if KAYNAK_BILGISI.exists():
+            print(
+                f"Uyarı: {KAYNAK_BILGISI.name} başka bir dökümü anlatıyor; güncelleniyor. "
+                "reports/ altındaki sonuçlar eski dökümle üretilmiş olabilir."
+            )
         print("SHA-256 hesaplanıyor...")
         bilgi = indir.kaynak_bilgisi_yaz(y.ham_csv, CSV_URL, KAYNAK_BILGISI)
         print(f"Kaynak bilgisi yazıldı: {KAYNAK_BILGISI.name} ({bilgi['indirme_tarihi']})")

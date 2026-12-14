@@ -202,9 +202,12 @@ def calistir(
                         **s,
                     }
                 )
-            tr = next(s for s in sonuc if s["grup"] == "TR")
-            print(f"    {model_adi} {ayar}: TR makro-F1 {tr['makro_f1']:.3f} "
-                  f"[{tr['makro_f1_alt']:.3f}-{tr['makro_f1_ust']:.3f}] ({sure} sn)")  # fmt: skip
+            tr = next((s for s in sonuc if s["grup"] == "TR"), None)
+            if tr is None:  # değerlendirme kümesinde Türkiye ürünü yok
+                print(f"    {model_adi} {ayar}: Türkiye ürünü yok ({sure} sn)")
+            else:
+                print(f"    {model_adi} {ayar}: TR makro-F1 {tr['makro_f1']:.3f} "
+                      f"[{tr['makro_f1_alt']:.3f}-{tr['makro_f1_ust']:.3f}] ({sure} sn)")  # fmt: skip
     return pd.DataFrame(satirlar)
 
 
