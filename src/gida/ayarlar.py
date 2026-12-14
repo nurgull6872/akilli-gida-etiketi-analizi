@@ -9,7 +9,21 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-PROJE_KOKU = Path(__file__).resolve().parents[2]
+
+def _proje_koku() -> Path:
+    """Deponun kök klasörü (reports/ ve data/kaynak.json burada).
+
+    Paket `pip install -e` ile kurulduysa kaynak koddan bulunur. Normal kurulumda kod
+    site-packages içinde olur; o zaman `GIDA_PROJE_KOKU` ortam değişkeni ya da çalışma
+    klasörü kullanılır.
+    """
+    if "GIDA_PROJE_KOKU" in os.environ:
+        return Path(os.environ["GIDA_PROJE_KOKU"]).resolve()
+    aday = Path(__file__).resolve().parents[2]
+    return aday if (aday / "pyproject.toml").exists() else Path.cwd()
+
+
+PROJE_KOKU = _proje_koku()
 
 # Git'te duran küçük dosyalar: her zaman depodaki yerlerinde
 RAPORLAR = PROJE_KOKU / "reports"

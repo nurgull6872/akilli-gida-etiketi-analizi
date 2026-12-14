@@ -98,6 +98,25 @@ def sha256(dosya: Path) -> str:
     return ozet.hexdigest()
 
 
+def kaynak_bilgisi_guncel_mi(dosya: Path, cikti: Path) -> bool:
+    """`cikti` (kaynak.json) diskteki dökümü mü anlatıyor?
+
+    Depodan çekilen kaynak.json başka bir günün dökümüne ait olabilir. SHA-256 hesaplamak
+    yavaş olduğu için önce ucuz bilgiler karşılaştırılır: dosya boyutu ve sunucudaki tarih.
+    """
+    if not cikti.exists():
+        return False
+    kayitli = json.loads(cikti.read_text(encoding="utf-8"))
+    if kayitli.get("boyut_bayt") != dosya.stat().st_size:
+        return False
+    bilgi_yolu = _bilgi_dosyasi(dosya)
+    if bilgi_yolu.exists():
+        sunucu = json.loads(bilgi_yolu.read_text(encoding="utf-8"))
+        if sunucu.get("last_modified") != kayitli.get("sunucudaki_tarih"):
+            return False
+    return True
+
+
 def kaynak_bilgisi_yaz(dosya: Path, url: str, cikti: Path) -> dict:
     """İndirilen dökümün kimliğini (tarih, boyut, SHA-256) JSON olarak kaydeder."""
     bilgi_yolu = _bilgi_dosyasi(dosya)
