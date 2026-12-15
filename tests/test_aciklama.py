@@ -1,4 +1,6 @@
-from gida.aciklama import aciklama_olustur
+import json
+
+from gida.aciklama import SOZLUK_YOLU, aciklama_olustur, katki_bilgisi
 
 METIN = (
     "Buğday unu, şeker, yağsız süt tozu, emülgatör (soya lesitini), "
@@ -13,11 +15,12 @@ def test_bolumler():
         "İçerir: gluten (buğday), süt ve soya",
         "Eser miktarda içerebilir: sert kabuklu meyveler",
     ]
-    uygun = a.bolumler["Kimler için uygun değil"]
+    uygun = a.bolumler["Dikkat edilmesi gerekenler"]
     assert "Gluten içerdiği için glutensiz beslenenlere uygun değil." in uygun
     assert "Süt içerdiği için vegan değil." in uygun
     katki = a.bolumler["Katkı maddeleri (2)"]
-    assert katki[0] == "lesitin (E322) ve potasyum sorbat (E202)"
+    assert katki[0].startswith("Lesitin (E322): Yağ ile suyun")
+    assert katki[1].startswith("Potasyum sorbat (E202): Küf ve maya")
     assert any("EFSA" in m and "E202" in m for m in katki)
     assert a.metin.endswith(a.uyari)
 
@@ -28,9 +31,9 @@ def test_yalnizca_kesin_sonuclar():
         "Bildirimi zorunlu alerjen içermiyor görünüyor; katkı maddesi bulunmadı"
     )
     # Alerjen bulunmaması vegan ya da glutensiz olduğunu göstermez: hiçbir şey söylenmez
-    assert a.bolumler["Kimler için uygun değil"] == []
+    assert a.bolumler["Dikkat edilmesi gerekenler"] == []
     a = aciklama_olustur("Mısır unu. Eser miktarda buğday içerebilir.")
-    assert a.bolumler["Kimler için uygun değil"] == [
+    assert a.bolumler["Dikkat edilmesi gerekenler"] == [
         "Gluten bulaşma riski var; çölyak hastaları için uygun olmayabilir."
     ]
 
@@ -52,3 +55,24 @@ def test_besin_degerleri():
         "Doymuş yağ düşük: 100 g'da 1 g",
         "Şeker orta: 100 g'da 10,2 g",
     ]
+
+
+def test_bilgi_tabani_gecerli():
+    bilgi = katki_bilgisi()
+    sozluk = json.loads(SOZLUK_YOLU.read_text(encoding="utf-8"))["katkilar"]
+    assert len(bilgi) >= 60
+    for kod, r in bilgi.items():
+        assert kod in sozluk or kod == "e14xx", kod
+        assert r["aciklama"].strip().endswith("."), kod
+        assert r["vegan"] in {"", "değil", "kaynağa bağlı"}, kod
+
+
+def test_bilgi_tabani_kullanilir():
+    a = aciklama_olustur("Şeker, renklendirici (karmin), E471, E150a, E999.")
+    katki = a.bolumler["Katkı maddeleri (4)"]
+    assert katki[0].startswith("Karmin (E120): Koşinil böceklerinden")
+    assert katki[1].startswith("Yağ asitlerinin mono ve digliseritleri (E471): ")
+    assert katki[2].startswith("Sade karamel (E150a): Şekerin ısıtılmasıyla")  # alt tür → E150
+    assert katki[3] == "Diğer: quillaia extract (E999)"  # bilgi tabanında yok: yalnızca adı
+    # Hayvansal katkı varsa "kaynağa bağlı" uyarısı gereksizdir
+    assert a.bolumler["Dikkat edilmesi gerekenler"] == ["Karmin (E120) içerdiği için vegan değil."]

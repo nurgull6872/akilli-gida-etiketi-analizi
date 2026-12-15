@@ -55,6 +55,7 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 | `data/alerjen_etiketli.csv` | Alerjen çıkarımı için elle etiketlenmiş 100 Türkiye ürünü (geliştirme kümesi) |
 | `data/alerjen_etiketli_test.csv` | Elle etiketlenmiş ayrı 50 Türkiye ürünü (test kümesi, asıl ölçüt) |
 | `data/katki_etiketli.csv`, `data/katki_etiketli_test.csv` | Katkı çıkarımı için elle etiketlenmiş 50'şer Türkiye ürünü (geliştirme / test) |
+| `data/katki_aciklamalari.csv` | Açıklama için bilgi tabanı: sık görülen katkıların sade Türkçe açıklamaları, vegan bilgisi ve notlar |
 | `data/dil_dogrulama_etiketli.csv` | Dil tespitini elle kontrol etmek için her gruptan 20 olmak üzere etiketlenmiş 60 örnek |
 | `reports/` | Veri hattının özet tabloları; `reports/nutriscore/` altında deney sonuçları, `reports/eda/` altında keşifsel analiz, `reports/alerjen/` altında alerjen değerlendirme tabloları ve grafikler, `reports/katki/` altında katkı değerlendirme tabloları |
 
@@ -181,9 +182,10 @@ Ayrıntılar: `notebooks/06_katki_cikarimi.ipynb`.
 
 ### 12. Sade Türkçe açıklama (şablonla)
 
-`src/gida/aciklama.py` bir ürün için kısa bir Türkçe açıklama üretiyor: alerjenler, "kimler için uygun değil" (glutensiz, vegan), katkı maddeleri ve besin değeri. Şimdilik dil modeli kullanılmıyor; açıklamadaki her bilgi kurallardan geliyor, hiçbir şey uydurulmuyor:
+`src/gida/aciklama.py` bir ürün için kısa bir Türkçe açıklama üretiyor: alerjenler, dikkat edilmesi gerekenler (glutensiz, vegan), katkı maddeleri ve besin değeri. Şimdilik dil modeli kullanılmıyor; açıklamadaki her bilgi kurallardan geliyor, hiçbir şey uydurulmuyor:
 
 - Alerjen ve katkı maddeleri 10. ve 11. bölümdeki çıkarımdan.
+- Katkıların ne işe yaradığı `data/katki_aciklamalari.csv` bilgi tabanından. Türkiye ürünlerinde en sık görülen 60 katkı (bütün katkı geçişlerinin %82'si) ve böcekten elde edilen karmin ile şellak için elle yazılmış kısa açıklamalar; vegan açısından "değil" ya da "kaynağa bağlı" bilgisi ve gerekiyorsa not (aspartam: fenilketonüri, sülfit: astım). Bilgi E koduyla doğrudan çekiliyor; bilgi tabanında olmayan katkıların yalnızca adı yazılıyor.
 - Katkıların aşırı tüketim riski, Open Food Facts katkı sözlüğündeki EFSA değerlendirmesinden.
 - Yağ, doymuş yağ, şeker ve tuz için "düşük / orta / yüksek", Birleşik Krallık gıda ajansının (FSA) 100 g eşiklerinden.
 - Yalnızca kesin sonuçlar söyleniyor: süt bulunduysa "vegan değil" deniyor, ama alerjen bulunmaması "vegan" ya da "glutensiz" olduğu anlamına gelmediği için böyle bir şey söylenmiyor.
@@ -200,7 +202,7 @@ Alerjenler:
 - İçerir: gluten (buğday) ve süt
 - Eser miktarda içerebilir: sert kabuklu meyveler
 
-Kimler için uygun değil:
+Dikkat edilmesi gerekenler:
 - Gluten içerdiği için glutensiz beslenenlere uygun değil.
 - Süt içerdiği için vegan değil.
 ...
