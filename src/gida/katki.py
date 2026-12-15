@@ -130,12 +130,11 @@ TR_EK = {
     "e464": ["hidroksipropil metil selüloz"],
     "e466": ["selüloz gam", "karboksimetil selüloz", "sodyum karboksimetil selüloz"],
     "e471": [
-        "glyceryl monostearate",
-        "gliseril monostearat",
         "yağ asitlerinin mono ve digliseritleri", "yağ asitlerinin mono ve digliseridleri",
         "yağ asitlerinin mono ve digliseridi", "mono ve digliseritler", "mono ve digliseridler",
         "mono ve digliseritleri", "mono ve digliseridleri", "mono digliseritler",
         "monogliserit", "gliseril monostearat",
+        "glyceryl monostearate",
     ],
     "e472e": [
         "mono ve diasetil tartarik asit esterleri", "diasetil tartarik asit esterleri",
