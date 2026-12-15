@@ -69,3 +69,18 @@ def test_olcutler():
     t = olcutler(gercek, tahmin)
     assert (t.loc["mikro", "dp"], t.loc["mikro", "yp"], t.loc["mikro", "yn"]) == (2, 1, 1)
     assert t.loc["E330", "f1"] == 1.0
+
+
+def test_karamel_yalniz_renklendirici_baglaminda():
+    assert [k.kod for k in katkilari_bul("Su, renklendirici (karamel)")] == ["E150"]
+    assert [k.kod for k in katkilari_bul("Renklendirici (karamel E150d)")] == ["E150d"]
+    assert katkilari_bul("Karamel parçacıkları") == ()
+
+
+def test_kisa_kisaltmalar_ve_jelatin():
+    assert [k.kod for k in katkilari_bul("antioksidan (BHT, BHA)")] == ["E321", "E320"]
+    assert katkilari_bul("sığır jelatini, jelatin") == ()
+
+
+def test_elle_sinif_adlari_sayilmaz():
+    assert _elle_kodlar("renklendirici, karamel, stevya") == frozenset({"e150", "e960"})
