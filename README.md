@@ -1,6 +1,6 @@
 # Akıllı Gıda Etiketi Analizi
 
-> **Durum: Devam ediyor.** Veri hattı ve Nutri-Score temel modeli tamamlandı. Dil modelleri ve alerjen çıkarımı sırada.
+> **Durum: Devam ediyor.** Veri hattı, Nutri-Score temel modeli, keşifsel analiz ve alerjen çıkarımının ilk sürümü tamamlandı. Katkı maddesi çıkarımı ve dil modelleri sırada.
 
 Ambalajın arkasındaki içindekiler listesi küçük puntoyla yazılır, E-kodlu katkı maddeleri anlaşılmaz, alerjen uyarıları gözden kaçabilir. Bu projede bir ürünün içindekiler metni ve ambalaj görsellerinden yola çıkarak:
 
@@ -36,14 +36,20 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 |---|---|
 | `src/gida/veri/` | Veri hattı: indirme, Parquet'e çevirme, veri kümesini oluşturma, dil tespiti, bölme |
 | `src/gida/model/` | Nutri-Score temel modeli, deneyler ve ölçütler |
+| `src/gida/veri/kesif.py` | Keşifsel analiz yardımcıları: metin uzunlukları, alerjen ve katkı maddesi sıklıkları, görsel indirme |
+| `src/gida/alerjen.py` | Alerjen çıkarımı: 14 yasal alerjen, Türkçe / İngilizce / Fransızca / Almanca sözlük ve kurallar |
+| `src/gida/model/alerjen_degerlendir.py` | Alerjen çıkarımının Open Food Facts etiketleriyle ve elle etiketlenmiş ürünlerle değerlendirilmesi |
 | `src/gida/onisleme.py` | Metin ön işleme: eğitimde ve serviste aynı fonksiyon |
 | `tests/` | Veri kümesi, bölme, dil tespiti, ön işleme, ölçüt ve model testleri |
 | `notebooks/01_veri_hazirlama.ipynb` | Veri hattının ilk yarısını çalıştırır ve veriyi keşfeder: sütun doluluğu, Türkiye etiket varyantları, eleme tablosu |
 | `notebooks/02_dil_ve_bolme.ipynb` | Dil tespiti ve bölmelerin sonuçlarını inceler: dil dağılımı, elle doğrulama, sızıntı kontrolleri |
 | `notebooks/03_nutriscore_temel_model.ipynb` | Nutri-Score deneylerinin sonuçlarını yorumlar: Avrupa verisi, model seçimi, bölme karşılaştırması, test |
+| `notebooks/04_kesifsel_analiz.ipynb` | Keşifsel analiz: sınıf dağılımı, metin uzunlukları, alerjenler, katkı maddeleri, görsel örnekleri |
+| `notebooks/05_alerjen_cikarimi.ipynb` | Alerjen çıkarımının yöntemi, sonuçları ve hata incelemesi |
 | `data/kaynak.json` | Kullanılan Open Food Facts dökümünün indirme tarihi ve SHA-256 özeti |
+| `data/alerjen_etiketli.csv` | Alerjen çıkarımını değerlendirmek için elle etiketlenecek 100 Türkiye ürünü |
 | `data/dil_dogrulama_etiketli.csv` | Dil tespitini elle kontrol etmek için her gruptan 20 olmak üzere etiketlenmiş 60 örnek |
-| `reports/` | Veri hattının özet tabloları; `reports/nutriscore/` altında deney sonuçları ve grafikler |
+| `reports/` | Veri hattının özet tabloları; `reports/nutriscore/` altında deney sonuçları, `reports/eda/` altında keşifsel analiz, `reports/alerjen/` altında alerjen değerlendirme tabloları ve grafikler |
 
 ## Şimdiye kadar yapılanlar
 
@@ -100,16 +106,48 @@ Proje ilk olarak Colab'da, dosyaları Google Drive'da tutarak başladı. Sonra h
 
 Ayrıntılar ve bütün tablolar: `notebooks/03_nutriscore_temel_model.ipynb`.
 
+### 9. Keşifsel veri analizi
+Modellere devam etmeden önce veriye sonraki adımların gözüyle baktım (`notebooks/04_kesifsel_analiz.ipynb`, 12 Aralık 2026 dökümü):
+
+- **Türkiye ürünleri atıştırmalık ağırlıklı.** E sınıfı Türkiye'de %37-42, Avrupa'da %26. En sık kategoriler bisküvi, şekerleme, çikolata ve lokum; bunların çoğu E sınıfında. İki havuzun ürün karışımının farklı olması, Avrupa verisinin neden yardım etmediğini kısmen açıklıyor olabilir.
+- **Metin uzunluğu güçlü bir ipucu.** Türkiye'de medyan içindekiler uzunluğu A sınıfında 4 kelime, E sınıfında 38 kelime. Dil modellerinin 512 parça sınırını aşan metin neredeyse yok; asıl zorluk metinlerin dörtte birinin 10 kelimeden kısa olması.
+- **Alerjen etiketi neredeyse yok.** Metni olan ürünlerin yalnızca %2-4'ünde alerjen bilgisi var. Alerjen çıkarımını bu etiketlerle eğitmek mümkün değil; sözlük ve kural tabanlı başlayıp elle etiketlenmiş küçük bir kümeyle değerlendireceğim.
+- **İşlenmişlik sınıfla birlikte artıyor.** Ortalama katkı maddesi sayısı A'dan E'ye 0,4'ten 2,3'e çıkıyor; palm yağı Türkiye'de E sınıfı ürünlerin %27'sinde geçiyor.
+
+![Nutri-Score sınıf dağılımı](reports/eda/sinif_orani.png)
+
+### 10. Alerjen çıkarımı
+Keşifsel analiz, alerjen etiketiyle model eğitmenin mümkün olmadığını gösterdi. Bu yüzden içindekiler metninden yasal olarak bildirimi zorunlu 14 alerjeni (Türk Gıda Kodeksi Etiketleme Yönetmeliği Ek-1) bulan **sözlük ve kural tabanlı** bir çıkarım yazdım (`src/gida/alerjen.py`):
+
+- Türkçe, İngilizce, Fransızca ve Almanca. Yazım farklarına dayanıklı: `FINDIK`, `fındık`, `findik` ve `glüten`, `gluten` aynı sayılıyor.
+- Ürünün **içerdiği** alerjenler ile çapraz bulaşma uyarısındaki (**içerebilir**: "eser miktarda … içerebilir", "aynı hatta üretilmektedir") alerjenler ayrı tutuluyor.
+- Alerjen gibi görünen ama olmayanlar dışarıda: hindistan cevizi, kakao yağı, bitkisel krema, laktik asit, badem sütü (süt değil, badem). Olumsuz ifadeler ("glutensiz", "gluten içermez") sayılmıyor.
+- Her bulgu, etiketteki özgün ifadesiyle birlikte dönüyor ("Süt: peyniraltı suyu tozu"). Bu ifade uygulamada kullanıcıya gerekçe olarak gösterilecek.
+
+| Karşılaştırma (Open Food Facts etiketleriyle) | Türkiye | Avrupa |
+|---|---|---|
+| İçerir, mikro F1 | 0,73 | 0,75 |
+| İçerebilir, metninde uyarı cümlesi olan ürünlerde, mikro F1 | 0,69 | 0,92 |
+| İçindekiler metni olan Türkiye ürünleri: Open Food Facts'te alerjen bilgisi olan / çıkarımla en az bir alerjen bulunan | %2-3 / %47-59 | |
+
+- Bu sayılar doğruluk değil **uyum** ölçüyor. Uyuşmayan Türkiye ürünlerini tek tek incelediğimde, "fazla" bulunanların önemli bir kısmının aslında doğru olduğunu gördüm: metinde "Tereyağı" ya da "Pastörize Sıvı Yumurta" yazdığı hâlde Open Food Facts bu alerjeni işaretlememiş.
+- Open Food Facts'teki iz miktar bilgisinin %62'si içindekiler metninde hiç geçmiyor; ambalajın başka bir yerinden girilmiş. Bu yüzden "içerebilir" sonuçları metninde uyarı olan ürünlerde ölçülüyor.
+- **Asıl ölçüt için:** `data/alerjen_etiketli.csv` dosyasında elle etiketlenecek 100 rastgele Türkiye ürünü hazır. Dosyada çıkarımın tahminleri yok; etiketleyen kişi etkilenmesin diye.
+
+Ayrıntılar ve etiketleme kılavuzu: `notebooks/05_alerjen_cikarimi.ipynb`.
+
 ## Yol haritası
 
 - [x] Veri hazırlama ve veri kümesi oluşturma
 - [x] Dil tespiti ve marka bazlı bölme
 - [x] Kodun pakete taşınması, testler ve CI
 - [x] Nutri-Score temel modeli (TF-IDF + doğrusal modeller), Avrupa verisi ve bölme deneyleri
-- [ ] Keşifsel veri analizi (sınıf dağılımı, metin uzunlukları, görsel örnekleri)
+- [x] Keşifsel veri analizi (sınıf dağılımı, metin uzunlukları, alerjen ve katkı maddeleri, görsel örnekleri)
 - [ ] Nutri-Score için Türkçe ve çok dilli dil modelleri (BERTurk, XLM-R)
 - [ ] Ambalaj görsellerinden OCR ile içindekiler metni çıkarma
-- [ ] Alerjen ve katkı maddesi çıkarımı
+- [x] Alerjen çıkarımı (kural tabanlı) ve Open Food Facts etiketleriyle değerlendirme
+- [ ] Alerjen çıkarımının elle etiketlenmiş ürünlerle değerlendirilmesi
+- [ ] Katkı maddesi çıkarımı
 - [ ] Büyük dil modeliyle sade Türkçe açıklama
 - [ ] FastAPI servisi ve Docker
 
@@ -128,7 +166,7 @@ pytest                          # testler
 
 Büyük veri dosyaları `data/ham`, `data/ara` ve `data/islenmis` klasörlerine yazılır ve Git'e girmez. Başka bir diske yazmak için `GIDA_VERI_DIZINI` ortam değişkenini ayarlayın. Hazır olan adımlar atlanır; baştan hesaplamak için `python -m gida.veri --zorla`.
 
-Not defterleri (**01 → 02**) aynı fonksiyonları çağırır, bu yüzden önce komutu çalıştırmak gerekmez.
+Not defterleri (**01 → 02**, ardından **04**) aynı fonksiyonları çağırır, bu yüzden önce komutu çalıştırmak gerekmez.
 
 Nutri-Score deneyleri (sırasıyla; ayrıntılar `src/gida/model/nutriscore.py` başında):
 
@@ -142,5 +180,18 @@ python -m gida.model.nutriscore test                     # test kümesi, bir kez
 ```
 
 Sonuçlar `reports/nutriscore/` altına yazılır; `notebooks/03_nutriscore_temel_model.ipynb` bunları okuyup yorumlar.
+
+Alerjen çıkarımı:
+
+```bash
+python -m gida.model.alerjen_degerlendir off     # Open Food Facts etiketleriyle karşılaştırma
+python -m gida.model.alerjen_degerlendir elle    # elle etiketlenmiş ürünlerle (data/alerjen_etiketli.csv)
+```
+
+```python
+from gida.alerjen import alerjenleri_bul
+alerjenleri_bul("Buğday unu, süt tozu. Eser miktarda fındık içerebilir.")
+# Sonuc(icerir=('gluten', 'milk'), icerebilir=('nuts',), bulgular=(...))
+```
 
 Open Food Facts verisi her gün güncellendiği için sonuçlar indirme tarihine göre biraz değişebilir. Kullanılan sürüm `data/kaynak.json` dosyasında.
