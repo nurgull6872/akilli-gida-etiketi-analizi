@@ -20,6 +20,7 @@ import re
 import numpy as np
 import pandas as pd
 
+from gida.alerjen import sadelestir
 from gida.ayarlar import PROJE_KOKU, RAPORLAR, SEED
 from gida.katki import ana_kod, katkilari_bul
 from gida.veri.kesif import etiketler
@@ -140,6 +141,16 @@ def etiketleme_dosyasi_olustur(kume: str, seed: int = SEED) -> None:
     print(f"{len(secim)} ürün yazıldı: {hedef}")
 
 
+# Elle etiketlerde belli bir katkıyı göstermeyen sınıf adları: ölçümde sayılmaz
+_SINIF_ADLARI = {
+    "renklendirici", "renklendiriciler", "kabartici", "kabarticilar", "kivam arttirici",
+    "kivam artirici", "asitlik duzenleyici", "asitlik duzenleyiciler", "emulsifiye edici tuzlar",
+    "emulgator", "emulgatorler", "stabilizor", "koruyucu", "tatlandirici", "aroma verici",
+}  # fmt: skip
+# Tek başına belirsiz olup elle etiketlerde renklendirici anlamında yazılan adlar
+_ELLE_EK = {"karamel": "e150"}
+
+
 def _elle_kodlar(deger) -> frozenset:
     """'E330, E322, sitrik asit' gibi girdilerden ana kodlar (adlar da kabul edilir)."""
     if not isinstance(deger, str) or not deger.strip() or deger.strip().lower() == "yok":
@@ -148,6 +159,12 @@ def _elle_kodlar(deger) -> frozenset:
     for parca in deger.split(","):
         parca = parca.strip()
         if not parca:
+            continue
+        sade = sadelestir(parca).strip()
+        if sade in _SINIF_ADLARI:
+            continue
+        if sade in _ELLE_EK:
+            kodlar.add(_ELLE_EK[sade])
             continue
         bulunan = katkilari_bul(parca)
         if len(bulunan) != 1:

@@ -50,7 +50,7 @@ TR_EK = {
     "e150c": ["amonyak karamel", "amonyaklı karamel"],
     "e150d": ["amonyum sülfit karamel", "sülfit amonyak karamel", "amonyak sülfit karamel"],
     "e153": ["bitkisel karbon"],
-    "e160a": ["beta karoten", "karotenler", "karoten"],
+    "e160a": ["beta karoten", "karotenler", "karoten", "bitki karotenleri"],
     "e160b": ["annatto", "biksin", "norbiksin"],
     "e160c": ["paprika ekstraktı", "paprika oleoresin", "kapsantin", "kapsorubin"],
     "e160d": ["likopen"],
@@ -107,14 +107,14 @@ TR_EK = {
     "e400": ["aljinik asit"],
     "e401": ["sodyum aljinat"],
     "e406": ["agar", "agar agar"],
-    "e407": ["karragenan", "karagenan"],
+    "e407": ["karragenan", "karagenan", "karreganan"],
     "e410": ["keçiboynuzu gamı", "keçi boynuzu gamı", "keçiboynuzu zamkı", "keçiboynuzu gam"],
     "e412": ["guar gam", "guar gamı", "guar gum", "guar zamkı"],
     "e414": ["gam arabik", "arap zamkı", "akasya gamı", "akasya zamkı", "arabik gam"],
     "e415": ["ksantan gam", "ksantan gamı", "ksantan gum", "zantan gam"],
     "e417": ["tara gam", "tara gamı"],
-    "e418": ["gellan gam", "jellan gam"],
-    "e420": ["sorbitol", "sorbitol şurubu"],
+    "e418": ["gellan gam", "jellan gam", "jellan gamı", "jellan zamkı", "gellan zamkı"],
+    "e420": ["sorbitol", "sorbitol şurubu", "sorbitoller"],
     "e421": ["mannitol"],
     "e422": ["gliserol", "gliserin"],
     "e440": ["pektin", "pektinler", "amide pektin", "amidlenmiş pektin"],
@@ -130,6 +130,8 @@ TR_EK = {
     "e464": ["hidroksipropil metil selüloz"],
     "e466": ["selüloz gam", "karboksimetil selüloz", "sodyum karboksimetil selüloz"],
     "e471": [
+        "glyceryl monostearate",
+        "gliseril monostearat",
         "yağ asitlerinin mono ve digliseritleri", "yağ asitlerinin mono ve digliseridleri",
         "yağ asitlerinin mono ve digliseridi", "mono ve digliseritler", "mono ve digliseridler",
         "mono ve digliseritleri", "mono ve digliseridleri", "mono digliseritler",
@@ -166,7 +168,13 @@ TR_EK = {
     "e621": ["monosodyum glutamat"],
     "e627": ["disodyum guanilat"],
     "e631": ["disodyum inosinat"],
-    "e635": ["disodyum 5' ribonükleotitler", "disodyum ribonükleotitler", "disodyum 5 ribonükleotitler"],
+    "e635": [
+        "disodyum 5' ribonükleotitler",
+        "disodyum ribonükleotitler",
+        "disodyum 5 ribonükleotitler",
+        "disodyum 5'-ribonükleotit",
+        "disodyum ribonükleotit",
+    ],
     "e901": ["balmumu", "bal mumu"],
     "e903": ["karnauba mumu"],
     "e904": ["şellak"],
@@ -176,14 +184,17 @@ TR_EK = {
     "e952": ["sodyum siklamat", "siklamat", "siklamik asit"],
     "e954": ["sakkarin", "sodyum sakkarin"],
     "e955": ["sukraloz"],
-    "e960": ["steviol glikozitler", "steviol glikozitleri", "steviol glikozit"],
-    "e965": ["maltitol", "maltitol şurubu"],
+    "e960": ["steviol glikozitler", "steviol glikozitleri", "steviol glikozit", "stevya", "stevia"],
+    "e965": ["maltitol", "maltitol şurubu", "maltitoller"],
     "e967": ["ksilitol"],
     "e968": ["eritritol"],
     "e1404": ["okside nişasta"],
     "e1412": ["di-nişasta fosfat", "dinişasta fosfat"],
     "e1414": ["asetillenmiş di-nişasta fosfat", "asetillenmiş dinişasta fosfat"],
     "e1420": ["asetillenmiş nişasta"],
+    "e511": ["magnezyum klorür"],
+    "e343": ["dibazik magnezyum fosfat", "magnezyum fosfat"],
+    "e442": ["amonyum fosfatitler", "amonyum fosfatit"],
     "e1422": ["asetillenmiş di-nişasta adipat", "asetillenmiş dinişasta adipat"],
     "e1442": ["hidroksipropil di-nişasta fosfat", "hidroksipropil dinişasta fosfat"],
     "e1520": ["propilen glikol", "1,2-propandiol"],
@@ -204,6 +215,15 @@ SINIF_TR = {
 
 # Belirsiz ya da çok genel olduğu için ad olarak eşleştirilmeyenler (E-kodu yazılıysa sayılır)
 _BELIRSIZ = {
+    # Jelatin AB'de katkı maddesi değil, gıda bileşenidir (E428 numarası yalnızca bazı ülkelerde)
+    "gelatine",
+    "gelatin",
+    "jelatin",
+    "gélatine",
+    "speisegelatine",
+    "gelatinpulver",
+    "gelatinieren",
+    "gélatine alimentaire",
     "caramel",
     "karamel",
     "citrate",
@@ -291,6 +311,15 @@ def _sozluk() -> dict[str, dict]:
     return ana
 
 
+# 4 harften kısa olup yine de güvenle aranabilen kısaltmalar
+_KISA_ADLAR = {"bht", "bha"}
+
+# "Renklendirici (karamel)": tek başına belirsiz olan "karamel" bu bağlamda E150'dir
+_KARAMEL_RENK = re.compile(
+    r"\b(?:renklendirici\w*|renk verici\w*|colou?r\w*|farbstoff\w*|colorant\w*)\W{1,3}(karamel|caramel)\b"
+)
+
+
 @cache
 def _ad_kalibi() -> tuple[re.Pattern, dict[str, str]]:
     """Bütün adlar için tek bir düzenli ifade (uzun adlar önce) ve ad → ana kod."""
@@ -299,7 +328,11 @@ def _ad_kalibi() -> tuple[re.Pattern, dict[str, str]]:
     for a, hedef in _sozluk().items():
         for ad in hedef["adlar"]:
             s = _sadele(ad)
-            if len(s) < 4 or s in belirsiz or re.fullmatch(r"e ?\d+.*", s):
+            if (
+                (len(s) < 4 and s not in _KISA_ADLAR)
+                or s in belirsiz
+                or re.fullmatch(r"e ?\d+.*", s)
+            ):
                 continue
             ad_kod.setdefault(s, set()).add(a)
     # Birden fazla katkı maddesine karşılık gelen adlar belirsizdir, kullanılmaz
@@ -335,6 +368,10 @@ def katkilari_bul(metin) -> tuple[Katki, ...]:
         onceki = bulunan.get(a)
         if onceki is None or sade[onceki[0]] == "e":
             bulunan[a] = (m.start(), m.end(), min(m.start(), onceki[2]) if onceki else m.start())
+
+    if not any(a.startswith("e150") for a in bulunan):
+        for m in _KARAMEL_RENK.finditer(sade):
+            bulunan.setdefault("e150", (m.start(1), m.end(1), m.start(1)))
 
     sonuc = []
     for a, (bas, son, _) in sorted(bulunan.items(), key=lambda x: x[1][2]):

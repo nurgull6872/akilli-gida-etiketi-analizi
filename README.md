@@ -49,12 +49,13 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 | `notebooks/03_nutriscore_temel_model.ipynb` | Nutri-Score deneylerinin sonuçlarını yorumlar: Avrupa verisi, model seçimi, bölme karşılaştırması, test |
 | `notebooks/04_kesifsel_analiz.ipynb` | Keşifsel analiz: sınıf dağılımı, metin uzunlukları, alerjenler, katkı maddeleri, görsel örnekleri |
 | `notebooks/05_alerjen_cikarimi.ipynb` | Alerjen çıkarımının yöntemi, sonuçları ve hata incelemesi |
+| `notebooks/06_katki_cikarimi.ipynb` | Katkı maddesi çıkarımının yöntemi, sonuçları ve hata incelemesi |
 | `data/kaynak.json` | Kullanılan Open Food Facts dökümünün indirme tarihi ve SHA-256 özeti |
 | `data/alerjen_etiketli.csv` | Alerjen çıkarımı için elle etiketlenmiş 100 Türkiye ürünü (geliştirme kümesi) |
 | `data/alerjen_etiketli_test.csv` | Elle etiketlenmiş ayrı 50 Türkiye ürünü (test kümesi, asıl ölçüt) |
-| `data/katki_etiketli.csv`, `data/katki_etiketli_test.csv` | Katkı çıkarımı için elle etiketlenecek 50'şer Türkiye ürünü (geliştirme / test) |
+| `data/katki_etiketli.csv`, `data/katki_etiketli_test.csv` | Katkı çıkarımı için elle etiketlenmiş 50'şer Türkiye ürünü (geliştirme / test) |
 | `data/dil_dogrulama_etiketli.csv` | Dil tespitini elle kontrol etmek için her gruptan 20 olmak üzere etiketlenmiş 60 örnek |
-| `reports/` | Veri hattının özet tabloları; `reports/nutriscore/` altında deney sonuçları, `reports/eda/` altında keşifsel analiz, `reports/alerjen/` altında alerjen değerlendirme tabloları ve grafikler |
+| `reports/` | Veri hattının özet tabloları; `reports/nutriscore/` altında deney sonuçları, `reports/eda/` altında keşifsel analiz, `reports/alerjen/` altında alerjen değerlendirme tabloları ve grafikler, `reports/katki/` altında katkı değerlendirme tabloları |
 
 ## Şimdiye kadar yapılanlar
 
@@ -165,15 +166,17 @@ Ayrıntılar ve etiketleme kılavuzu: `notebooks/05_alerjen_cikarimi.ipynb`.
 
 İçindekiler metnindeki katkı maddeleri kural tabanlı bulunuyor: "E330" gibi kodlar ve "sitrik asit", "soya lesitini" gibi adlar. Ad sözlüğü Open Food Facts katkı sözlüğünden sabit bir sürümle üretiliyor; üstüne Türkçe etiketlerde sık görülen adlar elle ekleniyor. Birden fazla katkıya karşılık gelebilen belirsiz adlar kullanılmıyor.
 
-Open Food Facts etiketleriyle uyum (Türkiye ürünlerinin hepsi + Avrupa havuzunun ilk 50 bin ürünü):
-
 | Ölçüt | Türkiye | Avrupa |
 |---|---|---|
-| Mikro F1 | 0,81 | 0,89 |
-| Duyarlılık | 0,93 | 0,87 |
-| Kesinlik | 0,72 | 0,92 |
+| Open Food Facts ile uyum, mikro F1 (Türkiye ürünlerinin hepsi + Avrupa havuzunun ilk 50 bin ürünü) | 0,81 | 0,89 |
+| Elle etiketlenmiş geliştirme kümesi (50 ürün, kurallar buna göre düzeltildi), mikro F1 | 0,96 | |
+| Elle etiketlenmiş test kümesi (50 ürün, asıl ölçüt), mikro F1 | **0,98** (kesinlik 0,97, duyarlılık 0,98) | |
 
-Türkiye'deki düşük kesinliğin önemli kısmı Open Food Facts etiketlerinin eksikliğinden geliyor (metinde yazan lesitin, renklendirici gibi katkılar işaretlenmemiş). Asıl ölçüt elle etiketlenmiş kümeler olacak.
+- Türkiye'de Open Food Facts ile uyumun düşük olmasının nedeni çoğunlukla Open Food Facts etiketlerinin eksikliği: metinde yazan lesitin, renklendirici gibi katkılar işaretlenmemiş.
+- Elle etiketlerde yalnızca sınıf adıyla yazılanlar ("renklendirici", "kabartıcılar") belli bir katkıyı göstermediği için sayılmıyor.
+- Test kümesinde görülen iki kural hatası ("laktik asit bakterisi" → E270, "yağ asitlerinin mono ve digliseritleri" → ayrıca E570) bilerek düzeltilmedi.
+
+Ayrıntılar: `notebooks/06_katki_cikarimi.ipynb`.
 
 ## Yol haritası
 
@@ -188,7 +191,7 @@ Türkiye'deki düşük kesinliğin önemli kısmı Open Food Facts etiketlerinin
 - [x] Alerjen çıkarımının elle etiketlenmiş 100 ürünle değerlendirilmesi ve geliştirilmesi
 - [x] Alerjen çıkarımının ayrı test kümesiyle (50 ürün) değerlendirilmesi
 - [x] Katkı maddesi çıkarımı (kural tabanlı) ve Open Food Facts etiketleriyle değerlendirme
-- [ ] Katkı çıkarımının elle etiketlenmiş ürünlerle değerlendirilmesi
+- [x] Katkı çıkarımının elle etiketlenmiş ürünlerle (50 geliştirme + 50 test) değerlendirilmesi
 - [ ] Büyük dil modeliyle sade Türkçe açıklama
 - [ ] FastAPI servisi ve Docker
 
