@@ -39,6 +39,9 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 | `src/gida/veri/kesif.py` | Keşifsel analiz yardımcıları: metin uzunlukları, alerjen ve katkı maddesi sıklıkları, görsel indirme |
 | `src/gida/alerjen.py` | Alerjen çıkarımı: 14 yasal alerjen, Türkçe / İngilizce / Fransızca / Almanca sözlük ve kurallar |
 | `src/gida/model/alerjen_degerlendir.py` | Alerjen çıkarımının Open Food Facts etiketleriyle ve elle etiketlenmiş ürünlerle değerlendirilmesi |
+| `src/gida/katki.py` | Katkı maddesi çıkarımı: E kodları ve Türkçe / İngilizce adlar (Open Food Facts katkı sözlüğü + Türkçe ek) |
+| `src/gida/veri/katki_sozlugu.py` | Katkı sözlüğünü (`data/katki_sozlugu.json`) sabit bir Open Food Facts sürümünden üretir |
+| `src/gida/model/katki_degerlendir.py` | Katkı çıkarımının Open Food Facts etiketleriyle ve elle etiketlenmiş ürünlerle değerlendirilmesi |
 | `src/gida/onisleme.py` | Metin ön işleme: eğitimde ve serviste aynı fonksiyon |
 | `tests/` | Veri kümesi, bölme, dil tespiti, ön işleme, ölçüt ve model testleri |
 | `notebooks/01_veri_hazirlama.ipynb` | Veri hattının ilk yarısını çalıştırır ve veriyi keşfeder: sütun doluluğu, Türkiye etiket varyantları, eleme tablosu |
@@ -49,6 +52,7 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 | `data/kaynak.json` | Kullanılan Open Food Facts dökümünün indirme tarihi ve SHA-256 özeti |
 | `data/alerjen_etiketli.csv` | Alerjen çıkarımı için elle etiketlenmiş 100 Türkiye ürünü (geliştirme kümesi) |
 | `data/alerjen_etiketli_test.csv` | Elle etiketlenmiş ayrı 50 Türkiye ürünü (test kümesi, asıl ölçüt) |
+| `data/katki_etiketli.csv`, `data/katki_etiketli_test.csv` | Katkı çıkarımı için elle etiketlenecek 50'şer Türkiye ürünü (geliştirme / test) |
 | `data/dil_dogrulama_etiketli.csv` | Dil tespitini elle kontrol etmek için her gruptan 20 olmak üzere etiketlenmiş 60 örnek |
 | `reports/` | Veri hattının özet tabloları; `reports/nutriscore/` altında deney sonuçları, `reports/eda/` altında keşifsel analiz, `reports/alerjen/` altında alerjen değerlendirme tabloları ve grafikler |
 
@@ -157,6 +161,20 @@ Hatalar çoğunlukla fazladan bulunan alerjenler: OCR ile bozulmuş kelimeler ("
 
 Ayrıntılar ve etiketleme kılavuzu: `notebooks/05_alerjen_cikarimi.ipynb`.
 
+### 11. Katkı maddesi çıkarımı
+
+İçindekiler metnindeki katkı maddeleri kural tabanlı bulunuyor: "E330" gibi kodlar ve "sitrik asit", "soya lesitini" gibi adlar. Ad sözlüğü Open Food Facts katkı sözlüğünden sabit bir sürümle üretiliyor; üstüne Türkçe etiketlerde sık görülen adlar elle ekleniyor. Birden fazla katkıya karşılık gelebilen belirsiz adlar kullanılmıyor.
+
+Open Food Facts etiketleriyle uyum (Türkiye ürünlerinin hepsi + Avrupa havuzunun ilk 50 bin ürünü):
+
+| Ölçüt | Türkiye | Avrupa |
+|---|---|---|
+| Mikro F1 | 0,81 | 0,89 |
+| Duyarlılık | 0,93 | 0,87 |
+| Kesinlik | 0,72 | 0,92 |
+
+Türkiye'deki düşük kesinliğin önemli kısmı Open Food Facts etiketlerinin eksikliğinden geliyor (metinde yazan lesitin, renklendirici gibi katkılar işaretlenmemiş). Asıl ölçüt elle etiketlenmiş kümeler olacak.
+
 ## Yol haritası
 
 - [x] Veri hazırlama ve veri kümesi oluşturma
@@ -169,7 +187,8 @@ Ayrıntılar ve etiketleme kılavuzu: `notebooks/05_alerjen_cikarimi.ipynb`.
 - [x] Alerjen çıkarımı (kural tabanlı) ve Open Food Facts etiketleriyle değerlendirme
 - [x] Alerjen çıkarımının elle etiketlenmiş 100 ürünle değerlendirilmesi ve geliştirilmesi
 - [x] Alerjen çıkarımının ayrı test kümesiyle (50 ürün) değerlendirilmesi
-- [ ] Katkı maddesi çıkarımı
+- [x] Katkı maddesi çıkarımı (kural tabanlı) ve Open Food Facts etiketleriyle değerlendirme
+- [ ] Katkı çıkarımının elle etiketlenmiş ürünlerle değerlendirilmesi
 - [ ] Büyük dil modeliyle sade Türkçe açıklama
 - [ ] FastAPI servisi ve Docker
 
