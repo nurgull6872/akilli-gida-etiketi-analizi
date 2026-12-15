@@ -6,13 +6,14 @@
              kendi otomatik çıkarımından geliyor, kısmen kullanıcılar giriyor ve eksik ya da
              hatalı olabiliyor. Bu yüzden sonuç "doğruluk" değil, "uyum" olarak okunmalı.
              Hata örnekleri, kuralları geliştirmek için ayrıca kaydedilir.
-    elle     `data/alerjen_etiketli.csv` içindeki elle etiketlenmiş Türkiye ürünleriyle.
+    elle     `data/alerjen_etiketli*.csv` içindeki elle etiketlenmiş Türkiye ürünleriyle.
              Asıl ölçüt bu. Dosyadaki `icerir` ve `icerebilir` sütunları doldurulduktan sonra
              çalıştırılır (bkz. etiketleme_dosyasi_olustur).
 
     python -m gida.model.alerjen_degerlendir off
-    python -m gida.model.alerjen_degerlendir etiketleme-dosyasi   # bir kez
-    python -m gida.model.alerjen_degerlendir elle
+    python -m gida.model.alerjen_degerlendir etiketleme-dosyasi --kume test   # bir kez
+    python -m gida.model.alerjen_degerlendir elle --kume gelistirme
+    python -m gida.model.alerjen_degerlendir elle --kume test
 """
 
 import argparse
@@ -26,7 +27,15 @@ from gida.veri.kesif import etiketler
 from gida.veri.yukle import veri_kumesi
 
 RAPOR = RAPORLAR / "alerjen"
-ETIKETLI = PROJE_KOKU / "data" / "alerjen_etiketli.csv"
+# İki elle etiketlenmiş küme:
+#   gelistirme  İlk 100 ürün. Hataları incelenip sözlük buna bakılarak geliştirildi; bu yüzden
+#               buradaki skor gerçekte olduğundan iyi görünür.
+#   test        Ayrı 50 ürün. Sözlük geliştirilirken hiç bakılmaz; asıl ölçüt budur.
+ETIKETLI = {
+    "gelistirme": PROJE_KOKU / "data" / "alerjen_etiketli.csv",
+    "test": PROJE_KOKU / "data" / "alerjen_etiketli_test.csv",
+}
+KUME_BOYUTU = {"gelistirme": 100, "test": 50}
 
 # Elle etiketlemede kullanılan kısa Türkçe adlar → Open Food Facts adları
 KISA_AD = {
@@ -142,20 +151,25 @@ def degerlendir_off() -> dict[str, pd.DataFrame]:
     return sonuc
 
 
-def etiketleme_dosyasi_olustur(n: int = 100, seed: int = SEED) -> None:
-    """Elle etiketlenecek Türkiye ürünlerini seçer ve `data/alerjen_etiketli.csv` yazar.
+def etiketleme_dosyasi_olustur(kume: str, seed: int = SEED) -> None:
+    """Elle etiketlenecek Türkiye ürünlerini seçer ve `ETIKETLI[kume]` dosyasına yazar.
 
     Türkçe içindekiler metni olan ürünlerden rastgele seçilir. Tahminler dosyaya
     YAZILMAZ: etiketleyen kişi modelin cevabını görüp ondan etkilenmesin.
     """
-    if ETIKETLI.exists():
-        raise FileExistsError(f"{ETIKETLI} zaten var; elle girilmiş etiketler silinmesin.")
+    hedef = ETIKETLI[kume]
+    if hedef.exists():
+        raise FileExistsError(f"{hedef} zaten var; elle girilmiş etiketler silinmesin.")
     df = veri_kumesi(sutunlar=["code", "grup", "ic_dil", "ingredients_text"])
     aday = df[(df.grup != "AB") & (df.ic_dil == "tr") & df.ingredients_text.notna()]
-    secim = aday.sample(n, random_state=seed).sort_values("code")
+    # Diğer kümelerdeki ürünler seçilmez: kümeler çakışmasın
+    for yol in ETIKETLI.values():
+        if yol.exists():
+            aday = aday[~aday.code.isin(pd.read_csv(yol, dtype={"code": str}).code)]
+    secim = aday.sample(KUME_BOYUTU[kume], random_state=seed).sort_values("code")
     secim = secim[["code", "grup", "ingredients_text"]].assign(kontrol="", icerir="", icerebilir="")
-    secim.to_csv(ETIKETLI, index=False)
-    print(f"{len(secim)} ürün yazıldı: {ETIKETLI}")
+    secim.to_csv(hedef, index=False)
+    print(f"{len(secim)} ürün yazıldı: {hedef}")
 
 
 def _kisa_adlar(deger) -> frozenset:
@@ -168,7 +182,7 @@ def _kisa_adlar(deger) -> frozenset:
     return frozenset(KISA_AD[a] for a in adlar)
 
 
-def degerlendir_elle() -> dict[str, pd.DataFrame]:
+def degerlendir_elle(kume: str) -> dict[str, pd.DataFrame]:
     """Elle etiketlenmiş Türkiye ürünlerinde ölçütler.
 
     `icerir` ve `icerebilir` sütunlarına virgülle ayrılmış kısa adlar yazılır
@@ -176,10 +190,11 @@ def degerlendir_elle() -> dict[str, pd.DataFrame]:
     Boş satır "alerjen yok" ile "henüz bakılmadı"yı ayırt edemediği için, bakılan her
     satırın `kontrol` sütununa `x` yazılır; yalnızca bu satırlar değerlendirilir.
     """
-    elle = pd.read_csv(ETIKETLI, dtype={"code": str}, keep_default_na=False)
+    yol = ETIKETLI[kume]
+    elle = pd.read_csv(yol, dtype={"code": str}, keep_default_na=False)
     elle = elle[elle.kontrol.str.strip().str.lower() == "x"].reset_index(drop=True)
     if elle.empty:
-        raise ValueError(f"{ETIKETLI.name} içinde kontrol sütunu 'x' olan satır yok.")
+        raise ValueError(f"{yol.name} içinde kontrol sütunu 'x' olan satır yok.")
     print(f"Etiketlenmiş ürün: {len(elle)}")
     gercek_icerir = elle.icerir.map(_kisa_adlar)
     gercek_iz = elle.icerebilir.map(_kisa_adlar)
@@ -190,14 +205,14 @@ def degerlendir_elle() -> dict[str, pd.DataFrame]:
     }
     RAPOR.mkdir(parents=True, exist_ok=True)
     for ad, tablo in sonuc.items():
-        tablo.to_csv(RAPOR / f"elle_{ad}.csv")
+        tablo.to_csv(RAPOR / f"elle_{kume}_{ad}.csv")
     hatalar = elle.assign(
         eksik=[sorted(g - t) for g, t in zip(gercek_icerir, tahmin.tahmin_icerir, strict=True)],
         fazla=[sorted(t - g) for g, t in zip(gercek_icerir, tahmin.tahmin_icerir, strict=True)],
         gerekce=tahmin.gerekce,
     )
     hatalar = hatalar[(hatalar.eksik.str.len() > 0) | (hatalar.fazla.str.len() > 0)]
-    hatalar.to_csv(RAPOR / "elle_hatalar.csv", index=False)
+    hatalar.to_csv(RAPOR / f"elle_{kume}_hatalar.csv", index=False)
     sonuc["hatalar"] = hatalar
     return sonuc
 
@@ -205,15 +220,19 @@ def degerlendir_elle() -> dict[str, pd.DataFrame]:
 def main() -> None:
     ayristirici = argparse.ArgumentParser(prog="python -m gida.model.alerjen_degerlendir")
     ayristirici.add_argument("adim", choices=["off", "etiketleme-dosyasi", "elle"])
-    adim = ayristirici.parse_args().adim
+    ayristirici.add_argument(
+        "--kume", choices=list(ETIKETLI), default="gelistirme", help="elle etiketlenmiş küme"
+    )
+    argumanlar = ayristirici.parse_args()
+    adim, kume = argumanlar.adim, argumanlar.kume
     if adim == "off":
         for ad, tablo in degerlendir_off().items():
             if ad != "tr_uyusmayanlar":
                 print(f"\n{ad}\n{tablo.loc[['mikro', 'makro'], ['kesinlik', 'duyarlilik', 'f1']]}")
     elif adim == "etiketleme-dosyasi":
-        etiketleme_dosyasi_olustur()
+        etiketleme_dosyasi_olustur(kume)
     else:
-        for ad, tablo in degerlendir_elle().items():
+        for ad, tablo in degerlendir_elle(kume).items():
             if ad != "hatalar":
                 print(f"\n{ad}\n{tablo}")
 

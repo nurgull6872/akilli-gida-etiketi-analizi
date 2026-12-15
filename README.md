@@ -47,7 +47,8 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 | `notebooks/04_kesifsel_analiz.ipynb` | Keşifsel analiz: sınıf dağılımı, metin uzunlukları, alerjenler, katkı maddeleri, görsel örnekleri |
 | `notebooks/05_alerjen_cikarimi.ipynb` | Alerjen çıkarımının yöntemi, sonuçları ve hata incelemesi |
 | `data/kaynak.json` | Kullanılan Open Food Facts dökümünün indirme tarihi ve SHA-256 özeti |
-| `data/alerjen_etiketli.csv` | Alerjen çıkarımını değerlendirmek için elle etiketlenecek 100 Türkiye ürünü |
+| `data/alerjen_etiketli.csv` | Alerjen çıkarımı için elle etiketlenmiş 100 Türkiye ürünü (geliştirme kümesi) |
+| `data/alerjen_etiketli_test.csv` | Elle etiketlenecek ayrı 50 Türkiye ürünü (test kümesi, asıl ölçüt) |
 | `data/dil_dogrulama_etiketli.csv` | Dil tespitini elle kontrol etmek için her gruptan 20 olmak üzere etiketlenmiş 60 örnek |
 | `reports/` | Veri hattının özet tabloları; `reports/nutriscore/` altında deney sonuçları, `reports/eda/` altında keşifsel analiz, `reports/alerjen/` altında alerjen değerlendirme tabloları ve grafikler |
 
@@ -124,15 +125,26 @@ Keşifsel analiz, alerjen etiketiyle model eğitmenin mümkün olmadığını g�
 - Alerjen gibi görünen ama olmayanlar dışarıda: hindistan cevizi, kakao yağı, bitkisel krema, laktik asit, badem sütü (süt değil, badem). Olumsuz ifadeler ("glutensiz", "gluten içermez") sayılmıyor.
 - Her bulgu, etiketteki özgün ifadesiyle birlikte dönüyor ("Süt: peyniraltı suyu tozu"). Bu ifade uygulamada kullanıcıya gerekçe olarak gösterilecek.
 
-| Karşılaştırma (Open Food Facts etiketleriyle) | Türkiye | Avrupa |
+**Elle etiketlenmiş 100 Türkiye ürününde (geliştirme kümesi):**
+
+| | İlk sürüm | Düzeltmelerden sonra* |
+|---|---|---|
+| İçerir, mikro F1 | 0,93 | 0,95 |
+| İçerebilir, mikro F1 | 0,75 | 0,84 |
+
+\* Düzeltmeler bu 100 ürünün hatalarına bakılarak yapıldı (adresteki yer adları, eksik balık adları, aynı alerjenin hem içerikte hem uyarıda geçmesi); bu yüzden sağdaki sütun iyimser. Asıl ölçüt için sözlük geliştirilirken hiç bakılmayan ayrı 50 ürünlük bir test kümesi hazırladım (`data/alerjen_etiketli_test.csv`).
+
+**Open Food Facts etiketleriyle uyum:**
+
+| | Türkiye | Avrupa |
 |---|---|---|
 | İçerir, mikro F1 | 0,73 | 0,75 |
-| İçerebilir, metninde uyarı cümlesi olan ürünlerde, mikro F1 | 0,69 | 0,92 |
+| İçerebilir, metninde uyarı cümlesi olan ürünlerde, mikro F1 | 0,76 | 0,92 |
 | İçindekiler metni olan Türkiye ürünleri: Open Food Facts'te alerjen bilgisi olan / çıkarımla en az bir alerjen bulunan | %2-3 / %47-59 | |
 
-- Bu sayılar doğruluk değil **uyum** ölçüyor. Uyuşmayan Türkiye ürünlerini tek tek incelediğimde, "fazla" bulunanların önemli bir kısmının aslında doğru olduğunu gördüm: metinde "Tereyağı" ya da "Pastörize Sıvı Yumurta" yazdığı hâlde Open Food Facts bu alerjeni işaretlememiş.
+- Open Food Facts ile karşılaştırma doğruluk değil **uyum** ölçüyor. Elle etiketlenmiş ürünlerdeki çok daha yüksek skor, uyuşmazlıkların büyük kısmının Open Food Facts etiketlerinin eksik olmasından kaynaklandığını doğruluyor: metinde "Tereyağı" ya da "Pastörize Sıvı Yumurta" yazdığı hâlde bu alerjenler işaretlenmemiş.
 - Open Food Facts'teki iz miktar bilgisinin %62'si içindekiler metninde hiç geçmiyor; ambalajın başka bir yerinden girilmiş. Bu yüzden "içerebilir" sonuçları metninde uyarı olan ürünlerde ölçülüyor.
-- **Asıl ölçüt için:** `data/alerjen_etiketli.csv` dosyasında elle etiketlenecek 100 rastgele Türkiye ürünü hazır. Dosyada çıkarımın tahminleri yok; etiketleyen kişi etkilenmesin diye.
+- Bilinen sınırlamalar: desteklenmeyen diller (Hırvatça, Bulgarca) ve OCR ile bozulmuş metinler.
 
 Ayrıntılar ve etiketleme kılavuzu: `notebooks/05_alerjen_cikarimi.ipynb`.
 
@@ -146,7 +158,8 @@ Ayrıntılar ve etiketleme kılavuzu: `notebooks/05_alerjen_cikarimi.ipynb`.
 - [ ] Nutri-Score için Türkçe ve çok dilli dil modelleri (BERTurk, XLM-R)
 - [ ] Ambalaj görsellerinden OCR ile içindekiler metni çıkarma
 - [x] Alerjen çıkarımı (kural tabanlı) ve Open Food Facts etiketleriyle değerlendirme
-- [ ] Alerjen çıkarımının elle etiketlenmiş ürünlerle değerlendirilmesi
+- [x] Alerjen çıkarımının elle etiketlenmiş 100 ürünle değerlendirilmesi ve geliştirilmesi
+- [ ] Alerjen çıkarımının ayrı test kümesiyle (50 ürün) değerlendirilmesi
 - [ ] Katkı maddesi çıkarımı
 - [ ] Büyük dil modeliyle sade Türkçe açıklama
 - [ ] FastAPI servisi ve Docker
@@ -185,7 +198,8 @@ Alerjen çıkarımı:
 
 ```bash
 python -m gida.model.alerjen_degerlendir off     # Open Food Facts etiketleriyle karşılaştırma
-python -m gida.model.alerjen_degerlendir elle    # elle etiketlenmiş ürünlerle (data/alerjen_etiketli.csv)
+python -m gida.model.alerjen_degerlendir elle --kume gelistirme   # data/alerjen_etiketli.csv
+python -m gida.model.alerjen_degerlendir elle --kume test         # data/alerjen_etiketli_test.csv
 ```
 
 ```python

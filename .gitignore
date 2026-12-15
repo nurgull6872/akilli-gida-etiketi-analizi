@@ -16,3 +16,6 @@ __pycache__/
 
 # Gizli bilgiler
 .env
+
+# macOS
+.DS_Store
