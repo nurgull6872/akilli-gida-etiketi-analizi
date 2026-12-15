@@ -43,6 +43,7 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 | `src/gida/veri/katki_sozlugu.py` | Katkı sözlüğünü (`data/katki_sozlugu.json`) sabit bir Open Food Facts sürümünden üretir |
 | `src/gida/model/katki_degerlendir.py` | Katkı çıkarımının Open Food Facts etiketleriyle ve elle etiketlenmiş ürünlerle değerlendirilmesi |
 | `src/gida/aciklama.py` | Ürün için sade Türkçe açıklama: alerjenler, uygunluk, katkı maddeleri, besin değeri |
+| `src/gida/llm_aciklama.py` | Açıklamanın Gemini ile akıcılaştırılması: bilgi paketi, few-shot, JSON şeması, denetim ve şablona dönüş |
 | `src/gida/onisleme.py` | Metin ön işleme: eğitimde ve serviste aynı fonksiyon |
 | `tests/` | Veri kümesi, bölme, dil tespiti, ön işleme, ölçüt ve model testleri |
 | `notebooks/01_veri_hazirlama.ipynb` | Veri hattının ilk yarısını çalıştırır ve veriyi keşfeder: sütun doluluğu, Türkiye etiket varyantları, eleme tablosu |
@@ -56,6 +57,7 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 | `data/alerjen_etiketli_test.csv` | Elle etiketlenmiş ayrı 50 Türkiye ürünü (test kümesi, asıl ölçüt) |
 | `data/katki_etiketli.csv`, `data/katki_etiketli_test.csv` | Katkı çıkarımı için elle etiketlenmiş 50'şer Türkiye ürünü (geliştirme / test) |
 | `data/katki_aciklamalari.csv` | Açıklama için bilgi tabanı: sık görülen katkıların sade Türkçe açıklamaları, vegan bilgisi ve notlar |
+| `data/aciklama_ornekleri.json` | Gemini için few-shot örnekleri (bilgi paketi → beklenen açıklama) |
 | `data/dil_dogrulama_etiketli.csv` | Dil tespitini elle kontrol etmek için her gruptan 20 olmak üzere etiketlenmiş 60 örnek |
 | `reports/` | Veri hattının özet tabloları; `reports/nutriscore/` altında deney sonuçları, `reports/eda/` altında keşifsel analiz, `reports/alerjen/` altında alerjen değerlendirme tabloları ve grafikler, `reports/katki/` altında katkı değerlendirme tabloları |
 
@@ -208,7 +210,26 @@ Dikkat edilmesi gerekenler:
 ...
 ```
 
-İleride bir dil modeli eklenirse aynı bilgileri girdi olarak alıp yalnızca cümleleri akıcılaştıracak.
+#### Gemini ile akıcılaştırma (isteğe bağlı)
+
+`src/gida/llm_aciklama.py` aynı açıklamayı Gemini'ye (`gemini-3.5-flash`) yazdırıyor. Hibrit bir yapı:
+
+1. **Bilgi kurallardan ve bilgi tabanından gelir**, Gemini'den değil: alerjenler, dikkat edilmesi gerekenler, katkı sayısı, Nutri-Score ve besin değeri yorumları bir JSON paketinde toplanır. Bu, E koduyla doğrudan bakılan, vektör araması kullanmayan basit bir RAG yapısıdır.
+2. **Gemini yalnızca cümle kurar:** System Instruction ile kurallar, Few-Shot örnekleri (`data/aciklama_ornekleri.json`) ve Structured Outputs (JSON Schema) ile sabit biçimli cevap. Özet, alerjen, dikkat ve besin bölümlerini yazar.
+3. **Katkı maddeleri bölümünü her zaman şablon yazar:** en uzun ve en hataya açık bölüm; bilgisi zaten bilgi tabanından geliyor.
+4. **Cevap kodla denetlenir:** bilgi paketinde olmayan bir E kodu, alerjen ya da hüküm kelimesi ("sağlıklı", "zararlı", "riskli" gibi) geçiyorsa, bulunan bir alerjen ya da uyarı atlanmışsa cevap atılır.
+5. **Her sorunda şablon gösterilir:** anahtar yoksa, Gemini hata verirse (geçici yoğunlukta bir kez daha denenir), 60 saniyede cevap gelmezse ya da denetim geçmezse.
+
+```bash
+pip install -e ".[llm]"
+echo "GEMINI_API_KEY=..." > .env      # .env Git'e girmez
+python -m gida.llm_aciklama "Buğday unu, şeker, süt tozu. Fındık içerebilir."
+python -m gida.llm_aciklama deneme --n 50  # rastgele Türkiye ürünlerinde deneme, reports/aciklama/
+```
+
+Notlar: `gemini-2.5-flash` yeni kullanıcılara kapatıldığı için `gemini-3.5-flash` kullanılıyor (`.env` içinde `GEMINI_MODEL` ile değiştirilebilir). Intel işlemcili Mac'te kurulum `cryptography` paketini derlemeye çalışırsa: `pip install --only-binary cryptography -e ".[llm]"`. Testler gerçek API'yi çağırmaz.
+
+50 ürünlük deneme henüz tamamlanmadı: ilk denemede Google tarafındaki yoğunluk (503 ve 504 hataları) sonuçları ölçülemez hâle getirdi.
 
 ## Yol haritası
 
@@ -225,7 +246,8 @@ Dikkat edilmesi gerekenler:
 - [x] Katkı maddesi çıkarımı (kural tabanlı) ve Open Food Facts etiketleriyle değerlendirme
 - [x] Katkı çıkarımının elle etiketlenmiş ürünlerle (50 geliştirme + 50 test) değerlendirilmesi
 - [x] Sade Türkçe açıklama (şablonla, kural tabanlı)
-- [ ] Açıklamanın büyük dil modeliyle akıcılaştırılması
+- [x] Açıklamanın Gemini ile akıcılaştırılması (hibrit: bilgi kurallardan, denetim ve şablona dönüş)
+- [ ] Gemini açıklamalarının 50 üründe değerlendirilmesi
 - [ ] FastAPI servisi ve Docker
 
 ## Nasıl çalıştırılır?

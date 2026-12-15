@@ -1,0 +1,74 @@
+[
+  {
+    "girdi": {
+      "urun_adi": "Kakaolu Bisküvi",
+      "icindekiler_var": true,
+      "alerjenler": {
+        "icerir": [
+          {
+            "alerjen": "gluten",
+            "metindeki_ifade": "buğday"
+          },
+          {
+            "alerjen": "süt",
+            "metindeki_ifade": null
+          },
+          {
+            "alerjen": "soya",
+            "metindeki_ifade": null
+          }
+        ],
+        "icerebilir": [
+          "sert kabuklu meyveler"
+        ]
+      },
+      "dikkat": [
+        "Gluten içerdiği için glutensiz beslenenlere uygun değil.",
+        "Süt içerdiği için vegan değil."
+      ],
+      "katki_sayisi": 3,
+      "nutriscore": "D",
+      "nutriscore_anlami": "besin kalitesi düşük",
+      "besin": [
+        "Yağ yüksek: 100 g'da 21 g",
+        "Doymuş yağ yüksek: 100 g'da 9,5 g",
+        "Şeker yüksek: 100 g'da 30 g",
+        "Tuz orta: 100 g'da 0,6 g"
+      ]
+    },
+    "cikti": {
+      "ozet": "Kakaolu Bisküvi gluten, süt ve soya içeriyor; eser miktarda sert kabuklu meyveler de içerebilir. Üründe 3 katkı maddesi var ve Nutri-Score değeri D.",
+      "alerjenler": "İçerir: gluten (buğday), süt ve soya. Eser miktarda sert kabuklu meyveler içerebilir.",
+      "dikkat": [
+        "Gluten içerdiği için glutensiz beslenenlere uygun değil.",
+        "Süt içerdiği için vegan değil."
+      ],
+      "besin": "Nutri-Score D, yani besin kalitesi düşük. Yağ (100 gramında 21 g), doymuş yağ (9,5 g) ve şeker (30 g) yüksek; tuz (0,6 g) orta düzeyde."
+    }
+  },
+  {
+    "girdi": {
+      "urun_adi": null,
+      "icindekiler_var": true,
+      "alerjenler": {
+        "icerir": [],
+        "icerebilir": []
+      },
+      "dikkat": [
+        "Karmin (E120) içerdiği için vegan değil."
+      ],
+      "katki_sayisi": 3,
+      "nutriscore": null,
+      "nutriscore_anlami": null,
+      "besin": []
+    },
+    "cikti": {
+      "ozet": "İçindekiler listesinde bildirimi zorunlu alerjen yok; üründe 3 katkı maddesi var.",
+      "alerjenler": "İçindekiler listesinde bildirimi zorunlu 14 alerjenden hiçbiri bulunmadı.",
+      "dikkat": [
+        "Karmin (E120) içerdiği için vegan değil."
+      ],
+      "besin": ""
+    }
+  }
+]
