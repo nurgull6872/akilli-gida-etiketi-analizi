@@ -42,6 +42,7 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 | `src/gida/katki.py` | Katkı maddesi çıkarımı: E kodları ve Türkçe / İngilizce adlar (Open Food Facts katkı sözlüğü + Türkçe ek) |
 | `src/gida/veri/katki_sozlugu.py` | Katkı sözlüğünü (`data/katki_sozlugu.json`) sabit bir Open Food Facts sürümünden üretir |
 | `src/gida/model/katki_degerlendir.py` | Katkı çıkarımının Open Food Facts etiketleriyle ve elle etiketlenmiş ürünlerle değerlendirilmesi |
+| `src/gida/aciklama.py` | Ürün için sade Türkçe açıklama: alerjenler, uygunluk, katkı maddeleri, besin değeri |
 | `src/gida/onisleme.py` | Metin ön işleme: eğitimde ve serviste aynı fonksiyon |
 | `tests/` | Veri kümesi, bölme, dil tespiti, ön işleme, ölçüt ve model testleri |
 | `notebooks/01_veri_hazirlama.ipynb` | Veri hattının ilk yarısını çalıştırır ve veriyi keşfeder: sütun doluluğu, Türkiye etiket varyantları, eleme tablosu |
@@ -178,6 +179,35 @@ Ayrıntılar ve etiketleme kılavuzu: `notebooks/05_alerjen_cikarimi.ipynb`.
 
 Ayrıntılar: `notebooks/06_katki_cikarimi.ipynb`.
 
+### 12. Sade Türkçe açıklama (şablonla)
+
+`src/gida/aciklama.py` bir ürün için kısa bir Türkçe açıklama üretiyor: alerjenler, "kimler için uygun değil" (glutensiz, vegan), katkı maddeleri ve besin değeri. Şimdilik dil modeli kullanılmıyor; açıklamadaki her bilgi kurallardan geliyor, hiçbir şey uydurulmuyor:
+
+- Alerjen ve katkı maddeleri 10. ve 11. bölümdeki çıkarımdan.
+- Katkıların aşırı tüketim riski, Open Food Facts katkı sözlüğündeki EFSA değerlendirmesinden.
+- Yağ, doymuş yağ, şeker ve tuz için "düşük / orta / yüksek", Birleşik Krallık gıda ajansının (FSA) 100 g eşiklerinden.
+- Yalnızca kesin sonuçlar söyleniyor: süt bulunduysa "vegan değil" deniyor, ama alerjen bulunmaması "vegan" ya da "glutensiz" olduğu anlamına gelmediği için böyle bir şey söylenmiyor.
+
+```bash
+python -m gida.aciklama "Buğday unu, şeker, yağsız süt tozu, koruyucu (potasyum sorbat). Fındık içerebilir."
+python -m gida.aciklama --kod 8691070634701     # veri kümesindeki bir ürün
+```
+
+```
+Gluten ve süt içeriyor; 1 katkı maddesi var.
+
+Alerjenler:
+- İçerir: gluten (buğday) ve süt
+- Eser miktarda içerebilir: sert kabuklu meyveler
+
+Kimler için uygun değil:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+- Süt içerdiği için vegan değil.
+...
+```
+
+İleride bir dil modeli eklenirse aynı bilgileri girdi olarak alıp yalnızca cümleleri akıcılaştıracak.
+
 ## Yol haritası
 
 - [x] Veri hazırlama ve veri kümesi oluşturma
@@ -192,7 +222,8 @@ Ayrıntılar: `notebooks/06_katki_cikarimi.ipynb`.
 - [x] Alerjen çıkarımının ayrı test kümesiyle (50 ürün) değerlendirilmesi
 - [x] Katkı maddesi çıkarımı (kural tabanlı) ve Open Food Facts etiketleriyle değerlendirme
 - [x] Katkı çıkarımının elle etiketlenmiş ürünlerle (50 geliştirme + 50 test) değerlendirilmesi
-- [ ] Büyük dil modeliyle sade Türkçe açıklama
+- [x] Sade Türkçe açıklama (şablonla, kural tabanlı)
+- [ ] Açıklamanın büyük dil modeliyle akıcılaştırılması
 - [ ] FastAPI servisi ve Docker
 
 ## Nasıl çalıştırılır?
