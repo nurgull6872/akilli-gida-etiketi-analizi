@@ -18,6 +18,7 @@ Bilinen sınırlamalar:
 - Tek başına "fıstık" belirsiz (yer fıstığı mı, antep fıstığı mı?); sayılmaz.
 - Tek başına "un", "krema", "makarna" sayılmaz: buğday unu da olabilir, pirinç unu da.
 - Yazım hataları ve OCR bozulmaları yakalanmaz.
+- Bu dört dil dışındaki metinler (ör. Hırvatça, Bulgarca) yakalanmaz.
 """
 
 import re
@@ -117,6 +118,14 @@ _SOZLUK = {
         r"uskumru",
         r"levrek",
         r"cipura",
+        r"orkinos",
+        r"palamut",
+        r"lakerda",
+        r"torik",
+        r"lufer",
+        r"mezgit",
+        r"istavrit",
+        r"kefal",
         r"fish",
         r"anchov",
         r"tuna",
@@ -277,6 +286,10 @@ _DISLANAN = [
     r"acide lactique",
     r"milchsaure",
     r"un islem maddesi",  # "un işlem maddesi" katkı maddesi sınıfıdır, unla ilgisi yok
+    # Adresler: üretici bilgisindeki yer adları ("Balıkesir", "Maltepe", "Cevizli Mahallesi")
+    r"balikesir\w*",
+    r"maltepe\w*",
+    r"\w+ (?:mahallesi|mah|caddesi|cad|sokak|sokagi|sok|bulvari|osb)\b",
     # Olumsuzlar: "glutensiz", "gluten free", "sans gluten", "X içermez"
     r"\w+[ -]?(?:free|frei)\b",
     r"sans \w+",
@@ -425,7 +438,8 @@ def alerjenleri_bul(metin) -> Sonuc:
         bas = cumle_sonu + 1
 
     icerir = sorted({a for a, t in bulgular if t == "icerir"})
-    # Hem içerir hem içerebilir olarak geçiyorsa yalnızca "içerir" sayılır
-    icerebilir = sorted({a for a, t in bulgular if t == "icerebilir"} - set(icerir))
+    # Aynı alerjen hem içerikte hem uyarıda geçebilir ("Antep fıstığı içerir; eser miktarda
+    # fındık içerebilir": ikisi de sert kabuklu meyve). İkisi de gösterilir.
+    icerebilir = sorted({a for a, t in bulgular if t == "icerebilir"})
     sirali = tuple(sorted(bulgular.values(), key=lambda b: (b.tur != "icerir", b.alerjen)))
     return Sonuc(tuple(icerir), tuple(icerebilir), sirali)

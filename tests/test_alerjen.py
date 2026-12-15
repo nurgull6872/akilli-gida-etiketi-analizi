@@ -66,10 +66,19 @@ def test_ornekler(metin, icerir, icerebilir):
     assert set(sonuc.icerebilir) == icerebilir
 
 
-def test_ayni_alerjen_hem_icerir_hem_iz_ise_icerir_sayilir():
-    sonuc = alerjenleri_bul("Süt tozu, şeker. Eser miktarda süt ve fındık içerebilir.")
-    assert sonuc.icerir == ("milk",)
+def test_ayni_alerjen_hem_icerir_hem_iz_olabilir():
+    sonuc = alerjenleri_bul("Antep fıstığı, süt tozu. Eser miktarda fındık içerebilir.")
+    assert sonuc.icerir == ("milk", "nuts")
     assert sonuc.icerebilir == ("nuts",)
+
+
+def test_adresteki_yer_adlari_alerjen_sayilmaz():
+    metin = "Pirinç. Üretici: Cevizli Mahallesi Tugay Yolu Cad. Maltepe/İstanbul, Balıkesir şubesi"
+    assert alerjenleri_bul(metin).bulgular == ()
+
+
+def test_balik_adlari():
+    assert alerjenleri_bul("Fasulye, orkinos, ayçiçek yağı").icerir == ("fish",)
 
 
 def test_bos_metin():
