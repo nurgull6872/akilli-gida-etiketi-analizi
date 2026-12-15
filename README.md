@@ -48,7 +48,7 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 | `notebooks/05_alerjen_cikarimi.ipynb` | Alerjen çıkarımının yöntemi, sonuçları ve hata incelemesi |
 | `data/kaynak.json` | Kullanılan Open Food Facts dökümünün indirme tarihi ve SHA-256 özeti |
 | `data/alerjen_etiketli.csv` | Alerjen çıkarımı için elle etiketlenmiş 100 Türkiye ürünü (geliştirme kümesi) |
-| `data/alerjen_etiketli_test.csv` | Elle etiketlenecek ayrı 50 Türkiye ürünü (test kümesi, asıl ölçüt) |
+| `data/alerjen_etiketli_test.csv` | Elle etiketlenmiş ayrı 50 Türkiye ürünü (test kümesi, asıl ölçüt) |
 | `data/dil_dogrulama_etiketli.csv` | Dil tespitini elle kontrol etmek için her gruptan 20 olmak üzere etiketlenmiş 60 örnek |
 | `reports/` | Veri hattının özet tabloları; `reports/nutriscore/` altında deney sonuçları, `reports/eda/` altında keşifsel analiz, `reports/alerjen/` altında alerjen değerlendirme tabloları ve grafikler |
 
@@ -125,6 +125,15 @@ Keşifsel analiz, alerjen etiketiyle model eğitmenin mümkün olmadığını g�
 - Alerjen gibi görünen ama olmayanlar dışarıda: hindistan cevizi, kakao yağı, bitkisel krema, laktik asit, badem sütü (süt değil, badem). Olumsuz ifadeler ("glutensiz", "gluten içermez") sayılmıyor.
 - Her bulgu, etiketteki özgün ifadesiyle birlikte dönüyor ("Süt: peyniraltı suyu tozu"). Bu ifade uygulamada kullanıcıya gerekçe olarak gösterilecek.
 
+**Asıl ölçüt: elle etiketlenmiş, sözlük geliştirilirken hiç bakılmayan 50 Türkiye ürünü (test kümesi):**
+
+| | Kesinlik | Duyarlılık | F1 |
+|---|---|---|---|
+| İçerir | 0,91 | 1,00 | **0,95** |
+| İçerebilir | 0,95 | 0,95 | **0,95** |
+
+Hatalar çoğunlukla fazladan bulunan alerjenler: OCR ile bozulmuş kelimeler ("maltodet" gluten sanıldı) ve tatlandırıcı "Maltitsirup". 50 ürün küçük bir küme; sonuçlar birkaç puan oynayabilir.
+
 **Elle etiketlenmiş 100 Türkiye ürününde (geliştirme kümesi):**
 
 | | İlk sürüm | Düzeltmelerden sonra* |
@@ -132,7 +141,7 @@ Keşifsel analiz, alerjen etiketiyle model eğitmenin mümkün olmadığını g�
 | İçerir, mikro F1 | 0,93 | 0,95 |
 | İçerebilir, mikro F1 | 0,75 | 0,84 |
 
-\* Düzeltmeler bu 100 ürünün hatalarına bakılarak yapıldı (adresteki yer adları, eksik balık adları, aynı alerjenin hem içerikte hem uyarıda geçmesi); bu yüzden sağdaki sütun iyimser. Asıl ölçüt için sözlük geliştirilirken hiç bakılmayan ayrı 50 ürünlük bir test kümesi hazırladım (`data/alerjen_etiketli_test.csv`).
+\* Düzeltmeler bu 100 ürünün hatalarına bakılarak yapıldı (adresteki yer adları, eksik balık adları, aynı alerjenin hem içerikte hem uyarıda geçmesi); bu yüzden sağdaki sütun iyimser. Asıl ölçüt yukarıdaki test kümesi.
 
 **Open Food Facts etiketleriyle uyum:**
 
@@ -159,7 +168,7 @@ Ayrıntılar ve etiketleme kılavuzu: `notebooks/05_alerjen_cikarimi.ipynb`.
 - [ ] Ambalaj görsellerinden OCR ile içindekiler metni çıkarma
 - [x] Alerjen çıkarımı (kural tabanlı) ve Open Food Facts etiketleriyle değerlendirme
 - [x] Alerjen çıkarımının elle etiketlenmiş 100 ürünle değerlendirilmesi ve geliştirilmesi
-- [ ] Alerjen çıkarımının ayrı test kümesiyle (50 ürün) değerlendirilmesi
+- [x] Alerjen çıkarımının ayrı test kümesiyle (50 ürün) değerlendirilmesi
 - [ ] Katkı maddesi çıkarımı
 - [ ] Büyük dil modeliyle sade Türkçe açıklama
 - [ ] FastAPI servisi ve Docker
