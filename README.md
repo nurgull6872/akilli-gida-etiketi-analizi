@@ -1,6 +1,6 @@
 # Akıllı Gıda Etiketi Analizi
 
-> **Durum:** Veri hattı, Nutri-Score temel modeli, alerjen ve katkı çıkarımı, sade Türkçe açıklama (şablon + Gemini), fotoğraftan metin okuma (OCR) ve FastAPI servisi tamamlandı. Dil modellerinin (BERTurk, XLM-R) kodu hazır; eğitim GPU gerektirdiği için Colab'da çalıştırılacak.
+> **Durum:** Planlanan bütün adımlar tamamlandı: veri hattı, Nutri-Score modeli (temel model ve dil modelleriyle karşılaştırma), alerjen ve katkı çıkarımı, sade Türkçe açıklama (şablon + Gemini), fotoğraftan metin okuma (OCR) ve FastAPI servisi. Docker imajı henüz derlenip denenmedi.
 
 Ambalajın arkasındaki içindekiler listesi küçük puntoyla yazılır, E-kodlu katkı maddeleri anlaşılmaz, alerjen uyarıları gözden kaçabilir. Bu projede bir ürünün içindekiler metni ve ambalaj görsellerinden yola çıkarak:
 
@@ -302,16 +302,34 @@ Servis yerelde uçtan uca denendi (metin, yerel barkod, Open Food Facts'ten bark
 
 ### 15. Nutri-Score için dil modelleri (BERTurk, XLM-R)
 
-Kod hazır, **eğitim henüz çalıştırılmadı**: ince ayar GPU gerektiriyor ve geliştirme bilgisayarında (Intel Mac) güncel PyTorch kurulamıyor. `notebooks/07_nutriscore_dil_modelleri.ipynb` Google Colab'da tek seferde çalışacak biçimde hazırlandı; eğitim kodu küçük bir modelle uçtan uca denendi.
+Soru: hazır dil modelleri, basit temel modelden (TF-IDF + lojistik regresyon) daha iyi Nutri-Score tahmini yapar mı? **Cevap: bu veriyle hayır.**
 
-Temel modelle aynı girdi (ürün adı + içindekiler), aynı marka bazlı bölme, aynı ölçütler. Dört deney: BERTurk ve XLM-R, her biri yalnızca Türkiye verisiyle ve Türkiye + Avrupa verisiyle. Seçim doğrulama kümesinde yapılır, teste yalnızca seçilen deneyle bir kez bakılır. Geçilmesi gereken çıta, temel modelin aynı ürünlerdeki sonucu (`reports/nutriscore/bert_temel.csv`): Türkiye test kümesinde makro-F1 **0,559**, doğrulamada 0,536. (8. bölümdeki 0,505 daha eski veri dökümüne ait; karşılaştırma aynı döküm üzerinde yapılmalı.)
+Temel modelle aynı girdi (ürün adı + içindekiler), aynı marka bazlı bölme, aynı ölçütler kullanıldı. Eğitim Google Colab'da (Tesla T4) `notebooks/07_nutriscore_dil_modelleri.ipynb` ile yapıldı; kod `src/gida/model/nutriscore_bert.py`. Dört deney, Türkiye doğrulama kümesinde (442 ürün) en iyi epok:
 
-```bash
-python -m gida.model.nutriscore_bert veri     # Colab için veri dosyasını yeniden üretir
-python -m gida.model.nutriscore_bert temel    # temel modelin aynı verideki sonucu
-```
+| Deney | Eğitim verisi | Makro-F1 | ±1 doğruluk |
+|---|---|---|---|
+| Temel model (TF-IDF + lojistik regresyon) | Türkiye (2.111) | **0,536** | 0,833 |
+| XLM-R | Türkiye (2.111) | 0,460 | 0,805 |
+| XLM-R | Türkiye + Avrupa (16.152) | 0,458 | 0,810 |
+| BERTurk | Türkiye + Avrupa (16.152) | 0,446 | 0,792 |
+| BERTurk | Türkiye (2.111) | 0,435 | 0,769 |
 
-Colab'da: not defterini aç, çalışma zamanını T4 GPU yap, "Tümünü çalıştır" de (yaklaşık 30-40 dakika). İnen üç dosya `reports/nutriscore/` altına konur.
+Doğrulamada en iyi olan deneyle (XLM-R, yalnızca Türkiye) test kümesine (472 ürün) bir kez bakıldı:
+
+| | Makro-F1 | Doğruluk | ±1 doğruluk | QWK |
+|---|---|---|---|---|
+| Temel model | **0,559** | 0,587 | 0,867 | 0,675 |
+| XLM-R | 0,488 | 0,528 | 0,845 | 0,637 |
+
+Yorum ve sınırlar:
+
+- Dil modelleri her dört deneyde de temel modelin 0,07-0,10 altında kaldı. Olası sebep verinin azlığı: 2 bin ürün, 100 milyondan fazla parametreli bir modeli ince ayarlamak için az. Eğitim kaybı düşerken doğrulama notunun 6. epoktan sonra artmaması ezberlemeye işaret ediyor. İçindekiler listesi de cümle değil, kelime listesi; kelime sayan basit bir model bu işe zaten uygun.
+- Avrupa verisi eklemek fark yaratmadı (temel modelde de aynı sonuç çıkmıştı, 8. bölüm).
+- **Sonuçlar oynak.** Seçilen deney test için aynı ayarlarla yeniden eğitildiğinde doğrulama notu 0,460 yerine 0,398 çıktı (GPU'da eğitim birebir tekrarlanmıyor). Yani deneyler arasındaki 0,01-0,02'lik farklar anlamlı değil; "XLM-R, BERTurk'ten iyidir" denemez. Temel modelle aradaki fark ise bu oynaklıktan büyük.
+- Her deney tek tohumla, tek öğrenme oranıyla çalıştırıldı; ayar araması yapılmadı. Daha dikkatli bir ayarla fark kapanabilir, ama bu denenmedi.
+- Karar: serviste temel model kullanılmaya devam ediyor. Daha küçük, daha hızlı ve bu veride daha iyi.
+
+Temel modelin buradaki 0,559'u 8. bölümdeki 0,505'ten farklı, çünkü o bölüm daha eski veri dökümüne ait; buradaki karşılaştırma aynı döküm ve aynı ürünler üzerinde (`reports/nutriscore/bert_temel.csv`, `bert_test.csv`, `bert_dogrulama_en_iyi.csv`).
 
 ## Yol haritası
 
@@ -320,7 +338,7 @@ Colab'da: not defterini aç, çalışma zamanını T4 GPU yap, "Tümünü çalı
 - [x] Kodun pakete taşınması, testler ve CI
 - [x] Nutri-Score temel modeli (TF-IDF + doğrusal modeller), Avrupa verisi ve bölme deneyleri
 - [x] Keşifsel veri analizi (sınıf dağılımı, metin uzunlukları, alerjen ve katkı maddeleri, görsel örnekleri)
-- [ ] Nutri-Score için Türkçe ve çok dilli dil modelleri (BERTurk, XLM-R): kod ve Colab not defteri hazır, eğitim çalıştırılacak
+- [x] Nutri-Score için Türkçe ve çok dilli dil modelleri (BERTurk, XLM-R): temel modeli geçemedi
 - [x] Ambalaj görsellerinden OCR ile içindekiler metni çıkarma ve 100 üründe değerlendirme
 - [x] Alerjen çıkarımı (kural tabanlı) ve Open Food Facts etiketleriyle değerlendirme
 - [x] Alerjen çıkarımının elle etiketlenmiş 100 ürünle değerlendirilmesi ve geliştirilmesi
