@@ -6,6 +6,8 @@ Açıklamadaki her bilgi kurallardan gelir; hiçbir şey tahmin edilmez ya da uy
 - katkıların aşırı tüketim riski Open Food Facts katkı sözlüğündeki EFSA değerlendirmesinden,
 - besin değerleri yorumu Birleşik Krallık gıda ajansının (FSA) "trafik ışığı" eşiklerinden
   (100 g için; içecekler için ayrı eşikler burada kullanılmıyor),
+- katkıların ne işe yaradığı `data/katki_aciklamalari.csv` bilgi tabanından (E koduyla doğrudan
+  bakılır; bilgi tabanında olmayan katkıların yalnızca adı yazılır),
 - Nutri-Score verilirse olduğu gibi aktarılır.
 
 İleride bir dil modeli eklenirse aynı `Aciklama` nesnesini girdi olarak alıp yalnızca
@@ -18,6 +20,7 @@ Komut satırı:
 """
 
 import argparse
+import csv
 import json
 import math
 from dataclasses import dataclass, field
@@ -28,6 +31,8 @@ from gida.ayarlar import PROJE_KOKU
 from gida.katki import Katki, ana_kod, katkilari_bul
 
 SOZLUK_YOLU = PROJE_KOKU / "data" / "katki_sozlugu.json"
+# Sık görülen katkıların elle yazılıp kontrol edilmiş sade Türkçe açıklamaları (bilgi tabanı)
+ACIKLAMA_YOLU = PROJE_KOKU / "data" / "katki_aciklamalari.csv"
 
 UYARI = (
     "Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. "
@@ -104,6 +109,22 @@ def _riskler() -> dict[str, str]:
             if v.get("efsa_asiri_maruziyet_riski") in _RISK}  # fmt: skip
 
 
+@cache
+def katki_bilgisi() -> dict[str, dict[str, str]]:
+    """Bilgi tabanı: ana kod (küçük harf) → {ad, aciklama, not, vegan}."""
+    if not ACIKLAMA_YOLU.exists():
+        return {}
+    with ACIKLAMA_YOLU.open(encoding="utf-8") as f:
+        return {r["kod"].strip().lower(): r for r in csv.DictReader(f)}
+
+
+def _bilgi(k: Katki) -> dict[str, str] | None:
+    """E150a gibi alt türler için bilgi tabanında yoksa ana numaraya (E150) düşer."""
+    bilgi = katki_bilgisi()
+    a = ana_kod(k.kod)
+    return bilgi.get(a) or bilgi.get(a.rstrip("abcdefgh"))
+
+
 def _liste(ogeler: list[str]) -> str:
     """['a', 'b', 'c'] → 'a, b ve c'."""
     if len(ogeler) <= 1:
@@ -122,6 +143,10 @@ def _alerjen_adi(alerjen: str, ifade: str | None) -> str:
     ad = _ALERJEN_KISA[alerjen]
     ifade = (ifade or "").strip().lower()
     return f"{ad} ({ifade})" if ifade and ifade != ad else ad
+
+
+def _bas_harf(metin: str) -> str:
+    return metin[:1].upper() + metin[1:]
 
 
 def _ondalik(sayi: float) -> str:
@@ -184,14 +209,38 @@ def aciklama_olustur(
     elif "gluten" in alerjen.icerebilir:
         uygunluk.append("Gluten bulaşma riski var; çölyak hastaları için uygun olmayabilir.")
     hayvansal = [ad for a, ad in _HAYVANSAL.items() if a in alerjen.icerir]
+    hayvansal += [_katki_adi(k) for k in katkilar if (_bilgi(k) or {}).get("vegan") == "değil"]
     if hayvansal:
-        uygunluk.append(f"{_liste(hayvansal).capitalize()} içerdiği için vegan değil.")
+        uygunluk.append(_bas_harf(f"{_liste(hayvansal)} içerdiği için vegan değil."))
+    else:
+        belirsiz = [_katki_adi(k) for k in katkilar
+                    if (_bilgi(k) or {}).get("vegan") == "kaynağa bağlı"]  # fmt: skip
+        if belirsiz:
+            uygunluk.append(
+                _bas_harf(
+                    f"{_liste(belirsiz)} bitkisel ya da hayvansal kaynaklı olabilir; "
+                    "vegan olup olmadığı etiketten anlaşılamıyor."
+                )
+            )
 
     # Katkılar metindeki sırasıyla. İşlev (renklendirici, koruyucu...) gösterilmez: aynı katkının
     # birden fazla işlevi olabilir ve üründe hangisiyle kullanıldığı sözlükten bilinemez.
+    # Bilgi tabanında açıklaması olanlar ayrı satırda açıklamasıyla, diğerleri tek satırda.
     katki_maddeleri = []
-    if katkilar:
-        katki_maddeleri.append(_liste([_katki_adi(k) for k in katkilar]))
+    digerleri = []
+    for k in katkilar:
+        bilgi = _bilgi(k)
+        if bilgi:
+            satir = _bas_harf(f"{_katki_adi(k)}: {bilgi['aciklama']}")
+            if bilgi["not"]:
+                satir += f" {bilgi['not']}"
+            katki_maddeleri.append(satir)
+        else:
+            digerleri.append(_katki_adi(k))
+    if digerleri:
+        katki_maddeleri.append(
+            _bas_harf(("Diğer: " if katki_maddeleri else "") + _liste(digerleri))
+        )
     for duzey in ("yüksek", "orta"):
         riskli = [_katki_adi(k) for k in katkilar if riskler.get(ana_kod(k.kod)) == duzey]
         if riskli:
@@ -201,7 +250,7 @@ def aciklama_olustur(
             )
 
     besin_maddeleri = []
-    ns = (nutriscore or "").strip().lower()
+    ns = (nutriscore if isinstance(nutriscore, str) else "").strip().lower()
     if ns in _NUTRISCORE:
         besin_maddeleri.append(f"Nutri-Score {ns.upper()}: {_NUTRISCORE[ns]}.")
     besin_maddeleri += _besin_maddeleri(besin)
@@ -229,7 +278,7 @@ def aciklama_olustur(
         ozet,
         {
             "Alerjenler": alerjen_maddeleri,
-            "Kimler için uygun değil": uygunluk,
+            "Dikkat edilmesi gerekenler": uygunluk,
             f"Katkı maddeleri ({len(katkilar)})": katki_maddeleri,
             "Besin değeri": besin_maddeleri,
         },

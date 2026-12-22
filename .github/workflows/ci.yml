@@ -15,7 +15,7 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - name: Kurulum
-        run: pip install -e ".[dev]"
+        run: pip install -e ".[dev,api,ocr]"
       - name: Kod denetimi
         run: |
           ruff check src tests

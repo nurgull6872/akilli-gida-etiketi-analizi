@@ -12,6 +12,7 @@ Deneyler (hepsi doğrulama kümesinde; test kümesine yalnızca `test` adımınd
     avrupa  Seçilen model, Türkiye + 100 bin Avrupa havuzu (ağırlıklı) ile
     bolme   Seçilen modelle marka bazlı ve rastgele bölme karşılaştırması
     test    Seçilen model test kümesinde
+    kaydet  Seçilen modeli eğitip servis için kaydeder (test raporlarına dokunmaz)
 
 Seçim ölçütü: Türkiye ürünlerinin (TR_ulke + TR_barkod) doğrulama kümesindeki makro-F1.
 Projenin odağı Türkiye ürünleri; Avrupa skorları da ayrıca raporlanır.
@@ -344,12 +345,8 @@ def en_etkili_kelimeler(model: Pipeline, k: int = 15) -> pd.DataFrame:
 
 def test(df: pd.DataFrame) -> pd.DataFrame:
     """Seçilen modelin test kümesindeki sonucu. Yalnızca bir kez, en sonda çalıştırılır."""
-    s = _secilen()
-    egitim, test_kumesi = egitim_kumesi(df, s["n_ab"]), df[df.kume == "test"]
-    model = make_pipeline(ozellik_cikarici(s["girdi"]), model_kur(s["model"], **s["ayar"]))
-    son_adim = model.steps[-1][0]
-    agirliklar = ornek_agirliklari(egitim, s["agirlik"])
-    model.fit(egitim, egitim[HEDEF], **{f"{son_adim}__sample_weight": agirliklar})
+    test_kumesi = df[df.kume == "test"]
+    model = secilen_modeli_egit(df)
     tahmin = model.predict(test_kumesi)
 
     tablo = pd.DataFrame(degerlendir(test_kumesi, tahmin))
@@ -369,12 +366,36 @@ def test(df: pd.DataFrame) -> pd.DataFrame:
     _kaydet(pd.concat(karisiklik, ignore_index=True), "test_karisiklik.csv")
     _kaydet(en_etkili_kelimeler(model), "en_etkili_kelimeler.csv")
 
-    hedef = yollar().kok / "modeller" / "nutriscore_temel.joblib"
-    hedef.parent.mkdir(parents=True, exist_ok=True)
-    joblib.dump(model, hedef)
     print(tablo.to_string(index=False))
-    print(f"Model kaydedildi: {hedef}")
+    modeli_kaydet(model)
     return tablo
+
+
+def model_yolu():
+    return yollar().kok / "modeller" / "nutriscore_temel.joblib"
+
+
+def secilen_modeli_egit(df: pd.DataFrame) -> Pipeline:
+    """Seçilen model ve ayarla, eğitim kümesinde eğitilmiş model."""
+    s = _secilen()
+    egitim = egitim_kumesi(df, s["n_ab"])
+    model = make_pipeline(ozellik_cikarici(s["girdi"]), model_kur(s["model"], **s["ayar"]))
+    son_adim = model.steps[-1][0]
+    agirliklar = ornek_agirliklari(egitim, s["agirlik"])
+    model.fit(egitim, egitim[HEDEF], **{f"{son_adim}__sample_weight": agirliklar})
+    return model
+
+
+def modeli_kaydet(model: Pipeline) -> None:
+    hedef = model_yolu()
+    hedef.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(model, hedef, compress=3)
+    print(f"Model kaydedildi: {hedef}")
+
+
+def modeli_yukle() -> Pipeline | None:
+    """Servis için kaydedilmiş model; dosya yoksa None (`kaydet` adımıyla üretilir)."""
+    return joblib.load(model_yolu()) if model_yolu().exists() else None
 
 
 def _n_ab(deger: str) -> int | None:
@@ -383,7 +404,7 @@ def _n_ab(deger: str) -> int | None:
 
 def main() -> None:
     ayristirici = argparse.ArgumentParser(prog="python -m gida.model.nutriscore")
-    ayristirici.add_argument("adim", choices=["ab", "secim", "avrupa", "bolme", "test"])
+    ayristirici.add_argument("adim", choices=["ab", "secim", "avrupa", "bolme", "test", "kaydet"])
     ayristirici.add_argument(
         "--n-ab",
         type=_n_ab,
@@ -407,6 +428,7 @@ def main() -> None:
         "avrupa": lambda: deney_avrupa(df),
         "bolme": lambda: deney_bolme(df),
         "test": lambda: test(df),
+        "kaydet": lambda: modeli_kaydet(secilen_modeli_egit(df)),
     }[argumanlar.adim]()
 
 

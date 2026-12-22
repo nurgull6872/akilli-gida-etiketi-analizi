@@ -1,0 +1,15 @@
+.git
+.venv
+.env
+**/__pycache__
+.pytest_cache
+.ruff_cache
+notebooks
+reports
+tests
+docs
+data/ham
+data/ara
+data/islenmis
+*.parquet
+*.csv.gz
