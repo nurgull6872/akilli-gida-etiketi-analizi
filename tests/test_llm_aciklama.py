@@ -126,3 +126,16 @@ def test_yogunlukta_bir_kez_tekrar(monkeypatch):
     istemci.generate_content = ilki_hatali
     assert aciklama_uret(METIN, client=istemci).kaynak == "gemini"
     assert cagri["n"] == 2
+
+
+def test_yabanci_etikette_ceviri_uydurma_sayilmaz():
+    bilgi = bilgiler("Water, wheat flour, sugar, peanut")
+    cikti = {
+        "ozet": "Gluten ve yer fıstığı içeriyor.",
+        "alerjenler": "İçerir: gluten (buğday) ve yer fıstığı (fıstık).",
+        "dikkat": ["Gluten içerdiği için glutensiz beslenenlere uygun değil."],
+        "besin": "",
+    }
+    assert denetle(cikti, bilgi) == ""
+    cikti["alerjenler"] += " Badem de var."
+    assert denetle(cikti, bilgi) == "bilgide olmayan ifade: badem"

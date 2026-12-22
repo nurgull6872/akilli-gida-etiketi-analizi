@@ -250,7 +250,7 @@ def aciklama_olustur(
             )
 
     besin_maddeleri = []
-    ns = (nutriscore or "").strip().lower()
+    ns = (nutriscore if isinstance(nutriscore, str) else "").strip().lower()
     if ns in _NUTRISCORE:
         besin_maddeleri.append(f"Nutri-Score {ns.upper()}: {_NUTRISCORE[ns]}.")
     besin_maddeleri += _besin_maddeleri(besin)

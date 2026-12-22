@@ -16,7 +16,7 @@ Hibrit yapı:
 Anahtar proje kökündeki `.env` dosyasından okunur (Git'e girmez):
 
     GEMINI_API_KEY=...
-    GEMINI_MODEL=gemini-3.5-flash      # isteğe bağlı
+    GEMINI_MODEL=gemini-3.5-flash-lite # isteğe bağlı
 
 Komut satırı:
 
@@ -37,7 +37,7 @@ from gida.alerjen import alerjenleri_bul
 from gida.ayarlar import PROJE_KOKU, RAPORLAR, SEED
 from gida.katki import katkilari_bul
 
-VARSAYILAN_MODEL = "gemini-3.5-flash"
+VARSAYILAN_MODEL = "gemini-3.5-flash-lite"
 ZAMAN_ASIMI_MS = 60_000  # daha uzun süren istekte şablon gösterilir
 TEKRAR_BEKLE = 5.0  # 429 / 503 sonrası tekrar denemeden önce saniye
 ORNEK_YOLU = PROJE_KOKU / "data" / "aciklama_ornekleri.json"
@@ -82,6 +82,27 @@ _DENETLENEN = sorted(
        "sağlıklı", "sağlıksız", "zararlı", "tehlikeli", "kanser", "zehir", "doğal", "katkısız",
        "organik", "riskli", "glutensiz", "vegan", "vejetaryen", "helal", "şekersiz", "diyabet"}
 )  # fmt: skip
+# Etiket yabancı dildeyse Gemini ifadeyi Türkçeye çevirir ("wheat" -> "buğday"). Bilgide bu
+# karşılıklardan biri geçiyorsa kelime uydurma sayılmaz.
+_KARSILIK = {
+    "buğday": ("wheat", "weizen", "blé", "froment", "trigo"),
+    "arpa": ("barley", "gerste", "orge"),
+    "çavdar": ("rye", "roggen", "seigle"),
+    "yulaf": ("oat", "hafer", "avoine"),
+    "glüten": ("gluten",),
+    "fındık": ("hazelnut", "haselnuss", "haselnüsse", "noisette"),
+    "ceviz": ("walnut", "walnuss", "noix"),
+    "badem": ("almond", "mandel", "amande"),
+    "fıstık": ("fıstığ", "peanut", "pistachio", "erdnuss", "erdnüsse", "arachide", "pistache"),
+    "kaju": ("cashew",),
+    "laktoz": ("lactose", "laktose"),
+    "peynir": ("cheese", "käse", "fromage"),
+    "tereyağı": ("butter", "beurre"),
+    "karides": ("shrimp", "prawn", "garnele", "crevette"),
+    "midye": ("mussel", "muschel", "moule"),
+    "sülfit": ("sulphite", "sulfite", "sulfit"),
+    "kükürt": ("sulphur", "sulfur", "schwefel"),
+}
 _E_KODU = re.compile(r"\be\s?-?(\d{3,4})\s?([a-h])?\b", re.IGNORECASE)
 
 
@@ -109,7 +130,7 @@ def bilgiler(icindekiler, nutriscore=None, besin=None, urun_adi=None) -> dict:
     ifade = {}
     for b in alerjen.bulgular:
         ifade.setdefault((b.alerjen, b.tur), b.ifade)
-    ns = (nutriscore or "").strip().upper()
+    ns = (nutriscore if isinstance(nutriscore, str) else "").strip().upper()
     return {
         "urun_adi": urun_adi.strip() if isinstance(urun_adi, str) and urun_adi.strip() else None,
         "icindekiler_var": isinstance(icindekiler, str) and bool(icindekiler.strip()),
@@ -149,7 +170,8 @@ def denetle(cikti: dict, bilgi: dict) -> str:
         if m.group(1) not in bilgideki:
             return f"bilgide olmayan E kodu: E{m.group(1)}"
     for kelime in _DENETLENEN:
-        if re.search(rf"\b{re.escape(kelime)}", metin) and kelime not in kaynak:
+        bilgide = kelime in kaynak or any(k in kaynak for k in _KARSILIK.get(kelime, ()))
+        if re.search(rf"\b{re.escape(kelime)}", metin) and not bilgide:
             return f"bilgide olmayan ifade: {kelime}"
     ns = re.search(r"nutri-?score\W{0,3}([a-e])\b", metin)
     if ns and (bilgi["nutriscore"] or "").lower() != ns.group(1):
@@ -267,8 +289,13 @@ def aciklama_uret(icindekiler, nutriscore=None, besin=None, urun_adi=None, clien
     return Sonuc(_aciklamaya(cikti, sablon), "gemini")
 
 
-def deneme(n: int = 50, bekle: float = 7.0) -> None:
-    """Rastgele n Türkiye ürününde dener; sonuçlar reports/aciklama/gemini_deneme.csv."""
+def deneme(n: int = 50, bekle: float = 4.0, tur: int = 3, tur_bekle: float = 60.0) -> None:
+    """Rastgele n Türkiye ürününde dener; sonuçlar reports/aciklama/gemini_deneme.csv.
+
+    Google tarafındaki geçici hatalarda (yoğunluk, zaman aşımı) ürün, `tur_bekle` saniye sonra
+    en fazla `tur` kez daha denenir. Böylece ölçüm Google'ın o anki yoğunluğunu değil, bizim
+    denetimimizi gösterir; hâlâ hata verenler raporda ayrıca sayılır.
+    """
     import pandas as pd
 
     from gida.veri.yukle import veri_kumesi
@@ -279,23 +306,52 @@ def deneme(n: int = 50, bekle: float = 7.0) -> None:
     df = veri_kumesi(n_ab=0)
     df = df[df.ingredients_text.notna() & (df.ingredients_text.str.len() > 20)]
     df = df.sample(n, random_state=SEED)
-    satirlar = []
-    for i, (_, r) in enumerate(df.iterrows(), 1):
-        s = aciklama_uret(r.ingredients_text, r.nutriscore_grade, r.to_dict(), r.product_name,
-                          client=client)  # fmt: skip
-        sablon = aciklama_olustur(
-            r.ingredients_text, r.nutriscore_grade, r.to_dict(), r.product_name
-        )
-        satirlar.append({"code": r.code, "kaynak": s.kaynak, "sebep": s.sebep,
-                         "gemini": s.aciklama.metin if s.kaynak == "gemini" else "",
-                         "sablon": sablon.metin, "ingredients_text": r.ingredients_text})  # fmt: skip
-        print(f"{i}/{n} {r.code} {s.kaynak} {s.sebep}", flush=True)
-        time.sleep(bekle)
-    sonuc = pd.DataFrame(satirlar)
+    sonuc: dict[str, dict] = {}
+    bekleyen = list(df.itertuples(index=False))
+    for t in range(1 + tur):
+        if t:
+            print(
+                f"--- {len(bekleyen)} ürün hata verdi; {tur_bekle:g} sn sonra {t}. tekrar",
+                flush=True,
+            )
+            time.sleep(tur_bekle)
+        hatali = []
+        for i, r in enumerate(bekleyen, 1):
+            besin = r._asdict()
+            bas = time.time()
+            s = aciklama_uret(r.ingredients_text, r.nutriscore_grade, besin, r.product_name,
+                              client=client)  # fmt: skip
+            sure = time.time() - bas
+            sablon = aciklama_olustur(r.ingredients_text, r.nutriscore_grade, besin, r.product_name)
+            sonuc[r.code] = {"code": r.code, "kaynak": s.kaynak, "sebep": s.sebep,
+                             "deneme_turu": t, "sure_sn": round(sure, 1),
+                             "gemini": s.aciklama.metin if s.kaynak == "gemini" else "",
+                             "sablon": sablon.metin,
+                             "ingredients_text": r.ingredients_text}  # fmt: skip
+            print(
+                f"{i}/{len(bekleyen)} {r.code} {s.kaynak} {s.sebep[:80]} ({sure:.1f} sn)",
+                flush=True,
+            )
+            if s.sebep.startswith("hata"):
+                hatali.append(r)
+            time.sleep(bekle)
+        bekleyen = hatali
+        if not bekleyen:
+            break
+    tablo = pd.DataFrame([sonuc[k] for k in df.code])
+    tablo["durum"] = tablo.sebep.map(
+        lambda x: "gemini" if not x else "google_hatasi" if x.startswith("hata") else
+        "denetimde_reddedildi" if x.startswith("denetim") else "diger"
+    )  # fmt: skip
     RAPOR.mkdir(parents=True, exist_ok=True)
-    sonuc.to_csv(RAPOR / "gemini_deneme.csv", index=False)
-    print(sonuc.kaynak.value_counts().to_string())
-    print(sonuc[sonuc.sebep != ""].sebep.value_counts().to_string())
+    tablo.to_csv(RAPOR / "gemini_deneme.csv", index=False)
+    print(tablo.durum.value_counts().to_string())
+    print(tablo[tablo.sebep != ""].sebep.str[:80].value_counts().to_string())
+    gem = tablo[tablo.durum == "gemini"]
+    if len(gem):
+        print(
+            f"Gemini cevabı süresi (sn): medyan {gem.sure_sn.median():.1f}, en uzun {gem.sure_sn.max():.1f}"
+        )
 
 
 def main() -> None:
@@ -303,10 +359,11 @@ def main() -> None:
     ayr.add_argument("metin", nargs="?", help="içindekiler metni ya da 'deneme'")
     ayr.add_argument("--kod", help="veri kümesindeki bir ürünün barkodu")
     ayr.add_argument("--n", type=int, default=50)
-    ayr.add_argument("--bekle", type=float, default=7.0, help="istekler arası saniye (kota)")
+    ayr.add_argument("--bekle", type=float, default=4.0, help="istekler arası saniye (kota)")
+    ayr.add_argument("--tur", type=int, default=3, help="Google hatası verenler için tekrar turu")
     arg = ayr.parse_args()
     if arg.metin == "deneme":
-        deneme(arg.n, arg.bekle)
+        deneme(arg.n, arg.bekle, arg.tur)
         return
     if arg.kod:
         from gida.veri.yukle import veri_kumesi

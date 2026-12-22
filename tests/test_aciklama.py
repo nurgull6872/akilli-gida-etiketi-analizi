@@ -76,3 +76,8 @@ def test_bilgi_tabani_kullanilir():
     assert katki[3] == "Diğer: quillaia extract (E999)"  # bilgi tabanında yok: yalnızca adı
     # Hayvansal katkı varsa "kaynağa bağlı" uyarısı gereksizdir
     assert a.bolumler["Dikkat edilmesi gerekenler"] == ["Karmin (E120) içerdiği için vegan değil."]
+
+
+def test_bos_nutriscore_ve_ad():
+    a = aciklama_olustur("Su, tuz.", nutriscore=float("nan"), urun_adi=float("nan"))
+    assert "Nutri-Score" not in a.metin

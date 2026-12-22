@@ -1,0 +1,1458 @@
+code,kaynak,sebep,deneme_turu,sure_sn,gemini,sablon,ingredients_text,durum
+8683280734289,gemini,,1,1.0,"Dubai Chocolate gluten, süt, sert kabuklu meyveler ve soya içeriyor. Üründe 1 katkı maddesi var ve Nutri-Score değeri E.
+
+Alerjenler:
+- İçerir: gluten, süt, sert kabuklu meyveler ve soya. Alerjen içermeyen başka bir ifade yok.
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (1):
+- Lesitin (E322): Yağ ile suyun ayrışmadan karışık kalmasını sağlar (emülgatör). Genellikle soya ya da ayçiçeğinden, bazen yumurtadan elde edilir.
+
+Besin değeri:
+- Nutri-Score E, yani besin kalitesi en düşük grupta. Yağ (100 gramında 40 g), doymuş yağ (20 g) ve şeker (32 g) yüksek; tuz (0,2 g) ise düşük düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Dubai Chocolate: Gluten, süt, sert kabuklu meyveler ve soya içeriyor; 1 katkı maddesi var. Nutri-Score: E.
+
+Alerjenler:
+- İçerir: gluten (wheat), süt (milk), sert kabuklu meyveler (pistachio) ve soya (soy)
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (1):
+- Lesitin (E322): Yağ ile suyun ayrışmadan karışık kalmasını sağlar (emülgatör). Genellikle soya ya da ayçiçeğinden, bazen yumurtadan elde edilir.
+
+Besin değeri:
+- Nutri-Score E: besin kalitesi en düşük grupta.
+- Yağ yüksek: 100 g'da 40 g
+- Doymuş yağ yüksek: 100 g'da 20 g
+- Şeker yüksek: 100 g'da 32 g
+- Tuz düşük: 100 g'da 0,2 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Dark chocolate (60%): sugar, cocoa mass, cocoa butter, whole milk powder, demineralized whey powder, skimmed milk powder, soy lecithin, natural vanilla flavor; pistachio cream filling (33.5%): pistachio (50%), sugar, vegetable oil (sunflower, palm), whole milk powder, demineralized whey powder, sunflower lecithin, tocopherol, salt; kataifi (6.5%): wheat flour, water.",gemini
+8690504065630,sablon,denetim: bilgide olmayan ifade: buğday,0,1.1,,"Ülker Magma Caramel Cake 65 g: Yumurta, gluten, süt ve soya içeriyor; 14 katkı maddesi var. Nutri-Score: E.
+
+Alerjenler:
+- İçerir: yumurta (egg), gluten (wheat), süt (milk) ve soya (soy)
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+- Süt ve yumurta içerdiği için vegan değil.
+
+Katkı maddeleri (14):
+- Sorbitol (E420): Tatlandırıcı ve nem tutucudur; şekerden daha az kalorilidir. Çok tüketilirse müshil (ishal yapıcı) etki gösterebilir.
+- Gliserol (E422): Nem tutarak ürünün kurumasını önler ve yumuşak kalmasını sağlar. Bitkisel ya da hayvansal yağlardan elde edilebilir.
+- Difosfatlar (E450): Kabartma tozlarında kabartıcı olarak; et ürünlerinde su tutmak için kullanılır.
+- Sodyum karbonat (E500): Hamurun kabarmasını sağlar ve asitliği düzenler. Bu gruptaki sodyum bikarbonat, evlerde kullanılan karbonattır.
+- Modifiye nişasta (E14XX): Isı, asit gibi işlemlerle özellikleri değiştirilmiş nişastadır; kıvam arttırıcı olarak kullanılır. ""Modifiye"" kelimesi genetiği değiştirilmiş anlamına gelmez.
+- Yağ asitlerinin mono ve digliseritleri (E471): Yağ ile suyun karışık kalmasını sağlar, kek ve ekmeğin yumuşak kalmasına yardım eder (emülgatör). Bitkisel ya da hayvansal yağlardan üretilebilir.
+- Yağ asitlerinin poligliserol esterleri (E475): Kek ve kremalarda yağ ile suyun karışık kalmasını sağlar (emülgatör). Bitkisel ya da hayvansal yağlardan üretilebilir.
+- Lesitin (E322): Yağ ile suyun ayrışmadan karışık kalmasını sağlar (emülgatör). Genellikle soya ya da ayçiçeğinden, bazen yumurtadan elde edilir.
+- Guar gam (E412): Guar bitkisinin tohumundan elde edilen kıvam arttırıcıdır.
+- Sorbik asit (E200): Küf ve maya oluşumunu önler (koruyucu).
+- Potasyum sorbat (E202): Küf ve maya oluşumunu yavaşlatarak ürünün raf ömrünü uzatır (koruyucu).
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Diğer: propane (E944) ve propane-1\ (E477)
+- EFSA'ya göre difosfatlar (E450), sorbik asit (E200) ve potasyum sorbat (E202) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score E: besin kalitesi en düşük grupta.
+- Yağ yüksek: 100 g'da 18 g
+- Doymuş yağ yüksek: 100 g'da 8 g
+- Şeker yüksek: 100 g'da 24 g
+- Tuz orta: 100 g'da 1 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Water, *wheat flour*, sugar, *egg*, vegetable oils (cottonseed, palm, fully hydrogenated palm), maltodextrin, humectants (sorbitol, glycerol), sweetened condensed semi-skimmed *milk*, skimmed *milk powder*, apple juice concentrate, starch, *wheat fibre*, raising agents (disodium diphosphate, sodium hydrogen carbonate), modified starch, emulsifiers (propane-1,2-diol esters of fatty acids, mono - and diglycerides of fatty acids, polyglycerol esters of fatty acids, *soy lecithin*), salt, flavourings, thickener (guar gum), preservatives (sorbic acid, potassium sorbate), cream (*milk*), acidity regulator (citric acid).",denetimde_reddedildi
+8690506544447,gemini,,0,0.9,"Üründe alerjen bulunmuyor ve toplam 6 katkı maddesi yer alıyor.
+
+Alerjenler:
+- İçerir veya içerebilir bilgisi bulunan herhangi bir alerjen yok.
+
+Dikkat edilmesi gerekenler:
+- Gliserol (E422) bitkisel ya da hayvansal kaynaklı olabilir; vegan olup olmadığı etiketten anlaşılamıyor.
+
+Katkı maddeleri (6):
+- Gliserol (E422): Nem tutarak ürünün kurumasını önler ve yumuşak kalmasını sağlar. Bitkisel ya da hayvansal yağlardan elde edilebilir.
+- Propilen glikol (E1520): Aromaları çözmek ve taşımak için kullanılır; nem tutucudur.
+- Sodyum benzoat (E211): İçecek, sos ve turşu gibi asitli ürünlerde küf ve maya oluşumunu önler (koruyucu).
+- Potasyum sorbat (E202): Küf ve maya oluşumunu yavaşlatarak ürünün raf ömrünü uzatır (koruyucu).
+- Kalsiyum disodyum edta (E385): Mayonez ve soslarda metallerin yol açtığı renk ve tat bozulmasını önler.
+- Diğer: titanyum dioksit (E171)
+- EFSA'ya göre sodyum benzoat (E211) ve potasyum sorbat (E202) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Bildirimi zorunlu alerjen içermiyor görünüyor; 6 katkı maddesi var.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Dikkat edilmesi gerekenler:
+- Gliserol (E422) bitkisel ya da hayvansal kaynaklı olabilir; vegan olup olmadığı etiketten anlaşılamıyor.
+
+Katkı maddeleri (6):
+- Gliserol (E422): Nem tutarak ürünün kurumasını önler ve yumuşak kalmasını sağlar. Bitkisel ya da hayvansal yağlardan elde edilebilir.
+- Propilen glikol (E1520): Aromaları çözmek ve taşımak için kullanılır; nem tutucudur.
+- Sodyum benzoat (E211): İçecek, sos ve turşu gibi asitli ürünlerde küf ve maya oluşumunu önler (koruyucu).
+- Potasyum sorbat (E202): Küf ve maya oluşumunu yavaşlatarak ürünün raf ömrünü uzatır (koruyucu).
+- Kalsiyum disodyum edta (E385): Mayonez ve soslarda metallerin yol açtığı renk ve tat bozulmasını önler.
+- Diğer: titanyum dioksit (E171)
+- EFSA'ya göre sodyum benzoat (E211) ve potasyum sorbat (E202) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Sodium Palmate, Aqua, Sodium Palm Kernelate, Glycerin, Sodium Chloride, Fragrance (Parfum), Palm Kernel Acid, Sodium PCA, Propylene Glycol, Sea Salt (Maris Sal), Fucus Vesiculosus Extract, Laminaria Digitata (Brown Algae) Extract, Laminaria Hyperborea Extract, Sodium Benzoate, Potassium Sorbate, Tetrasodium EDTA, Tetrasodium Etidronate, Coumarin, Limonene, Titanium Dioxide (CI 77891)",gemini
+8690612518622,gemini,,0,1.0,"Kıymalı Mantı yumurta ve gluten içeriyor. Üründe 2 katkı maddesi var ve Nutri-Score değeri C.
+
+Alerjenler:
+- İçerir: yumurta ve gluten (buğday).
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+- Yumurta içerdiği için vegan değil.
+
+Katkı maddeleri (2):
+- Monosodyum glutamat (E621): Yemeklere ""umami"" denen lezzeti verir (aroma arttırıcı). Glutamat domates ve peynir gibi besinlerde doğal olarak da bulunur.
+- Lesitin (E322): Yağ ile suyun ayrışmadan karışık kalmasını sağlar (emülgatör). Genellikle soya ya da ayçiçeğinden, bazen yumurtadan elde edilir.
+- EFSA'ya göre monosodyum glutamat (E621) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score C, yani besin kalitesi orta. Yağ (100 gramında 2,8 g), doymuş yağ (1,3 g) ve şeker (3,3 g) düşük; tuz (1,1 g) orta düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Kıymalı Mantı: Yumurta ve gluten içeriyor; 2 katkı maddesi var. Nutri-Score: C.
+
+Alerjenler:
+- İçerir: yumurta ve gluten (buğday)
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+- Yumurta içerdiği için vegan değil.
+
+Katkı maddeleri (2):
+- Monosodyum glutamat (E621): Yemeklere ""umami"" denen lezzeti verir (aroma arttırıcı). Glutamat domates ve peynir gibi besinlerde doğal olarak da bulunur.
+- Lesitin (E322): Yağ ile suyun ayrışmadan karışık kalmasını sağlar (emülgatör). Genellikle soya ya da ayçiçeğinden, bazen yumurtadan elde edilir.
+- EFSA'ya göre monosodyum glutamat (E621) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score C: besin kalitesi orta.
+- Yağ düşük: 100 g'da 2,8 g
+- Doymuş yağ düşük: 100 g'da 1,3 g
+- Şeker düşük: 100 g'da 3,3 g
+- Tuz orta: 100 g'da 1,1 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","_Buğday unu_, su, _buğday irmiği_, soğan, _pastorize yumurta_, _galeta unu_ (_buğday unu_, su tuz, maya), dana kıyma (%2), bitkisel yağlar (değişen miktarlarda ayçiçek, palm, kanola), tuz, mısır nişastası, baharat karışımı (ışınlanmıştır),aroma vericiler,aroma arttırıcı (monosodyum glutamat ),şeker,maya ekstraktı,emülgatör(ayçiçek lesitini)",gemini
+8691520109490,gemini,,0,0.9,"Ürün soya içeriyor ve 3 katkı maddesi bulunuyor. Alerjen olarak sadece soya yer alıyor.
+
+Alerjenler:
+- İçerir: soya.
+
+Katkı maddeleri (3):
+- Askorbik asit (E300): C vitaminidir. Ürünün oksitlenip renginin ve tadının bozulmasını önler (antioksidan); unda hamurun kalitesini iyileştirmek için de kullanılır.
+- Polifosfatlar (E452): Et ürünlerinde su tutmak ve eritme peynirinde kıvamı düzenlemek için kullanılır.
+- Sodyum nitrit (E250): Sucuk, salam gibi et ürünlerinde tehlikeli bakterilerin (botulizm) üremesini önler ve pembe rengi korur.
+- EFSA'ya göre polifosfatlar (E452) ve sodyum nitrit (E250) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Soya içeriyor; 3 katkı maddesi var.
+
+Alerjenler:
+- İçerir: soya (soyarak)
+
+Katkı maddeleri (3):
+- Askorbik asit (E300): C vitaminidir. Ürünün oksitlenip renginin ve tadının bozulmasını önler (antioksidan); unda hamurun kalitesini iyileştirmek için de kullanılır.
+- Polifosfatlar (E452): Et ürünlerinde su tutmak ve eritme peynirinde kıvamı düzenlemek için kullanılır.
+- Sodyum nitrit (E250): Sucuk, salam gibi et ürünlerinde tehlikeli bakterilerin (botulizm) üremesini önler ve pembe rengi korur.
+- EFSA'ya göre polifosfatlar (E452) ve sodyum nitrit (E250) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","aytaç Kalite ve Güvencesi ile... Ciftlik 2026 250127 17:40:37 EVLİK DANA SUCUK AÇ ÇİFTLİK EVLİK DANA SUCUK cindekiler: Dana eti, siğır yağı, baharat kanşimi, tuz, antioksidan (askorbik asit), stabilizör (sodyum polifosfat ayuru (sodyum nitrit). Domuz kaynaklı hiçbir bileşen içermez. Ambalaj apimadan son tüketim tarihine kadar buzdrabinda tazeliğini korur. Son tüketim tarihi(STT) ve parti no(P.NO) ambalajin üzerindedir. Son tüketim tarihinden önce tüketiniz. 0 °C/+4 °C'de muhafaza ediniz. Ürünlerimiz İslami usullere göre veteriner hekim kontrolünde kesilmiş etlerden üretilmiştir. Koruyucu atmosferde ambalajanmıştır. Kifini soyarak tüketiniz Gradici Firma: Aytaç Gida Yatırım San. ve Tic. A.Ş. İstasyon Mah. Bediönü Mevki Çerkes ÇANKIRI Menşe Ülke: Türkiye Net: 300ge No: MÜŞTERİ İLETİŞİM MERKEZİ 4986-92 CONSUMER SERVICE +90 212 567 1 567 fo/aytaclezzetleri www.aytac.com.tr 6052002466 YILDIZ HOLDING 8 691520 109490 ENERJI VE Enerj - Daymus Karbonhi Sekarier Pratein",gemini
+8690146124436,gemini,,0,1.3,"Bebeto Watermelon şeker oranı yüksek bir üründür ve 3 katkı maddesi içeriyor. Alerjen bilgisi bulunmuyor.
+
+Alerjenler:
+- İçerir veya içerebilir bilgisi yer almıyor.
+
+Dikkat edilmesi gerekenler:
+- Balmumu (E901) içerdiği için vegan değil.
+
+Katkı maddeleri (3):
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Balmumu (E901): Arıların ürettiği mumdur; şekerleme ve meyvelerin yüzeyini parlatır.
+- Parlak mavi (E133): Sentetik bir mavi renk vericidir.
+- EFSA'ya göre parlak mavi (E133) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski orta. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score D, yani besin kalitesi düşük. Şeker (100 gramında 46 g) yüksek; yağ, doymuş yağ ve tuz düşük düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Bebeto Watermelon: Bildirimi zorunlu alerjen içermiyor görünüyor; 3 katkı maddesi var. Nutri-Score: D.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Dikkat edilmesi gerekenler:
+- Balmumu (E901) içerdiği için vegan değil.
+
+Katkı maddeleri (3):
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Balmumu (E901): Arıların ürettiği mumdur; şekerleme ve meyvelerin yüzeyini parlatır.
+- Parlak mavi (E133): Sentetik bir mavi renk vericidir.
+- EFSA'ya göre parlak mavi (E133) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski orta. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score D: besin kalitesi düşük.
+- Yağ düşük: 100 g'da 0 g
+- Doymuş yağ düşük: 100 g'da 0 g
+- Şeker yüksek: 100 g'da 46 g
+- Tuz düşük: 100 g'da 0,1 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Glucose syrup, sugar, gelatine, dextrose, acid (citric acid), flavourings, fruit and plant concentrates (safflower, spirulina, apple, radish, sweet potato, blackcurrant, carrot, pumpkin), glazing agents (vegetable oil, beeswax), invert sugar syrup, colour (E133)",gemini
+8690767710025,gemini,,0,0.8,"Tatlım isimli ürün süt içeriyor. Üründe 1 katkı maddesi var.
+
+Alerjenler:
+- İçerir: süt (milk).
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (1):
+- Ksantan gam (E415): Bakteri fermentasyonuyla üretilen bir kıvam arttırıcıdır; sos ve içeceklerde kıvam verir, karışımın ayrışmasını önler.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","tatlım: Süt içeriyor; 1 katkı maddesi var.
+
+Alerjenler:
+- İçerir: süt (milk)
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (1):
+- Ksantan gam (E415): Bakteri fermentasyonuyla üretilen bir kıvam arttırıcıdır; sos ve içeceklerde kıvam verir, karışımın ayrışmasını önler.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Pasteurized, cow's milk, table sugar, starch, cocoa chocolate (0.1.) thickener (xanthan gum)",gemini
+8690982012911,gemini,,0,8.0,"Carrefour Red Pepper Stuffed Olives adlı üründe bildirilen alerjen yok. Üründe 4 katkı maddesi var ve Nutri-Score değeri D.
+
+Alerjenler:
+- İçerir veya içerebilir bilgisi bulunan alerjen yok.
+
+Katkı maddeleri (4):
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Laktik asit (E270): Ekşilik verir ve asitliği düzenler; fermentasyonla üretilir. Adına rağmen genellikle süt içermez.
+- Kalsiyum klorür (E509): Peynir yapımında sütün pıhtılaşmasına yardım eder; konservelerde sebzelerin sert kalmasını sağlar.
+- Askorbik asit (E300): C vitaminidir. Ürünün oksitlenip renginin ve tadının bozulmasını önler (antioksidan); unda hamurun kalitesini iyileştirmek için de kullanılır.
+- EFSA'ya göre kalsiyum klorür (E509) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski orta. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score D, yani besin kalitesi düşük. Tuz yüksek (100 g'da 3,2 g); yağ (12,9 g) ve doymuş yağ (2,5 g) orta; şeker (0 g) düşük düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Carrefour Red Pepper Stuffed Olives: Bildirimi zorunlu alerjen içermiyor görünüyor; 4 katkı maddesi var. Nutri-Score: D.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Katkı maddeleri (4):
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Laktik asit (E270): Ekşilik verir ve asitliği düzenler; fermentasyonla üretilir. Adına rağmen genellikle süt içermez.
+- Kalsiyum klorür (E509): Peynir yapımında sütün pıhtılaşmasına yardım eder; konservelerde sebzelerin sert kalmasını sağlar.
+- Askorbik asit (E300): C vitaminidir. Ürünün oksitlenip renginin ve tadının bozulmasını önler (antioksidan); unda hamurun kalitesini iyileştirmek için de kullanılır.
+- EFSA'ya göre kalsiyum klorür (E509) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski orta. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score D: besin kalitesi düşük.
+- Yağ orta: 100 g'da 12,9 g
+- Doymuş yağ orta: 100 g'da 2,5 g
+- Şeker düşük: 100 g'da 0 g
+- Tuz yüksek: 100 g'da 3,2 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Table green olives, red pepper (11%) drinking water, cooking salt, acidity regulator (citric acid, lactic acid), structure hardener (calcium chloride), antioxidant (ascorbic acid). May contain olive seeds and fragments thereof.",gemini
+8692971485003,gemini,,0,1.2,"Hirse flips alerjen içermiyor ve katkı maddesi bulunmuyor. Yağ orta düzeyde, diğer besin değerleri düşük.
+
+Alerjenler:
+- İçerir veya içerebilir olarak bildirilen bir alerjen yok.
+
+Besin değeri:
+- Yağ orta (100 gramında 4 g); doymuş yağ (1 g), şeker (0,8 g) ve tuz (0,1 g) düşük düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Hirse flips: Bildirimi zorunlu alerjen içermiyor görünüyor; katkı maddesi bulunmadı.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Besin değeri:
+- Yağ orta: 100 g'da 4 g
+- Doymuş yağ düşük: 100 g'da 1 g
+- Şeker düşük: 100 g'da 0,8 g
+- Tuz düşük: 100 g'da 0,1 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","99,85 % Hirsevollkornmehil*, 0,15 % Meersalz. *aus biologischer Landwirtschaft",gemini
+8684076545034,sablon,denetim: bilgide olmayan ifade: fıstık,0,1.0,,"Bang rice cake with peanut flavor: Yer fıstığı içeriyor; 1 katkı maddesi var. Nutri-Score: E.
+
+Alerjenler:
+- İçerir: yer fıstığı (peanut)
+
+Dikkat edilmesi gerekenler:
+- Lesitin (E322) bitkisel ya da hayvansal kaynaklı olabilir; vegan olup olmadığı etiketten anlaşılamıyor.
+
+Katkı maddeleri (1):
+- Lesitin (E322): Yağ ile suyun ayrışmadan karışık kalmasını sağlar (emülgatör). Genellikle soya ya da ayçiçeğinden, bazen yumurtadan elde edilir.
+
+Besin değeri:
+- Nutri-Score E: besin kalitesi en düşük grupta.
+- Yağ yüksek: 100 g'da 18,2 g
+- Doymuş yağ yüksek: 100 g'da 8,2 g
+- Şeker düşük: 100 g'da 2 g
+- Tuz yüksek: 100 g'da 2,3 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Corn 37.81%, Rice 51.25%, Peanut Flavor Seasoning 4.68%, Vegetable Oil (Palm), Salt, Emulsifier (Sunflower Lecithin).",denetimde_reddedildi
+8697916020158,gemini,,0,1.3,"Dermolik Special Gold Maske 15 ml, bildirimi zorunlu alerjen içermiyor ve üründe 4 katkı maddesi var.
+
+Alerjenler:
+- İçerdiği bildirilen herhangi bir alerjen yok.
+
+Dikkat edilmesi gerekenler:
+- Gliserol (E422) bitkisel ya da hayvansal kaynaklı olabilir; vegan olup olmadığı etiketten anlaşılamıyor.
+
+Katkı maddeleri (4):
+- Gliserol (E422): Nem tutarak ürünün kurumasını önler ve yumuşak kalmasını sağlar. Bitkisel ya da hayvansal yağlardan elde edilebilir.
+- Ksantan gam (E415): Bakteri fermentasyonuyla üretilen bir kıvam arttırıcıdır; sos ve içeceklerde kıvam verir, karışımın ayrışmasını önler.
+- Diğer: polyvinyl alcohol (E1203) ve polyoxyethylene sorbitan monooleate (E433)
+- EFSA'ya göre polyoxyethylene sorbitan monooleate (E433) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski orta. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Dermolik Special Gold Maske 15 ml: Bildirimi zorunlu alerjen içermiyor görünüyor; 4 katkı maddesi var.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Dikkat edilmesi gerekenler:
+- Gliserol (E422) bitkisel ya da hayvansal kaynaklı olabilir; vegan olup olmadığı etiketten anlaşılamıyor.
+
+Katkı maddeleri (4):
+- Gliserol (E422): Nem tutarak ürünün kurumasını önler ve yumuşak kalmasını sağlar. Bitkisel ya da hayvansal yağlardan elde edilebilir.
+- Ksantan gam (E415): Bakteri fermentasyonuyla üretilen bir kıvam arttırıcıdır; sos ve içeceklerde kıvam verir, karışımın ayrışmasını önler.
+- Diğer: polyvinyl alcohol (E1203) ve polyoxyethylene sorbitan monooleate (E433)
+- EFSA'ya göre polyoxyethylene sorbitan monooleate (E433) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski orta. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Aqua, Alcohol Denat., Polyvinyl Alcohol, PVP, Clay, Glycerin, Polysorbate 80, Xanthan Gum, Panthenol",gemini
+4068134020475,gemini,,0,0.7,"FUSSWOHL Fussbutter süt içeriyor ve 5 katkı maddesi barındırıyor.
+
+Alerjenler:
+- Süt (butter) içeriyor. Başka alerjen yok.
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (5):
+- Gliserol (E422): Nem tutarak ürünün kurumasını önler ve yumuşak kalmasını sağlar. Bitkisel ya da hayvansal yağlardan elde edilebilir.
+- Ksantan gam (E415): Bakteri fermentasyonuyla üretilen bir kıvam arttırıcıdır; sos ve içeceklerde kıvam verir, karışımın ayrışmasını önler.
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Diğer: üre (E927b) ve benzil alkol (E1519)
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","FUSSWOHL Fussbutter: Süt içeriyor; 5 katkı maddesi var.
+
+Alerjenler:
+- İçerir: süt (butter)
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (5):
+- Gliserol (E422): Nem tutarak ürünün kurumasını önler ve yumuşak kalmasını sağlar. Bitkisel ya da hayvansal yağlardan elde edilebilir.
+- Ksantan gam (E415): Bakteri fermentasyonuyla üretilen bir kıvam arttırıcıdır; sos ve içeceklerde kıvam verir, karışımın ayrışmasını önler.
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Diğer: üre (E927b) ve benzil alkol (E1519)
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Aqua, Cetearyl Alcohol, Butyrospermum Parkii Butter, Polyglyceryl-3 Methylglucose Distearate, Helianthus Annuus (Sunflower) Seed Oil, Cocoglycerides, Cetyl Ricinoleate, Glycerin, Myristyl Myrisate, Cera Alba, Persea Gratissima (Avocado) Oil, Urea, Parfum, Phenoxyethanol, Xanthan Gum, Citric Acid, Benzyl Alcohol, Tocopherol, Tetramethyl Acetyloctahhydronaphthalens, Limonene, Citrus Aurantium Peel Oil, Linalyl Acetate, Linalool, Citrus Aurantium Bergamia Peel Oil, Geraniol, Citral, Rose Ketones, Pinene",gemini
+8690982036290,gemini,,0,1.4,"Selection Avokadolu Sos, D besin kalitesine sahip ve 6 katkı maddesi içeriyor. Alerjen bilgisi bulunmuyor.
+
+Alerjenler:
+- İçerir veya içerebilir bilgisi yer almıyor.
+
+Katkı maddeleri (6):
+- Modifiye nişasta (E14XX): Isı, asit gibi işlemlerle özellikleri değiştirilmiş nişastadır; kıvam arttırıcı olarak kullanılır. ""Modifiye"" kelimesi genetiği değiştirilmiş anlamına gelmez.
+- Ksantan gam (E415): Bakteri fermentasyonuyla üretilen bir kıvam arttırıcıdır; sos ve içeceklerde kıvam verir, karışımın ayrışmasını önler.
+- Potasyum sorbat (E202): Küf ve maya oluşumunu yavaşlatarak ürünün raf ömrünü uzatır (koruyucu).
+- Sodyum benzoat (E211): İçecek, sos ve turşu gibi asitli ürünlerde küf ve maya oluşumunu önler (koruyucu).
+- Askorbik asit (E300): C vitaminidir. Ürünün oksitlenip renginin ve tadının bozulmasını önler (antioksidan); unda hamurun kalitesini iyileştirmek için de kullanılır.
+- Diğer: klorofil (E140)
+- EFSA'ya göre potasyum sorbat (E202) ve sodyum benzoat (E211) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score D, yani besin kalitesi düşük. Tuz yüksek (100 gramında 2,3 g); yağ (15,4 g), doymuş yağ (2,2 g) ve şeker (11,4 g) orta düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Selection Avokadolu Sos: Bildirimi zorunlu alerjen içermiyor görünüyor; 6 katkı maddesi var. Nutri-Score: D.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Katkı maddeleri (6):
+- Modifiye nişasta (E14XX): Isı, asit gibi işlemlerle özellikleri değiştirilmiş nişastadır; kıvam arttırıcı olarak kullanılır. ""Modifiye"" kelimesi genetiği değiştirilmiş anlamına gelmez.
+- Ksantan gam (E415): Bakteri fermentasyonuyla üretilen bir kıvam arttırıcıdır; sos ve içeceklerde kıvam verir, karışımın ayrışmasını önler.
+- Potasyum sorbat (E202): Küf ve maya oluşumunu yavaşlatarak ürünün raf ömrünü uzatır (koruyucu).
+- Sodyum benzoat (E211): İçecek, sos ve turşu gibi asitli ürünlerde küf ve maya oluşumunu önler (koruyucu).
+- Askorbik asit (E300): C vitaminidir. Ürünün oksitlenip renginin ve tadının bozulmasını önler (antioksidan); unda hamurun kalitesini iyileştirmek için de kullanılır.
+- Diğer: klorofil (E140)
+- EFSA'ya göre potasyum sorbat (E202) ve sodyum benzoat (E211) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score D: besin kalitesi düşük.
+- Yağ orta: 100 g'da 15,4 g
+- Doymuş yağ orta: 100 g'da 2,2 g
+- Şeker orta: 100 g'da 11,4 g
+- Tuz yüksek: 100 g'da 2,3 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Su, ayçiçek yağı, şeker, sirke, baharat, 3% avokado yağı, zeytin yağı, tuz, modifiye mısır nişastası, ksantan gam, klorofil, 0.01% avokado tozu, potasyum sorbat, sodyum benzoat, askorbik asit",gemini
+8691707062754,gemini,,0,0.9,"WAPPS COOKIE & CARAMEL BAR besin kalitesi en düşük grupta yer alıyor ve katkı maddesi içermiyor. Şeker, yağ ve doymuş yağ oranları yüksek.
+
+Alerjenler:
+- Bilinen alerjen içermiyor.
+
+Besin değeri:
+- Nutri-Score E, yani besin kalitesi en düşük grupta. Şeker (100 gramında 43 g), yağ (24 g) ve doymuş yağ (15 g) yüksek; tuz (0,7 g) orta düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","WAPPS COOKIE & CARAMEL BAR: Bildirimi zorunlu alerjen içermiyor görünüyor; katkı maddesi bulunmadı. Nutri-Score: E.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Besin değeri:
+- Nutri-Score E: besin kalitesi en düşük grupta.
+- Yağ yüksek: 100 g'da 24 g
+- Doymuş yağ yüksek: 100 g'da 15 g
+- Şeker yüksek: 100 g'da 43 g
+- Tuz orta: 100 g'da 0,7 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","INGREDIENTES: Barra de Galleta (23%) con Caramelo Bañada (32%) en Cubiertas de Cacao (45%) (Azúcar, aceite vegetal (palma), suero de leche en polvo (producto de leche), leche entera en polvo, masa de cacao, emulsionante (fosfatide de amonio), saborizante (caramelo)).",gemini
+8696740100050,gemini,,0,0.9,"Kuru kayısı sülfit içeriyor ve 1 katkı maddesi barındırıyor. Nutri-Score değeri C seviyesinde.
+
+Alerjenler:
+- İçerir: sülfit (sulphur dioxide).
+
+Katkı maddeleri (1):
+- Kükürt dioksit (E220)
+- EFSA'ya göre kükürt dioksit (E220) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score C, yani besin kalitesi orta. Şeker yüksek (100 gramında 37,5 g); yağ (0,5 g), doymuş yağ (0 g) ve tuz (0,1 g) düşük düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Dried apricots: Sülfit içeriyor; 1 katkı maddesi var. Nutri-Score: C.
+
+Alerjenler:
+- İçerir: sülfit (sulphur dioxide)
+
+Katkı maddeleri (1):
+- Kükürt dioksit (E220)
+- EFSA'ya göre kükürt dioksit (E220) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score C: besin kalitesi orta.
+- Yağ düşük: 100 g'da 0,5 g
+- Doymuş yağ düşük: 100 g'da 0 g
+- Şeker yüksek: 100 g'da 37,5 g
+- Tuz düşük: 100 g'da 0,1 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Apricots, sulphur dioxide added as a preservative",gemini
+8695077080912,gemini,,0,0.9,"Peynir Çeşnili Mısır Cips süt içeriyor. Üründe 3 katkı maddesi var ve Nutri-Score değeri E.
+
+Alerjenler:
+- İçerir: süt.
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (3):
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Beta karoten (E160a): Turuncu-sarı renk verir. Havuçta doğal olarak bulunur; vücutta A vitaminine dönüşebilir.
+- Silikon dioksit (E551): Toz ürünlerde topaklanmayı önler.
+
+Besin değeri:
+- Nutri-Score E, yani besin kalitesi en düşük grupta. Yağ (100 gramında 20,6 g) ve doymuş yağ (9 g) yüksek; şeker (0,6 g) düşük ve tuz (1,4 g) orta düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Peynir Çeşnili Mısır Cips: Süt içeriyor; 3 katkı maddesi var. Nutri-Score: E.
+
+Alerjenler:
+- İçerir: süt (peynir)
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (3):
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Beta karoten (E160a): Turuncu-sarı renk verir. Havuçta doğal olarak bulunur; vücutta A vitaminine dönüşebilir.
+- Silikon dioksit (E551): Toz ürünlerde topaklanmayı önler.
+
+Besin değeri:
+- Nutri-Score E: besin kalitesi en düşük grupta.
+- Yağ yüksek: 100 g'da 20,6 g
+- Doymuş yağ yüksek: 100 g'da 9 g
+- Şeker düşük: 100 g'da 0,6 g
+- Tuz orta: 100 g'da 1,4 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Mısır unu, mısır nişastası, bitkisel yağ, peynir çeşnisi (_süt_ tozu, _peyniraltı suyu tozu_, peynir tozu, tuz, şeker, aroma vericiler, maya ekstraktı, soğan tozu, sarımsak tozu, asitliği düzenleyici (sitrik asit), renklendirici (beta-karoten), topaklanmayı önleyici (silisyum dioksit))",gemini
+8690558030875,gemini,,1,1.5,"Obsesso 250 milim iced coffee latte inek sütü içeriyor. Üründe 5 katkı maddesi var.
+
+Alerjenler:
+- İçerir: inek sütü.
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (5):
+- Selüloz (E460): Bitki lifidir; dolgu maddesi olarak ve topaklanmayı önlemek için kullanılır.
+- Selüloz gam (E466): Bitkilerdeki selülozdan elde edilen kıvam arttırıcıdır.
+- Karragenan (E407): Kırmızı deniz yosunundan elde edilir; süt ürünleri ve tatlılarda kıvam ve jel yapısı verir.
+- Sodyum fosfat (E339): Asitliği düzenler; eritme peynirinde kıvamı düzenler.
+- Diğer: potasyum karbonat (E501)
+- EFSA'ya göre karragenan (E407) ve sodyum fosfat (E339) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Obsesso 250 milim iced coffee latte: Süt içeriyor; 5 katkı maddesi var.
+
+Alerjenler:
+- İçerir: süt (inek sütü)
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (5):
+- Selüloz (E460): Bitki lifidir; dolgu maddesi olarak ve topaklanmayı önlemek için kullanılır.
+- Selüloz gam (E466): Bitkilerdeki selülozdan elde edilen kıvam arttırıcıdır.
+- Karragenan (E407): Kırmızı deniz yosunundan elde edilir; süt ürünleri ve tatlılarda kıvam ve jel yapısı verir.
+- Sodyum fosfat (E339): Asitliği düzenler; eritme peynirinde kıvamı düzenler.
+- Diğer: potasyum karbonat (E501)
+- EFSA'ya göre karragenan (E407) ve sodyum fosfat (E339) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Kahve %60 (Su, çözünebilir kahve), pastörize inek sütü (%36), şeker (pancar şekeri kullanılır), aroma verici (hindistan cevizi), kıvam arttırıcılar (selüloz, selüloz gam, karragenan), asitlik düzenleyici (trisodyum fosfat, potasyum karbonat) içerir.",gemini
+8690766009205,gemini,,0,5.8,"Çizi Cheese Cracker gluten, süt ve sülfit içeriyor; yumurta, sert kabuklu meyveler, susam ve soya içerebilir. Üründe 4 katkı maddesi var ve Nutri-Score değeri E.
+
+Alerjenler:
+- İçerir: gluten (wheat), süt (whey) ve sülfit (metabisulphite). Yumurta, sert kabuklu meyveler, susam ve soya içerebilir.
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (4):
+- Amonyum karbonat (E503): Özellikle bisküvilerde hamuru kabartır; pişirme sırasında gaz olarak uçar.
+- Sodyum karbonat (E500): Hamurun kabarmasını sağlar ve asitliği düzenler. Bu gruptaki sodyum bikarbonat, evlerde kullanılan karbonattır.
+- Difosfatlar (E450): Kabartma tozlarında kabartıcı olarak; et ürünlerinde su tutmak için kullanılır.
+- Sodyum metabisülfit (E223): Kurutulmuş meyve gibi ürünlerde kararmayı ve bozulmayı önler (koruyucu, antioksidan). Bir sülfittir; sülfite duyarlı kişilerde, özellikle bazı astım hastalarında tepkiye yol açabilir.
+- EFSA'ya göre difosfatlar (E450) ve sodyum metabisülfit (E223) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score E, yani besin kalitesi en düşük grupta. Yağ (100 gramında 20 g), doymuş yağ (9,6 g) ve tuz (3 g) yüksek; şeker (7,3 g) orta düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Çizi Cheese Cracker: Gluten, süt ve sülfit içeriyor; 4 katkı maddesi var. Nutri-Score: E.
+
+Alerjenler:
+- İçerir: gluten (wheat), süt (whey) ve sülfit (metabisulphite)
+- Eser miktarda içerebilir: yumurta, sert kabuklu meyveler, susam ve soya
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (4):
+- Amonyum karbonat (E503): Özellikle bisküvilerde hamuru kabartır; pişirme sırasında gaz olarak uçar.
+- Sodyum karbonat (E500): Hamurun kabarmasını sağlar ve asitliği düzenler. Bu gruptaki sodyum bikarbonat, evlerde kullanılan karbonattır.
+- Difosfatlar (E450): Kabartma tozlarında kabartıcı olarak; et ürünlerinde su tutmak için kullanılır.
+- Sodyum metabisülfit (E223): Kurutulmuş meyve gibi ürünlerde kararmayı ve bozulmayı önler (koruyucu, antioksidan). Bir sülfittir; sülfite duyarlı kişilerde, özellikle bazı astım hastalarında tepkiye yol açabilir.
+- EFSA'ya göre difosfatlar (E450) ve sodyum metabisülfit (E223) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score E: besin kalitesi en düşük grupta.
+- Yağ yüksek: 100 g'da 20 g
+- Doymuş yağ yüksek: 100 g'da 9,6 g
+- Şeker orta: 100 g'da 7,3 g
+- Tuz yüksek: 100 g'da 3 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Wheat flour, vegetable fat (palm), raising agents (ammonium hydrogen carbonate, sodium hydrogen carbonate, disodium diphosphate), whey powder, salt, invert sugar syrup, sugar, flavourings (contain milk), skimmed milk powder, cheese powder (0,2 %), flour treatment agent (sodium metabisulphite). May contain traces of egg, soy, sesame and hazelnuts.",gemini
+8690637721007,gemini,,0,1.0,"Magnum Classic Ice Cream Bar 100 ml süt içeriyor ve 8 katkı maddesi barındırıyor. Nutri-Score değeri E, yani besin kalitesi en düşük grupta.
+
+Alerjenler:
+- Süt içeriyor. Diğer alerjenler için bilgi verilmedi.
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (8):
+- Keçiboynuzu gamı (E410): Keçiboynuzu çekirdeğinden elde edilir; dondurma ve tatlılarda kıvam verir.
+- Guar gam (E412): Guar bitkisinin tohumundan elde edilen kıvam arttırıcıdır.
+- Selüloz gam (E466): Bitkilerdeki selülozdan elde edilen kıvam arttırıcıdır.
+- Karragenan (E407): Kırmızı deniz yosunundan elde edilir; süt ürünleri ve tatlılarda kıvam ve jel yapısı verir.
+- Yağ asitlerinin mono ve digliseritleri (E471): Yağ ile suyun karışık kalmasını sağlar, kek ve ekmeğin yumuşak kalmasına yardım eder (emülgatör). Bitkisel ya da hayvansal yağlardan üretilebilir.
+- Amonyum fosfatitler (E442): Çikolatada yağ ile diğer bileşenlerin karışık kalmasını sağlar (emülgatör).
+- Poligliserol polirisinoleat (E476): Çikolatanın daha akışkan olmasını sağlar; böylece daha az kakao yağı kullanılabilir (emülgatör).
+- Diğer: carotenoids (E160)
+- EFSA'ya göre karragenan (E407) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score E, yani besin kalitesi en düşük grupta. Yağ (100 gramda 19 g), doymuş yağ (12 g) ve şeker (28 g) yüksek; tuz (0,1 g) ise düşük düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Magnum Classic Ice Cream Bar 100 ml: Süt içeriyor; 8 katkı maddesi var. Nutri-Score: E.
+
+Alerjenler:
+- İçerir: süt (butter)
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (8):
+- Keçiboynuzu gamı (E410): Keçiboynuzu çekirdeğinden elde edilir; dondurma ve tatlılarda kıvam verir.
+- Guar gam (E412): Guar bitkisinin tohumundan elde edilen kıvam arttırıcıdır.
+- Selüloz gam (E466): Bitkilerdeki selülozdan elde edilen kıvam arttırıcıdır.
+- Karragenan (E407): Kırmızı deniz yosunundan elde edilir; süt ürünleri ve tatlılarda kıvam ve jel yapısı verir.
+- Yağ asitlerinin mono ve digliseritleri (E471): Yağ ile suyun karışık kalmasını sağlar, kek ve ekmeğin yumuşak kalmasına yardım eder (emülgatör). Bitkisel ya da hayvansal yağlardan üretilebilir.
+- Amonyum fosfatitler (E442): Çikolatada yağ ile diğer bileşenlerin karışık kalmasını sağlar (emülgatör).
+- Poligliserol polirisinoleat (E476): Çikolatanın daha akışkan olmasını sağlar; böylece daha az kakao yağı kullanılabilir (emülgatör).
+- Diğer: carotenoids (E160)
+- EFSA'ya göre karragenan (E407) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score E: besin kalitesi en düşük grupta.
+- Yağ yüksek: 100 g'da 19 g
+- Doymuş yağ yüksek: 100 g'da 12 g
+- Şeker yüksek: 100 g'da 28 g
+- Tuz düşük: 100 g'da 0,1 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Water, sugar, *butter (milk product)*, cocoa mass, cocoa butter, *skimmed milk powder*, glucose-fructose syrup, *whey powder (milk product)*, *whole milk powder*, *milk fat*, *milk protein*, vegetable oil (coconut), thickeners (locust bean gum, guar gum, cellulose gum, carrageenan), emulsifiers (mono - and diglycerides of fatty acids, ammonium phosphatides, polyglycerol polyricinoleate), flavourings, colouring (carotenes).",gemini
+8690526067063,sablon,denetim: bilgide olmayan ifade: buğday,0,1.3,,"Eti Süt Burger Chocolate Milk-Cream Cake 35 g: Yumurta, gluten, süt ve sert kabuklu meyveler içeriyor; 4 katkı maddesi var. Nutri-Score: E.
+
+Alerjenler:
+- İçerir: yumurta (egg), gluten (wheat), süt (milk) ve sert kabuklu meyveler (hazelnut)
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+- Süt ve yumurta içerdiği için vegan değil.
+
+Katkı maddeleri (4):
+- Sodyum karbonat (E500): Hamurun kabarmasını sağlar ve asitliği düzenler. Bu gruptaki sodyum bikarbonat, evlerde kullanılan karbonattır.
+- Difosfatlar (E450): Kabartma tozlarında kabartıcı olarak; et ürünlerinde su tutmak için kullanılır.
+- Gliserol (E422): Nem tutarak ürünün kurumasını önler ve yumuşak kalmasını sağlar. Bitkisel ya da hayvansal yağlardan elde edilebilir.
+- Diğer: sodyum aljinat (E401)
+- EFSA'ya göre difosfatlar (E450) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score E: besin kalitesi en düşük grupta.
+- Yağ orta: 100 g'da 10,3 g
+- Doymuş yağ yüksek: 100 g'da 5,8 g
+- Şeker yüksek: 100 g'da 35,5 g
+- Tuz düşük: 100 g'da 0,3 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Cake (66%) [sugar, *wheat flour* (contains gluten), *egg*, skimmed pasteurised *milk* (16.2%), vegetable oil (hazelnut, sunflower), starch, honey (1.5%), raising agents (sodium hydrogen carbonate, disodium diphosphate), flavouring], milk cocoa cream (34%) [vegetable oils (coconut, palm), sugar, dextrose, skimmed *milk powder* (11.3%), skimmed pasteurised *milk* (7.1%), humectant (glycerol), starch, cocoa (2.3%), thickener (sodium alginate), salt, flavourings].",denetimde_reddedildi
+8691316520294,gemini,,0,1.7,"Homojenize Yarım Yağlı Yoğurt inek sütü içeriyor. Katkı maddesi içermeyen bu ürün düşük yağ oranına sahip.
+
+Alerjenler:
+- İçerir: süt (inek sütü). İçerebileceği alerjen yok.
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Besin değeri:
+- Yağ düşük: 100 g'da 1,5 g.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Homojenize Yarım Yağlı Yoğurt: Süt içeriyor; katkı maddesi bulunmadı.
+
+Alerjenler:
+- İçerir: süt (inek sütü)
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Besin değeri:
+- Yağ düşük: 100 g'da 1,5 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Pastörize ve homojenize inek sütü, yoğurt kültürü",gemini
+8699025780350,gemini,,0,103.1,"Juss isimli üründe bildirilen alerjen yok, 3 katkı maddesi içeriyor. Nutri-Score değeri E.
+
+Alerjenler:
+- İçindekiler listesinde bildirimi zorunlu alerjen yok.
+
+Katkı maddeleri (3):
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Askorbik asit (E300): C vitaminidir. Ürünün oksitlenip renginin ve tadının bozulmasını önler (antioksidan); unda hamurun kalitesini iyileştirmek için de kullanılır.
+- Beta karoten (E160a): Turuncu-sarı renk verir. Havuçta doğal olarak bulunur; vücutta A vitaminine dönüşebilir.
+
+Besin değeri:
+- Nutri-Score E, yani besin kalitesi en düşük grupta. Şeker orta düzeyde (100 gramında 11,2 g), yağ, doymuş yağ ve tuz düşük.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","juss: Bildirimi zorunlu alerjen içermiyor görünüyor; 3 katkı maddesi var. Nutri-Score: E.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Katkı maddeleri (3):
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Askorbik asit (E300): C vitaminidir. Ürünün oksitlenip renginin ve tadının bozulmasını önler (antioksidan); unda hamurun kalitesini iyileştirmek için de kullanılır.
+- Beta karoten (E160a): Turuncu-sarı renk verir. Havuçta doğal olarak bulunur; vücutta A vitaminine dönüşebilir.
+
+Besin değeri:
+- Nutri-Score E: besin kalitesi en düşük grupta.
+- Yağ düşük: 100 g'da 0 g
+- Doymuş yağ düşük: 100 g'da 0 g
+- Şeker orta: 100 g'da 11,2 g
+- Tuz düşük: 100 g'da 0 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Water, Sugar or Fructose - Glucose Syrup, Pineapple Juice Concentrate, Acidity Regulators (Citric Acid, Sodium Citrate), Flavoring, Antioxidant (Ascorbic Acid), Colorant (Beta Carotene). JA 材料:水、砂糖または果糖-グルコースシロップ、パイナップル ジュース濃縮物、 酸性度調整剤 (クエン酸、クエン酸ナトリウム)、 香料、 抗酸化剤 (アスコルビン酸)、 着色剤 (ベータカロチン)。 هم شراب بنكهة الأناناس / المكونات : ماء ، سكر أو فركتوز - شراب جلوكوز ، مركز عصير أناناس ، منظمات حموضة (حامض الستريك ، سيترات الصوديوم) ، منكهات ، مضادات الأكسدة (حمض الأسكوربيك) ، تلوين (بيتا كاروتين). OĞUZ GIDA SAN. ve TİC.A.Ş. Haa Sabana Organize Sanayi Bölgesi, Turgut Özal Bulvan No:31 Sançam/ADANA Tel: +90 322 3943692 İşletme Kayıt No: TR-01-K-000025, 2. Organize Sanayi Bölgesi Hendek/SAKARYA Tel:+90 2646545755 İşletme Kayıt No: TR-54-K-000474 Kargaa Mahallesi OSB 6. Cd. No:4 Ereğli/KONYA Te:+903327104444 İşletme Kayıt No: TR-42-K-0998 www.oguzgida.com.tr info@oguzgida.com.tr Üretim yeri Adana Fabrika için AD, Sakarya fabrika için SA, Ereğli Fabrika için ER kodu, Üretim tarihi (UT) ve saati, tavsiye edilen tüketim tarihi (TETT) ile birlikte kutu üzerine yazılmıştır. ÜT ve saati parti no yerine geçer. Bu ürün TSE tarafından TSE-ISO-EN 9001 Kalite Yönetim Sistemi ve TSE-FSSC 22000 Gıda Güvenliği Yönetim Sistemlerine uygunluğu belgelendirişmiş tesiste üretilmektedir. Pastorize edilerek steril koşullarda doldurulmuştur. Kapak emniyet halkası açılmış, şişmiş ve sızıntılı ambalajlan satın almayınız. Serin ve kuru yerde saklayınız. Açıldıktan sonra buzdolabında saklanması ve 2 gün içinde tüketilmesi uygundur. AÇMADAN ÖNCE ÇALKALAYINIZ! SHAKE BEFORE OPENING! SOĞUK İÇİNİZ! • DRINK COLD! Meyve suyu içeren · ürünlerde doğal olarak çökme meydana gelir SCALKALA. ¡VICE GUT SHAKE SCHÜTTE WELL",gemini
+8690120070056,gemini,,0,1.1,"Torku Banada süt ve fındık içeriyor, gluten ve soya içerebilir. Üründe 1 katkı maddesi var ve Nutri-Score değeri E.
+
+Alerjenler:
+- İçerir: süt ve fındık. Eser miktarda gluten ve soya içerebilir.
+
+Dikkat edilmesi gerekenler:
+- Gluten bulaşma riski var; çölyak hastaları için uygun olmayabilir.
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (1):
+- Lesitin (E322): Yağ ile suyun ayrışmadan karışık kalmasını sağlar (emülgatör). Genellikle soya ya da ayçiçeğinden, bazen yumurtadan elde edilir.
+
+Besin değeri:
+- Nutri-Score E, yani besin kalitesi en düşük grupta. Yağ (100 gramında 31,2 g), doymuş yağ (20,3 g) ve şeker (33,3 g) yüksek; tuz (0,6 g) orta düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Torku Banada: Süt ve sert kabuklu meyveler içeriyor; 1 katkı maddesi var. Nutri-Score: E.
+
+Alerjenler:
+- İçerir: süt ve sert kabuklu meyveler (findik)
+- Eser miktarda içerebilir: gluten ve soya
+
+Dikkat edilmesi gerekenler:
+- Gluten bulaşma riski var; çölyak hastaları için uygun olmayabilir.
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (1):
+- Lesitin (E322): Yağ ile suyun ayrışmadan karışık kalmasını sağlar (emülgatör). Genellikle soya ya da ayçiçeğinden, bazen yumurtadan elde edilir.
+
+Besin değeri:
+- Nutri-Score E: besin kalitesi en düşük grupta.
+- Yağ yüksek: 100 g'da 31,2 g
+- Doymuş yağ yüksek: 100 g'da 20,3 g
+- Şeker yüksek: 100 g'da 33,3 g
+- Tuz orta: 100 g'da 0,6 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","TORKU BANADA KAKAOLU FINDIK KREMASI içindekiler - Seker, Bitkisel Yaj (Palm), hndlk (%13,5), Süt Tozu (%6,8), Kakao Tozu (0%}), Demineralize Peynimltl (Süt IrüHü), Ernülgatbr (Ayçiçek Lesitini), Tuz, Aroma. Eser miktarda Antep hstljl, Gluten, Soya IJrünüve Yerhstljl Muhafaza ;afllan: Sein, rutubetsiz ve kokusuz ortamda, 16-250C'de muhafaza ediniz Dojrudan güne; alan ortamdan uzak tutununuzÛrünlenmn #nnde domuz yajl ve katkllan yoktur. Ijretim tarihi, tavsiye edilen tüketim tarihi ve lot numaralarl ambalaj üzeìndedir. Tavsiye effilen tuketim ince tüketilmelidir. Ithal kakao kullanllarak Türkiye'de üretilmi;tir. i;letme Kaylt No:TR-42-K-000495 Türk Gida Kodeksi' ne uygun olarak ütetici fima: Konya ;eker Sanayi ve TIC. Çumra $eker Entegre Tesisleri Yenimahalle Mah. Akkuyu Mevkii 42500 Merkez ÇumralKONYk Alerjenler italik ve koyu renkle beliflilmi;tir. ithal kakao kullamlarak Türkiye'de üretilmi;tir. TS 8371 Findlk Ezmesi TIPi: Kakaolu 100 g için",gemini
+8692813004027,gemini,,0,1.2,"Kızılay ürününde 2 katkı maddesi var ve besin kalitesi düşük olarak değerlendiriliyor.
+
+Alerjenler:
+- İçerdiği alerjen bulunmuyor.
+
+Katkı maddeleri (2):
+- Karbondioksit (E290): Gazlı içeceklere gaz verir; ambalajda ürünü korumak için de kullanılır.
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+
+Besin değeri:
+- Nutri-Score D, yani besin kalitesi düşük. Şeker orta (100 gramında 8 g) düzeyde; yağ, doymuş yağ ve tuz düşük.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Kizilay: Bildirimi zorunlu alerjen içermiyor görünüyor; 2 katkı maddesi var. Nutri-Score: D.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Katkı maddeleri (2):
+- Karbondioksit (E290): Gazlı içeceklere gaz verir; ambalajda ürünü korumak için de kullanılır.
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+
+Besin değeri:
+- Nutri-Score D: besin kalitesi düşük.
+- Yağ düşük: 100 g'da 0 g
+- Doymuş yağ düşük: 100 g'da 0 g
+- Şeker orta: 100 g'da 8 g
+- Tuz düşük: 100 g'da 0 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Doğal mineralli su (%94), şeker, karbondioksit, asitliği düzenleyici (sitrik asit), doğal aroma vericiler.",gemini
+8690876100281,gemini,,0,1.0,"Üründe bildirimi zorunlu alerjen veya katkı maddesi yok.
+
+Alerjenler:
+- Alerjen bulunmuyor.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Bildirimi zorunlu alerjen içermiyor görünüyor; katkı maddesi bulunmadı.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.",Naturel Sızma Zeytinyağı,gemini
+8690506473860,gemini,,0,1.3,"Arko Nem Soft Touch nemlendirici krem 7 katkı maddesi içeriyor. İçerisinde bildirimi zorunlu bir alerjen yok.
+
+Alerjenler:
+- İçerisinde alerjen bulunmuyor.
+
+Dikkat edilmesi gerekenler:
+- Gliserol (E422) ve stearik asit (E570) bitkisel ya da hayvansal kaynaklı olabilir; vegan olup olmadığı etiketten anlaşılamıyor.
+
+Katkı maddeleri (7):
+- Gliserol (E422): Nem tutarak ürünün kurumasını önler ve yumuşak kalmasını sağlar. Bitkisel ya da hayvansal yağlardan elde edilebilir.
+- Dimethyl polysiloxane (E900a): Köpürmeyi önler; örneğin kızartma yağlarında kullanılır.
+- Propilen glikol (E1520): Aromaları çözmek ve taşımak için kullanılır; nem tutucudur.
+- Stearik asit (E570): Bir yağ asididir; kaplamalarda ve topaklanmayı önlemek için kullanılır. Bitkisel ya da hayvansal yağlardan elde edilebilir.
+- Sodyum hidroksit (E524): Asitliği düzenler; örneğin sofralık zeytinin acılığını gidermekte kullanılır.
+- Diğer: petrol mumu (E905c) ve karbomer (E1210)
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Arko Nem Soft Touch Moisturizing Hand, Face and Body Cream: Bildirimi zorunlu alerjen içermiyor görünüyor; 7 katkı maddesi var.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Dikkat edilmesi gerekenler:
+- Gliserol (E422) ve stearik asit (E570) bitkisel ya da hayvansal kaynaklı olabilir; vegan olup olmadığı etiketten anlaşılamıyor.
+
+Katkı maddeleri (7):
+- Gliserol (E422): Nem tutarak ürünün kurumasını önler ve yumuşak kalmasını sağlar. Bitkisel ya da hayvansal yağlardan elde edilebilir.
+- Dimethyl polysiloxane (E900a): Köpürmeyi önler; örneğin kızartma yağlarında kullanılır.
+- Propilen glikol (E1520): Aromaları çözmek ve taşımak için kullanılır; nem tutucudur.
+- Stearik asit (E570): Bir yağ asididir; kaplamalarda ve topaklanmayı önlemek için kullanılır. Bitkisel ya da hayvansal yağlardan elde edilebilir.
+- Sodyum hidroksit (E524): Asitliği düzenler; örneğin sofralık zeytinin acılığını gidermekte kullanılır.
+- Diğer: petrol mumu (E905c) ve karbomer (E1210)
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Aqua, Glycerin, Myristyl Alcohol, Paraffinum Liquidum, Alcohol Denat., Butylene Glycol, Myristyl Myristate, Cera Microcristallina, Dimethicone, Propylene Glycol, Glyceryl Mono Stearate, Palmitic Acid, Hydrogenated Coco-Glycerides, Stearic Acid, Phenoxyethanol, Parfum, Polyglyceryl-2 Caprate, Carbomer, Sodium Hydroxide, Tocopheryl Acetate, Lauric Acid, Myristic Acid, Maris Sal, Algea Extract, Fucus Vesiculosus Extract",gemini
+8690840961320,gemini,,0,0.8,"Gummi bears candy şekeri yüksek bir üründür ve 8 katkı maddesi içeriyor.
+
+Alerjenler:
+- İçerdiği bildirilen herhangi bir alerjen yok.
+
+Dikkat edilmesi gerekenler:
+- Balmumu (E901) içerdiği için vegan değil.
+
+Katkı maddeleri (8):
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Sorbitol (E420): Tatlandırıcı ve nem tutucudur; şekerden daha az kalorilidir. Çok tüketilirse müshil (ishal yapıcı) etki gösterebilir.
+- Karnauba mumu (E903): Bir palmiye türünün yapraklarından elde edilir; şekerleme ve çikolataların yüzeyini parlatır.
+- Balmumu (E901): Arıların ürettiği mumdur; şekerleme ve meyvelerin yüzeyini parlatır.
+- Parlak mavi (E133): Sentetik bir mavi renk vericidir.
+- Diğer: allura kırmızısı (E129), tartrazin (E102) ve gün batımı sarısı (E110)
+- EFSA'ya göre parlak mavi (E133) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski orta. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Yağ düşük (100 g'da 0 g), şeker yüksek (100 g'da 40 g).
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Gummi bears candy: Bildirimi zorunlu alerjen içermiyor görünüyor; 8 katkı maddesi var.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Dikkat edilmesi gerekenler:
+- Balmumu (E901) içerdiği için vegan değil.
+
+Katkı maddeleri (8):
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Sorbitol (E420): Tatlandırıcı ve nem tutucudur; şekerden daha az kalorilidir. Çok tüketilirse müshil (ishal yapıcı) etki gösterebilir.
+- Karnauba mumu (E903): Bir palmiye türünün yapraklarından elde edilir; şekerleme ve çikolataların yüzeyini parlatır.
+- Balmumu (E901): Arıların ürettiği mumdur; şekerleme ve meyvelerin yüzeyini parlatır.
+- Parlak mavi (E133): Sentetik bir mavi renk vericidir.
+- Diğer: allura kırmızısı (E129), tartrazin (E102) ve gün batımı sarısı (E110)
+- EFSA'ya göre parlak mavi (E133) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski orta. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Yağ düşük: 100 g'da 0 g
+- Şeker yüksek: 100 g'da 40 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","corn syrup, sugar, water, gelatin from beef, citric acid, sorbitol, palm oil, natural and artificial flavors, carnauba wax, beeswax, colors (fd,c: red 40, yellow 5, yellow 6, blue 1),",gemini
+8695077092533,gemini,,0,2.0,"Pesto Chips süt içeriyor ve kereviz, gluten, soya içerebilir. Üründe 7 katkı maddesi var ve Nutri-Score değeri E.
+
+Alerjenler:
+- İçerir: süt. Eser miktarda kereviz, gluten ve soya içerebilir.
+
+Dikkat edilmesi gerekenler:
+- Gluten bulaşma riski var; çölyak hastaları için uygun olmayabilir.
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (7):
+- Silikon dioksit (E551): Toz ürünlerde topaklanmayı önler.
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Sodyum asetat (E262): Asitliği düzenler ve bozulmayı yavaşlatır; sirkemsi bir tat verebilir.
+- Modifiye nişasta (E14XX): Isı, asit gibi işlemlerle özellikleri değiştirilmiş nişastadır; kıvam arttırıcı olarak kullanılır. ""Modifiye"" kelimesi genetiği değiştirilmiş anlamına gelmez.
+- Gam arabik (E414): Akasya ağacının reçinesinden elde edilir; şekerleme ve içeceklerde kıvam verir.
+- Diğer: disodyum inosinat (E631) ve disodyum guanilat (E627)
+
+Besin değeri:
+- Nutri-Score E, yani besin kalitesi en düşük grupta. Yağ (100 gramında 27,2 g), doymuş yağ (12,4 g) ve tuz (1,7 g) yüksek; şeker (3 g) düşük düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Pesto Chips: Süt içeriyor; 7 katkı maddesi var. Nutri-Score: E.
+
+Alerjenler:
+- İçerir: süt (whey)
+- Eser miktarda içerebilir: kereviz, gluten ve soya
+
+Dikkat edilmesi gerekenler:
+- Gluten bulaşma riski var; çölyak hastaları için uygun olmayabilir.
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (7):
+- Silikon dioksit (E551): Toz ürünlerde topaklanmayı önler.
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Sodyum asetat (E262): Asitliği düzenler ve bozulmayı yavaşlatır; sirkemsi bir tat verebilir.
+- Modifiye nişasta (E14XX): Isı, asit gibi işlemlerle özellikleri değiştirilmiş nişastadır; kıvam arttırıcı olarak kullanılır. ""Modifiye"" kelimesi genetiği değiştirilmiş anlamına gelmez.
+- Gam arabik (E414): Akasya ağacının reçinesinden elde edilir; şekerleme ve içeceklerde kıvam verir.
+- Diğer: disodyum inosinat (E631) ve disodyum guanilat (E627)
+
+Besin değeri:
+- Nutri-Score E: besin kalitesi en düşük grupta.
+- Yağ yüksek: 100 g'da 27,2 g
+- Doymuş yağ yüksek: 100 g'da 12,4 g
+- Şeker düşük: 100 g'da 3 g
+- Tuz yüksek: 100 g'da 1,7 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Potatoes, vegetable oil (palm olein oil), pesto sauce seasoning (%7) [whey powder (dairy milk), salt, flavour enhancers (monosodium glutamat, disodium inosinate, disodium guanylate), pesto flavoring, vegetable oil (sun flower, rapeseed), maltodextrin, cheese powder (dairy milk), garlic powder, anti caking (silicon dioxide), acidity regulators (citric acid, sodium diacetate), sugar, modified starch (tapioca, corn), stabilizer (acacia gum), basil extract]. May contains trace of gluten, soy bean, celery, sulphide and its products.",gemini
+8692388506766,gemini,,0,1.3,"Yarım yağlı eritme peyniri süt içeriyor. Katkı maddesi bulunmuyor.
+
+Alerjenler:
+- Süt içeriyor. Başka alerjen yok.
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Besin değeri:
+- Yağ 100 gramda 15 g ile orta, tuz 1,2 g ile orta, şeker ise 0 g ile düşük düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","yarim yagli eritme peyniri: Süt içeriyor; katkı maddesi bulunmadı.
+
+Alerjenler:
+- İçerir: süt (peyniri)
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Besin değeri:
+- Yağ orta: 100 g'da 15 g
+- Şeker düşük: 100 g'da 0 g
+- Tuz orta: 100 g'da 1,2 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Cgen Yarım yağlı sade eritme peyniri Processed Cheese قابلة للدهن جبن Sade Eritme Peyniri Kreması, Emulsifiye ENERJİ VE BESİN ÖGELERİ / NUTRITION INFORMATION/ aUlial puäJI 100g için *RA 100g için Besin Değerleri fosfatlar), Koruyucu Typical values arak paketlenmiştir. Enerji / Energy aj (g) ön yüzeydedir. Yağ / Total Fat 100g contains %GDA * العناصر الغذائية 908,6 kj 11% 218,2 kcal سعرات حرارية 15g 21% إجمالي الدهون 9,2g 46% الدهون المشبعة n tüketim tarihinden Doymuş Yağ / Saturated Fat Karbonhidrat/ Carbonhydrate 2,7g 1% الكربوهيدرات okudan arındırılmış, ayarısı: Laktoz içerir. Cream, Emulsifiying Protein/Protein osphate), Protective Tuz/Salt e).PRODUCT OF TURKEY Keep in refrigerator lean and humid-free Values Indicate (VI) the reference intake level of an average adult (8400 kj/2000kcal). st consumption date. ng: Contains lactose. egüo du: Gligl Aftyetle Her Nesile Şekerler/ Sugars Og 0% السکروز Lif/Fiber 0g 0% الألياف الغذائية 18,1g 36% بروتين 1,2g 20% .تستند النسبة المئوية ل لقيم اليومية إلى 0 0 20 * For*average ,adult *Değerler ortalama bir yetişkinin Referans Alım Düzeyini (RA) belirtir. (2000 kcal) *Değerler ortalama bir yetişkinin Referans Alım Düzeyini (RA) belirtir (8400 kJ/2000 kcal). mndjda المكونات جبنة متنوع o, daS, öj Gida İşletmecisi/Producer: i pgligl objgw MND KAHVALTILIK GIDA SAN. VE TİC.A.Ş. +ü#(4 jäi Fabrika/Factory: İstanbul Yolu 33. Km. Bitik l cjo allá g he gla Köyü Girişi Kahramankazan /Ankara-Türkiye á d l T:+90 312 814 55 90 F: +90 312 818 62 14",gemini
+8691316522885,gemini,,0,1.9,"Ürün süt içeriyor ve besin kalitesi iyi. Toplam 0 katkı maddesi bulunuyor.
+
+Alerjenler:
+- İçerir: süt (milk).
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Besin değeri:
+- Nutri-Score B, yani besin kalitesi iyi. Yağ (100 gramında 2,3 g), doymuş yağ (1,5 g) ve tuz (0 g) düşük; şeker (9,2 g) orta düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Süt içeriyor; katkı maddesi bulunmadı. Nutri-Score: B.
+
+Alerjenler:
+- İçerir: süt (milk)
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Besin değeri:
+- Nutri-Score B: besin kalitesi iyi.
+- Yağ düşük: 100 g'da 2,3 g
+- Doymuş yağ düşük: 100 g'da 1,5 g
+- Şeker orta: 100 g'da 9,2 g
+- Tuz düşük: 100 g'da 0 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Pasteurized and homogenized cow's milk, pineapple preparation (15%) (sugar, water, pineapple juice concentrate (34%), modified corn starch, flavoring (pineapple non juice concentrate, natural flavoring acidity regulator (trisodium rotell, kefir culture, probiotic agent (bifidobacterium and lactobacillus acidophilus - at least 1x10° CFU/gl)",gemini
+8680419597524,gemini,,0,1.5,"Kicher erbsen ürününün alerjeni yok ve katkı maddesi içermiyor.
+
+Alerjenler:
+- İçerir veya içerebilir olarak belirtilen alerjen yok.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","kicher erbsen: Bildirimi zorunlu alerjen içermiyor görünüyor; katkı maddesi bulunmadı.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","dinte pule chiches (800), eau, set ste ne kikkererwten e aderente (0) water, sv kikarter no chickpeas (ingredfertser: alkarter (60%), water, true surgote 159 ingredients: chickpeas (6006), water, salt, acidformers, e136 da chickpeas ingredients: chickpeas (6096), water, salt, symingemuerb arc perus les ast durchschnittliche nährwerte/ pro/per 1600 46151/11647 average",gemini
+8681763387021,gemini,,0,1.7,"Protein spread süt ve sert kabuklu meyveler içeriyor. Üründe 2 katkı maddesi var.
+
+Alerjenler:
+- İçerir: süt (whey) ve sert kabuklu meyveler (hazelnut).
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (2):
+- Lesitin (E322): Yağ ile suyun ayrışmadan karışık kalmasını sağlar (emülgatör). Genellikle soya ya da ayçiçeğinden, bazen yumurtadan elde edilir.
+- Diğer: izomalt (E953)
+
+Besin değeri:
+- Yağ yüksek düzeyde olup 100 gramında 43 g var.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","protein spread: Süt ve sert kabuklu meyveler içeriyor; 2 katkı maddesi var.
+
+Alerjenler:
+- İçerir: süt (whey) ve sert kabuklu meyveler (hazelnut)
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (2):
+- Lesitin (E322): Yağ ile suyun ayrışmadan karışık kalmasını sağlar (emülgatör). Genellikle soya ya da ayçiçeğinden, bazen yumurtadan elde edilir.
+- Diğer: izomalt (E953)
+
+Besin değeri:
+- Yağ yüksek: 100 g'da 43 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Isomalt, Vegetable oils (Sunflower oil and Coconut oil), Whey protein concentrate 23%, Hazelnut 13%, Cocoa 4%, Emulsifier (Sunflower lecithin), Flavoring",gemini
+8697436523573,gemini,,0,1.6,"Mélasse de grenade şeker oranı yüksek bir ürün olup 3 katkı maddesi içeriyor ve besin kalitesi D.
+
+Alerjenler:
+- Bildirimi zorunlu herhangi bir alerjen bulunmuyor.
+
+Katkı maddeleri (3):
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Amonyum sülfit karamel (E150d): Kola gibi içeceklere koyu kahverengi renk verir.
+- Sodyum benzoat (E211): İçecek, sos ve turşu gibi asitli ürünlerde küf ve maya oluşumunu önler (koruyucu).
+- EFSA'ya göre sodyum benzoat (E211) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score D, yani besin kalitesi düşük. Şeker (100 gramında 34 g) yüksek; yağ, doymuş yağ ve tuz düşük düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Mélasse de grenade: Bildirimi zorunlu alerjen içermiyor görünüyor; 3 katkı maddesi var. Nutri-Score: D.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Katkı maddeleri (3):
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Amonyum sülfit karamel (E150d): Kola gibi içeceklere koyu kahverengi renk verir.
+- Sodyum benzoat (E211): İçecek, sos ve turşu gibi asitli ürünlerde küf ve maya oluşumunu önler (koruyucu).
+- EFSA'ya göre sodyum benzoat (E211) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Nutri-Score D: besin kalitesi düşük.
+- Yağ düşük: 100 g'da 0 g
+- Doymuş yağ düşük: 100 g'da 0 g
+- Şeker yüksek: 100 g'da 34 g
+- Tuz düşük: 100 g'da 0 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Sirop de glucose, Eau, Acidifiant (E 330), Jus de grenade (10 %), Colorant (E 150d), Conservateur (E211)",gemini
+8690504037415,gemini,,0,1.2,"LUNA isimli ürün yumurta, gluten, süt ve soya içeriyor; ayrıca sert kabuklu meyveler ve yer fıstığı içerebilir. Üründe 5 katkı maddesi var.
+
+Alerjenler:
+- İçerir: yumurta (egg), gluten (wheat), süt (milk) ve soya (soy). Sert kabuklu meyveler ve yer fıstığı içerebilir.
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+- Süt ve yumurta içerdiği için vegan değil.
+
+Katkı maddeleri (5):
+- Lesitin (E322): Yağ ile suyun ayrışmadan karışık kalmasını sağlar (emülgatör). Genellikle soya ya da ayçiçeğinden, bazen yumurtadan elde edilir.
+- Poligliserol polirisinoleat (E476): Çikolatanın daha akışkan olmasını sağlar; böylece daha az kakao yağı kullanılabilir (emülgatör).
+- Yağ asitlerinin mono ve digliseritleri (E471): Yağ ile suyun karışık kalmasını sağlar, kek ve ekmeğin yumuşak kalmasına yardım eder (emülgatör). Bitkisel ya da hayvansal yağlardan üretilebilir.
+- Amonyum karbonat (E503): Özellikle bisküvilerde hamuru kabartır; pişirme sırasında gaz olarak uçar.
+- Sodyum karbonat (E500): Hamurun kabarmasını sağlar ve asitliği düzenler. Bu gruptaki sodyum bikarbonat, evlerde kullanılan karbonattır.
+
+Besin değeri:
+- Yağ (100 g'da 24 g), doymuş yağ (14 g) ve şeker (44 g) yüksek; tuz (0,3 g) düşük düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","LUNA: Yumurta, gluten, süt ve soya içeriyor; 5 katkı maddesi var.
+
+Alerjenler:
+- İçerir: yumurta (egg), gluten (wheat), süt (milk) ve soya (soy)
+- Eser miktarda içerebilir: sert kabuklu meyveler ve yer fıstığı
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+- Süt ve yumurta içerdiği için vegan değil.
+
+Katkı maddeleri (5):
+- Lesitin (E322): Yağ ile suyun ayrışmadan karışık kalmasını sağlar (emülgatör). Genellikle soya ya da ayçiçeğinden, bazen yumurtadan elde edilir.
+- Poligliserol polirisinoleat (E476): Çikolatanın daha akışkan olmasını sağlar; böylece daha az kakao yağı kullanılabilir (emülgatör).
+- Yağ asitlerinin mono ve digliseritleri (E471): Yağ ile suyun karışık kalmasını sağlar, kek ve ekmeğin yumuşak kalmasına yardım eder (emülgatör). Bitkisel ya da hayvansal yağlardan üretilebilir.
+- Amonyum karbonat (E503): Özellikle bisküvilerde hamuru kabartır; pişirme sırasında gaz olarak uçar.
+- Sodyum karbonat (E500): Hamurun kabarmasını sağlar ve asitliği düzenler. Bu gruptaki sodyum bikarbonat, evlerde kullanılan karbonattır.
+
+Besin değeri:
+- Yağ yüksek: 100 g'da 24 g
+- Doymuş yağ yüksek: 100 g'da 14 g
+- Şeker yüksek: 100 g'da 44 g
+- Tuz düşük: 100 g'da 0,3 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Sugar, vegetable fats and oils (palm, shea, fully hydrogenated paim and paim kemel, wheat flour, wie (5%), maltodextrin, cocoa mass, sweetened condensed semi-skimmed milk whole milk powder, cocoa butter, whey powder (milk) invert sugar syrup, com semolina, humectanterol, emulsifiers jammonium phosphatides, soy lecithin, polyglycerol polyricinoleate, mono and diglycerides of fatty acids), salt, egg white powder, raising agents (ammonium hydrogen carbonate, sodium hydrogen carbonate), flavourings. May contain traces of nuts and peanut Does not contain lard and its derivatives. thes Vafer i mbishijetu me cokolate qumesht (36%) ime oriz krokant (11%) dhe karamel (22%), Pärberisit Sheqer, vajra bimore Palme, shea, palme e plots e hidrogerizur dhe kamel palmeli mniell grun, Oriz (6%), maltodekstrine, masé kakaoje, quměsht i kondensuar gjysém i skreruar, plithur qumeshti i plotie, glalp kakaoje, hime pltuhur (produkt qunishi, shunip i invertuar, Bolgur misri, agjent njomès (gilicerol, emulgatoret (fosfatide amon, lectine soje, poliglycerol poliricinolat, monogliceride dhe dygiceride acidesh yndyrore), kripe, pluhur te bardhé te vezés, agjense pér mitje te volumit (karbonat hidrogjen amoni, hidrogjen karbonat natriumi), aromatizues. Mund të përmbajë copëza fruta të thata dhe kikirik. Nuk përmban dhjam derri ose derivate të tij.",gemini
+8699270022229,gemini,,0,1.7,"Gofrik gluten, süt ve sert kabuklu meyveler içeriyor; ayrıca yumurta, yer fıstığı ve soya izleri bulundurabilir. Üründe 2 katkı maddesi var.
+
+Alerjenler:
+- İçerir: gluten (blé), süt (milk) ve sert kabuklu meyveler (pistachio). Eser miktarda yumurta, sert kabuklu meyveler, yer fıstığı ve soya içerebilir.
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (2):
+- Lesitin (E322): Yağ ile suyun ayrışmadan karışık kalmasını sağlar (emülgatör). Genellikle soya ya da ayçiçeğinden, bazen yumurtadan elde edilir.
+- Sodyum karbonat (E500): Hamurun kabarmasını sağlar ve asitliği düzenler. Bu gruptaki sodyum bikarbonat, evlerde kullanılan karbonattır.
+
+Besin değeri:
+- Yağ yüksek düzeyde (100 gramda 30,4 g).
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Gofrik: Gluten, süt ve sert kabuklu meyveler içeriyor; 2 katkı maddesi var.
+
+Alerjenler:
+- İçerir: gluten (blé), süt (milk) ve sert kabuklu meyveler (pistachio)
+- Eser miktarda içerebilir: yumurta, sert kabuklu meyveler, yer fıstığı ve soya
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (2):
+- Lesitin (E322): Yağ ile suyun ayrışmadan karışık kalmasını sağlar (emülgatör). Genellikle soya ya da ayçiçeğinden, bazen yumurtadan elde edilir.
+- Sodyum karbonat (E500): Hamurun kabarmasını sağlar ve asitliği düzenler. Bu gruptaki sodyum bikarbonat, evlerde kullanılan karbonattır.
+
+Besin değeri:
+- Yağ yüksek: 100 g'da 30,4 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Milk (sunflower lecithin E322), flavouring (vanillin). Total cocoa solids min. 34%), pistachio paste (38%) [Pistachio puree (40%), sugar, maltodextrin, skimmed milk powder, vegetable fat (hydrogenated coconut), whey bicarbonate E500 (i))], pistachio pieces (8%). May contain traces of hazelnut, peanut, almond and egg. FR-Gaufrette à pâte de pistache avec des morceaux de pistaches enrobée de chocolat au lait Ingrédients: (huile de noix de coco hydrogénée), poudre de lactosérum (produit laitier), émulsifiant (lecithine de tournesol E322), sel], gaufrette [Farine de blé (contient du gluten), huile végétale (tournesol), émulsifiant (lecithine de tournesol E322), sel, poudre de cacão, agents levants (bicarbonate de sodium E500 (i))). Morceaux de pistaches (8%). Peut contenir de traces des noisettes, arachides, amandes, soja et ceuf. RU-Вафли с фисташковым кремом и кусочками фисташек в молочном шоколаде Состав: Молочный шоколад (46%) (сахар, масло какао, цельное сухое молоко, какао-масса, сухое обезжиренное молоко, эмульгатор (лецитин подсолнечника Е322), ароматизатор (ванилин); сухая какао-масса мин. 34%), фисташковая паста (38%) фисташковое пюре (40%), сахар, мальтодекстрин, сухое обезжиренное (молочный продукт), эмульгатор (лецитин подсолнечника Е322), соль], вафли [пшеничная мука молоко, растительное масло (гидрогенизированное кокосовое масло), сывороточный порошок соль, какао-порошок, разрыхлители (бикарбонат натрия E500 (ii))], кусочки фисташек (8%). Может (содержит глютен), растительное масло (подсолнечное), эмульгатор (лецитин подсолнечника Е322), содержать следовые количества орехов, арахиса, миндаля, сои и яиц. 23 PISTACHIO PIECES PISTACHI ACHID PASTE MILK CHOCOLATE X24 Enerji ve Besin Öğeleri/",gemini
+8682109360975,gemini,,0,1.0,"Furkanzade 1 katkı maddesi içeriyor. Alerjen bilgisi bulunmuyor.
+
+Alerjenler:
+- İçerisinde bildirimi zorunlu bir alerjen yok.
+
+Katkı maddeleri (1):
+- Safran (E164)
+
+Besin değeri:
+- Yağ 100 gramda 14,4 g ile orta, şeker ise 100 gramda 14,4 g ile orta düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Furkanzade: Bildirimi zorunlu alerjen içermiyor görünüyor; 1 katkı maddesi var.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Katkı maddeleri (1):
+- Safran (E164)
+
+Besin değeri:
+- Yağ orta: 100 g'da 14,4 g
+- Şeker orta: 100 g'da 14,4 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Zutaten/Inhalt: Minze, Oregano, Koriander, Chili, Sumach, Kurkuma, Fenchel Curry, Kreuzkümmel, Safran, Paprika Pulver, Koriander Ganz, Kreuzkümmel ganz,",gemini
+8681291340079,gemini,,0,1.6,"Üründe alerjen veya katkı maddesi bulunmuyor.
+
+Alerjenler:
+- İçerir veya içerebilir bilgisi yer almıyor.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Bildirimi zorunlu alerjen içermiyor görünüyor; katkı maddesi bulunmadı.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.",m Voltaren Emulgel 8 681291 340079 en 6 Jel gsk,gemini
+8697916022107,gemini,,0,1.5,"Dermokil Natural Rose Water Revitalizing and Firming Toner 6 katkı maddesi içeriyor. Alerjen bilgisi bulunmuyor.
+
+Alerjenler:
+- İçerir: Alerjen yok.
+
+Dikkat edilmesi gerekenler:
+- Gliserol (E422) bitkisel ya da hayvansal kaynaklı olabilir; vegan olup olmadığı etiketten anlaşılamıyor.
+
+Katkı maddeleri (6):
+- Gliserol (E422): Nem tutarak ürünün kurumasını önler ve yumuşak kalmasını sağlar. Bitkisel ya da hayvansal yağlardan elde edilebilir.
+- Propilen glikol (E1520): Aromaları çözmek ve taşımak için kullanılır; nem tutucudur.
+- Potasyum sorbat (E202): Küf ve maya oluşumunu yavaşlatarak ürünün raf ömrünü uzatır (koruyucu).
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Diğer: polyoxyethylene sorbitan monolaurate (E432) ve polyethylene glycol (E1521)
+- EFSA'ya göre potasyum sorbat (E202) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+- EFSA'ya göre polyoxyethylene sorbitan monolaurate (E432) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski orta. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Dermokil 100% Natural Rose Water Revitalizing and Firming Toner: Bildirimi zorunlu alerjen içermiyor görünüyor; 6 katkı maddesi var.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Dikkat edilmesi gerekenler:
+- Gliserol (E422) bitkisel ya da hayvansal kaynaklı olabilir; vegan olup olmadığı etiketten anlaşılamıyor.
+
+Katkı maddeleri (6):
+- Gliserol (E422): Nem tutarak ürünün kurumasını önler ve yumuşak kalmasını sağlar. Bitkisel ya da hayvansal yağlardan elde edilebilir.
+- Propilen glikol (E1520): Aromaları çözmek ve taşımak için kullanılır; nem tutucudur.
+- Potasyum sorbat (E202): Küf ve maya oluşumunu yavaşlatarak ürünün raf ömrünü uzatır (koruyucu).
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Diğer: polyoxyethylene sorbitan monolaurate (E432) ve polyethylene glycol (E1521)
+- EFSA'ya göre potasyum sorbat (E202) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski yüksek. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+- EFSA'ya göre polyoxyethylene sorbitan monolaurate (E432) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski orta. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Aqua, Rosa Damascena Leaf Cell Extract, Glycerin, Polysorbate 20, Butylene Glycol, Centella Asiatica Leaf Vesicles, Pentylene Glycol, PEG-7 Glyceryl Cocoate, Acacia Seyal Gum Extract, Propylene Glycol, Palmitoyl Tripeptide-5, Phenoxyethanol, Cocamidopropyl Betaine, Caprylyl Glycol, Ethylhexylglycerin, Potassium Sorbate, Citric Acid",gemini
+8697429330034,gemini,,0,15.9,"Ürün alerjen içermiyor, 1 katkı maddesi barındırıyor ve Nutri-Score değeri A.
+
+Alerjenler:
+- İçerdiği veya içerebileceği alerjen yok.
+
+Katkı maddeleri (1):
+- Aluminium (E173)
+
+Besin değeri:
+- Nutri-Score A, yani besin kalitesi en yüksek grupta.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","jsjs: Bildirimi zorunlu alerjen içermiyor görünüyor; 1 katkı maddesi var. Nutri-Score: A.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Katkı maddeleri (1):
+- Aluminium (E173)
+
+Besin değeri:
+- Nutri-Score A: besin kalitesi en yüksek grupta.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","8697429 330034 lno,7/1 konyaat/antalya 419 31 b0 419 26 85 e ozne ar store in dean, dry, cool and aiortes tur nk gida san ve tic, as, best batch and seriel t the republic af tun alya provincial diractorato of heath 23 07 2010 ciract ounigtt müdurüğünün 237 2010 tarb ve iss07 dernde aoldurmugr cn kullara trm,  pari vo sen tc,as, 179j us/m lletkenlik/canductivity 8,13 uygun/suitable uygun/suitable uygun/suitable amanyum/ammonium klarür / chlande mangan /manganese denir/iron renk/cator koku /odour hat/taste bulanklık /turbidny uygun/suitable &lt;7,01 p lifbus bdolop d sodyum/sodium suitat/sulphate aluminyum/aluminium 4,64 mg/l kalifom bakteri /coliform bacteria o cp ens tlcom/umiey d es nplam onpun n d atn 444 55 07 noo ceysudogalli 000020006 o",gemini
+8683417000591,gemini,,0,1.1,"Ürün gluten, süt ve sert kabuklu meyveler içeriyor. Katkı maddesi bulunmuyor.
+
+Alerjenler:
+- Gluten, süt ve sert kabuklu meyveler içeriyor.
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+- Süt içerdiği için vegan değil.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Gluten, süt ve sert kabuklu meyveler içeriyor; katkı maddesi bulunmadı.
+
+Alerjenler:
+- İçerir: gluten (weizenmehl), süt (molkenpulver) ve sert kabuklu meyveler (haselnusscreme)
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+- Süt içerdiği için vegan değil.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Haselnusscreme (48%) [Zucker, Palmöl, Süß molkenpulver, Haselnüsse (5%), Magermilchpulver, stark entöltes Kakaopulver, Emulgator (Sonnenblumenlecithine), natürliches Aroma Nanille)], Milchschokolade (32%) [Zucker, Kakaobutter, Milchpulver kakaomasse, Emulgator (Sonnenblumenlecithine), natürliches Aroma (Vanile) Waffel (20%) [Weizenmehl, Palmöl, Emulgator (Sonnenblumenlecithine), Salz Backtriebmittel (Natriumhydrogencarbonaty Milchschokolade entrat",gemini
+8697863940189,gemini,,0,6.0,"Ilısu Yoğurt inek sütü içeriyor. Katkı maddesi içermeyen ürünün yağ ve tuz oranları düşük.
+
+Alerjenler:
+- İçerir: süt (inek sütü).
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Besin değeri:
+- Yağ (100 gramında 2,5 g) ve tuz (0 g) düşük düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Ilısu Yoğurt: Süt içeriyor; katkı maddesi bulunmadı.
+
+Alerjenler:
+- İçerir: süt (i̇nek sütü)
+
+Dikkat edilmesi gerekenler:
+- Süt içerdiği için vegan değil.
+
+Besin değeri:
+- Yağ düşük: 100 g'da 2,5 g
+- Tuz düşük: 100 g'da 0 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","İnek Sütü Yoğurt Kültürü. Türk Gıda Kodeksine Uygun Olarak Üretilmiştir. T. Yağlı Yoğurt en az %2,5 Süt yağı içerir. Üretim ve Son kullanma Tarihi Kapaktadır. +4+6 °C'de Buzdolabında TR 56-0049 Muhafaza Ediniz. İşletme Onay Numarası ile Kayra Gida Ltd. Şti. Tesislerinde Türk Gıda Kodeksine Uygun Olarak Üretilmiştir. Enerji ve Besin Öğeleri 100 g için Enerji (kJ/kcal) Yağ (g) Karbonhidrat (g) Protein (g) Tuz (g) 50.7/211,9 2,5 6 3 0 100 g üründeki kalsiyum günlük beslenme referans değerinin %19,37'sini karşılamaktadır. 8697863940189 Menşe Ülke TÜRKİYE ୨୫ Net:3500 ge TS 1330 TURK MALD Made in Turkey",gemini
+8699073290931,gemini,,0,0.9,"Pomegranate Sauce alerjen içermiyor ve 1 katkı maddesine sahip. Nutri-Score değeri D seviyesinde.
+
+Alerjenler:
+- İçindekiler listesinde bildirimi zorunlu alerjen yok.
+
+Katkı maddeleri (1):
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+
+Besin değeri:
+- Nutri-Score D, yani besin kalitesi düşük. Şeker (100 gramında 35 g) yüksek; yağ, doymuş yağ ve tuz düşük düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Pomegranate Sauce: Bildirimi zorunlu alerjen içermiyor görünüyor; 1 katkı maddesi var. Nutri-Score: D.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Katkı maddeleri (1):
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+
+Besin değeri:
+- Nutri-Score D: besin kalitesi düşük.
+- Yağ düşük: 100 g'da 0 g
+- Doymuş yağ düşük: 100 g'da 0 g
+- Şeker yüksek: 100 g'da 35 g
+- Tuz düşük: 100 g'da 0 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Glucose syrup, pomegranate juice concentrate (30%), acidity regulator citric acid, water, coloring agent (caramell, preservative (sodium benzoatel)",gemini
+8684041684805,gemini,,0,0.8,"Cookies Dream adlı üründe 10 katkı maddesi var. Alerjen bilgisi bulunmuyor.
+
+Alerjenler:
+- İçerir veya içerebilir olarak belirtilen alerjen yok.
+
+Katkı maddeleri (10):
+- Guar gam (E412): Guar bitkisinin tohumundan elde edilen kıvam arttırıcıdır.
+- Ksantan gam (E415): Bakteri fermentasyonuyla üretilen bir kıvam arttırıcıdır; sos ve içeceklerde kıvam verir, karışımın ayrışmasını önler.
+- Askorbik asit (E300): C vitaminidir. Ürünün oksitlenip renginin ve tadının bozulmasını önler (antioksidan); unda hamurun kalitesini iyileştirmek için de kullanılır.
+- Asesülfam k (E950): Kalorisi olmayan bir tatlandırıcıdır; şekerden yaklaşık 200 kat daha tatlıdır.
+- Riboflavin (E101): B2 vitaminidir; sarı renk vermek ya da vitamin değerini artırmak için eklenir.
+- Silikon dioksit (E551): Toz ürünlerde topaklanmayı önler.
+- Diğer: potasyum klorür (E508), alfa tokoferol (E307), potasyum iyodat (E917) ve kalsiyum sülfat (E516)
+- EFSA'ya göre potasyum klorür (E508) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski orta. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Yağ ve doymuş yağ orta, şeker düşük, tuz orta düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Cookies Dream: Bildirimi zorunlu alerjen içermiyor görünüyor; 10 katkı maddesi var.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Katkı maddeleri (10):
+- Guar gam (E412): Guar bitkisinin tohumundan elde edilen kıvam arttırıcıdır.
+- Ksantan gam (E415): Bakteri fermentasyonuyla üretilen bir kıvam arttırıcıdır; sos ve içeceklerde kıvam verir, karışımın ayrışmasını önler.
+- Askorbik asit (E300): C vitaminidir. Ürünün oksitlenip renginin ve tadının bozulmasını önler (antioksidan); unda hamurun kalitesini iyileştirmek için de kullanılır.
+- Asesülfam k (E950): Kalorisi olmayan bir tatlandırıcıdır; şekerden yaklaşık 200 kat daha tatlıdır.
+- Riboflavin (E101): B2 vitaminidir; sarı renk vermek ya da vitamin değerini artırmak için eklenir.
+- Silikon dioksit (E551): Toz ürünlerde topaklanmayı önler.
+- Diğer: potasyum klorür (E508), alfa tokoferol (E307), potasyum iyodat (E917) ve kalsiyum sülfat (E516)
+- EFSA'ya göre potasyum klorür (E508) için bazı kişilerde günlük kabul edilebilir miktarın aşılma riski orta. Bu, tek bir ürüne değil toplam tüketime bağlıdır.
+
+Besin değeri:
+- Yağ orta: 100 g'da 11,7 g
+- Doymuş yağ orta: 100 g'da 1,7 g
+- Şeker düşük: 100 g'da 1,7 g
+- Tuz orta: 100 g'da 0,8 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Bezelye Proteini, Maltodekstrin, Alkalize Kakao Tozu, Ayçiçek Yağı Tozu, Keten Tohumu Unu, Potasyum Klorür, Kalsiyumun Ortolostorik Asit Tuzları, Kıvam Verici (Guar Gam, Ksantan Gum), Aroma Verici (Kurabiye Aroması), Kolin Klorür, Magnezyum Oksit, L-Askorbik Asit, Tatlandırıcılar (Asesülfam K), Demir Sülfat, DL-Alfa Tokoferol, Çinko Sülfat, Niasinamid, Manganez Sülfat, Kalsiyum D-Pantotenat, Retinil Asetat, Kolekalsiferol, Bakır Sülfat, Piridoksin Hidroklorür, Riboflavin, Tiamin Mononitrat, BCAA, Folik Asit, Potasyum İyodat, Sodyum Selenit, Sodyum Molibdat, Fillokinon, D-Biotin, Siyanokobalamin, Silikon dioksit",gemini
+8680751630439,gemini,,0,2.6,"Üründe 1 katkı maddesi var ve besin kalitesi iyi. Alerjen bulunmuyor.
+
+Alerjenler:
+- İçerir veya içerebilir olarak bildirilen bir alerjen yok.
+
+Katkı maddeleri (1):
+- Sodyum sitrat (E331): Asitliği düzenler; eritme peynirinde peynirin düzgün erimesini sağlar.
+
+Besin değeri:
+- Nutri-Score B, yani besin kalitesi iyi. Yağ (100 gramında 9,3 g), doymuş yağ (2,1 g) ve tuz (1,1 g) orta; şeker (0 g) ise düşük düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Bildirimi zorunlu alerjen içermiyor görünüyor; 1 katkı maddesi var. Nutri-Score: B.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Katkı maddeleri (1):
+- Sodyum sitrat (E331): Asitliği düzenler; eritme peynirinde peynirin düzgün erimesini sağlar.
+
+Besin değeri:
+- Nutri-Score B: besin kalitesi iyi.
+- Yağ orta: 100 g'da 9,3 g
+- Doymuş yağ orta: 100 g'da 2,1 g
+- Şeker düşük: 100 g'da 0 g
+- Tuz orta: 100 g'da 1,1 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","_Piliç eti ve yağı_, su, ayçiçek yağı, baharat karışımı, stabilizör (bitkisel lif, trisodyum sitrat, tuz), sirke.",gemini
+8682059395034,gemini,,0,1.1,"Su ürünü hiçbir alerjen ve katkı maddesi içermiyor.
+
+Alerjenler:
+- İçerir: Alerjen yok. İçerebilir: Alerjen yok.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","su: Bildirimi zorunlu alerjen içermiyor görünüyor; katkı maddesi bulunmadı.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Doğal su içerisinde sodyum, kalsiyum ve magnezyum bulunur.",gemini
+9005800329413,gemini,,0,1.1,"NIVEA Fresh Orange Anti-Perspirant Spray Deodorant 6 katkı maddesi içeriyor. Alerjen bilgisi bulunmuyor.
+
+Alerjenler:
+- İçindekiler listesinde bildirimi zorunlu alerjen yer almıyor.
+
+Katkı maddeleri (6):
+- Dimethyl polysiloxane (E900a): Köpürmeyi önler; örneğin kızartma yağlarında kullanılır.
+- Diğer: butane (E943a), isobutane (E943b), propane (E944), aluminium (E173) ve benzil alkol (E1519)
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","NIVEA Fresh Orange Anti-Perspirant Spray Deodorant: Bildirimi zorunlu alerjen içermiyor görünüyor; 6 katkı maddesi var.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Katkı maddeleri (6):
+- Dimethyl polysiloxane (E900a): Köpürmeyi önler; örneğin kızartma yağlarında kullanılır.
+- Diğer: butane (E943a), isobutane (E943b), propane (E944), aluminium (E173) ve benzil alkol (E1519)
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Butane, Isobutane, Propane, Cyclomethicone, Aluminum Chlorohydrate, Isopropyl Palmitate, Persea Gratissima Oil, Octyldodecanol, Disteardimonium Hectorite, Propylene Carbonate, Dimethicone, Dimethiconol, Citronellol, Limonene, Benzyl Alcohol, Geraniol, Linalool, Alpha-Isomethyl Ionone, Parfum.",gemini
+8690997085436,sablon,denetim: bilgide olmayan ifade: buğday,0,1.0,,"Damla sour belts cola flavour: Gluten içeriyor; 4 katkı maddesi var.
+
+Alerjenler:
+- İçerir: gluten (wheat)
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+
+Katkı maddeleri (4):
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Malik asit (E296): Ekşilik verir. Elmada doğal olarak bulunur.
+- Sorbitol (E420): Tatlandırıcı ve nem tutucudur; şekerden daha az kalorilidir. Çok tüketilirse müshil (ishal yapıcı) etki gösterebilir.
+- Karamel (E150): Şekerin ısıtılmasıyla elde edilen kahverengi renk vericidir.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","sugar, glucose-fructose syrup, wheat flour (gloter, acidity regulator (citric acid e330, malic acid e296), dextrose, vegetable oil (palm), humectant (sorbitol e420), flavouring (calal colour (ammonium sulohite caramel e150 emulsifiern and diglycerides of fatv",denetimde_reddedildi
+8684041306400,gemini,,0,5.6,"Vegan Protein Puff, alerjen içermiyor ve 2 katkı maddesine sahip. Nutri-Score değeri C seviyesinde.
+
+Alerjenler:
+- İçerdiği veya içerebileceği herhangi bir alerjen bildirilmedi.
+
+Katkı maddeleri (2):
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Paprika ekstraktı (E160c): Kırmızı biberden elde edilen kırmızı-turuncu renk vericidir.
+
+Besin değeri:
+- Nutri-Score C, yani besin kalitesi orta. Şeker ve doymuş yağ düşük; yağ ve tuz orta düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","VEGAN PROTEIN PUFF: Bildirimi zorunlu alerjen içermiyor görünüyor; 2 katkı maddesi var. Nutri-Score: C.
+
+Alerjenler:
+- İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.
+
+Katkı maddeleri (2):
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Paprika ekstraktı (E160c): Kırmızı biberden elde edilen kırmızı-turuncu renk vericidir.
+
+Besin değeri:
+- Nutri-Score C: besin kalitesi orta.
+- Yağ orta: 100 g'da 12 g
+- Doymuş yağ düşük: 100 g'da 1 g
+- Şeker düşük: 100 g'da 0 g
+- Tuz orta: 100 g'da 1,5 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","& BITE MORE Vegan PROTEIN PUFF EGETABLE SEASONING GREDIENTS: Lentil Flour, Pea Protein, Chickpea Flour, Sunflower Oil, Vegetables Seasoning (10%) [Spices (Onion Powder, Garlic Powder, Mery Powder, Parsley Powder), Citric Acid, Coloring (Paprika Extract)], Allergen warnings are in bold.",gemini
+5411188124689,sablon,denetim: bilgide olmayan ifade: yulaf,0,0.9,,"Unsweetened Oat Drink: Gluten içeriyor; 3 katkı maddesi var. Nutri-Score: C.
+
+Alerjenler:
+- İçerir: gluten (oat)
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+
+Katkı maddeleri (3):
+- Riboflavin (E101): B2 vitaminidir; sarı renk vermek ya da vitamin değerini artırmak için eklenir.
+- Diğer: kalsiyum karbonat (E170) ve gellan gam (E418)
+
+Besin değeri:
+- Nutri-Score C: besin kalitesi orta.
+- Yağ düşük: 100 g'da 1,5 g
+- Doymuş yağ düşük: 100 g'da 0,2 g
+- Şeker düşük: 100 g'da 0 g
+- Tuz düşük: 100 g'da 0,1 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","Oat base (water, oats 8.7%), chicory root fiber, sunflower oil, calcium carbonate, sea salt, stabilizer (gellan gum), vitamins (B2 [riboflavin], B12 [cyanocobalamin], D [ergocalciferol]).",denetimde_reddedildi
+8683417002748,gemini,,0,7.0,"Sarelle Orman Meyveli gluten ve süt içeriyor. Üründe 5 katkı maddesi var ve besin kalitesi en düşük grupta yer alıyor.
+
+Alerjenler:
+- İçerir: gluten (wheat) ve süt (milk).
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (5):
+- Pektin (E440): Meyvelerde doğal olarak bulunur; reçel ve marmelatların jöleleşmesini sağlar.
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Lesitin (E322): Yağ ile suyun ayrışmadan karışık kalmasını sağlar (emülgatör). Genellikle soya ya da ayçiçeğinden, bazen yumurtadan elde edilir.
+- Sodyum karbonat (E500): Hamurun kabarmasını sağlar ve asitliği düzenler. Bu gruptaki sodyum bikarbonat, evlerde kullanılan karbonattır.
+- Amonyum karbonat (E503): Özellikle bisküvilerde hamuru kabartır; pişirme sırasında gaz olarak uçar.
+
+Besin değeri:
+- Nutri-Score E, yani besin kalitesi en düşük grupta. Yağ (100 gramında 27,3 g), doymuş yağ (21,2 g) ve şeker (51,5 g) yüksek; tuz (0,3 g) düşük düzeyde.
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","sarelle Orman Meyveli: Gluten ve süt içeriyor; 5 katkı maddesi var. Nutri-Score: E.
+
+Alerjenler:
+- İçerir: gluten (wheat) ve süt (milk)
+
+Dikkat edilmesi gerekenler:
+- Gluten içerdiği için glutensiz beslenenlere uygun değil.
+- Süt içerdiği için vegan değil.
+
+Katkı maddeleri (5):
+- Pektin (E440): Meyvelerde doğal olarak bulunur; reçel ve marmelatların jöleleşmesini sağlar.
+- Sitrik asit (E330): Ekşilik verir ve asitliği düzenler. Limon gibi turunçgillerde doğal olarak bulunur; sanayide fermentasyonla üretilir.
+- Lesitin (E322): Yağ ile suyun ayrışmadan karışık kalmasını sağlar (emülgatör). Genellikle soya ya da ayçiçeğinden, bazen yumurtadan elde edilir.
+- Sodyum karbonat (E500): Hamurun kabarmasını sağlar ve asitliği düzenler. Bu gruptaki sodyum bikarbonat, evlerde kullanılan karbonattır.
+- Amonyum karbonat (E503): Özellikle bisküvilerde hamuru kabartır; pişirme sırasında gaz olarak uçar.
+
+Besin değeri:
+- Nutri-Score E: besin kalitesi en düşük grupta.
+- Yağ yüksek: 100 g'da 27,3 g
+- Doymuş yağ yüksek: 100 g'da 21,2 g
+- Şeker yüksek: 100 g'da 51,5 g
+- Tuz düşük: 100 g'da 0,3 g
+
+Bu açıklama içindekiler metninden otomatik çıkarılmıştır ve hatalı ya da eksik olabilir. Alerjiniz ya da özel bir sağlık durumunuz varsa ambalajdaki bilgiyi kontrol edin.","White Cream (61%) [Vegetable Fat (Coconut, Shea), Sugar, Skimmed Milk Sekerlerfof which Sugars (g) Powder Forest Fruit Pieces (10%) (Apple Juice Concentrate (66%), Cherry (12%), Raspberry (4%). Blueberry (4%), Cocoa Butter, Thickener Agent LiFiore (g) (Pectin), Com Starch, Acidity Regulator (Citric Acid), Flavouring, Consantrated Black Carrot), Lactose (Milk), Whey Powder (Milk). Emulsifier Protein/Protein (g) Sunflower Lecithin), Natural Flavouring], Milk Chocolate Coating (30%) [Sugar, Cocoa Butter, Whole Milk Powder, Cocoa Mass, Skimmed Milk Tuz/Salt (g) Powder, Emulsifier (Sunflower Lecithin), Natural Flavouring], Wafer (9%) [Wheat Flour, Rye Flour, Corn Starch, Palm Oil, Wheat Fiber, Emulsifier (Sunflower Lecithin), Salt, Raising Agents (Sodium Bicarbonate, Ammonium Bicarbonate)].",gemini
