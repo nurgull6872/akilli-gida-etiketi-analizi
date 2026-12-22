@@ -1,6 +1,6 @@
 # Akıllı Gıda Etiketi Analizi
 
-> **Durum:** Planlanan bütün adımlar tamamlandı: veri hattı, Nutri-Score modeli (temel model ve dil modelleriyle karşılaştırma), alerjen ve katkı çıkarımı, sade Türkçe açıklama (şablon + Gemini), fotoğraftan metin okuma (OCR) ve FastAPI servisi. Docker imajı henüz derlenip denenmedi.
+> **Durum:** Planlanan bütün adımlar tamamlandı: veri hattı, Nutri-Score modeli (temel model ve dil modelleriyle karşılaştırma), alerjen ve katkı çıkarımı, sade Türkçe açıklama (şablon + Gemini), fotoğraftan metin okuma (OCR) ve FastAPI servisi.
 
 Ambalajın arkasındaki içindekiler listesi küçük puntoyla yazılır, E-kodlu katkı maddeleri anlaşılmaz, alerjen uyarıları gözden kaçabilir. Bu projede bir ürünün içindekiler metni ve ambalaj görsellerinden yola çıkarak:
 
@@ -263,7 +263,7 @@ Fotoğrafların yarısı iyi okunuyor (metindeki kelimelerin en az %80'i bulunuy
 - Bu bir **uyum** ölçümü: karşılaştırılan metin de gönüllülerin girdiği (bazen kendisi OCR çıktısı olan) metin, elle doğrulanmış bir referans değil.
 - "İçerebilir" kesinliği düşük, çünkü fotoğrafta "eser miktarda ... içerebilir" uyarısı çoğu zaman var ama Open Food Facts metnine yazılmamış.
 - İçindekiler bölümünü sonundan kesmek (besin değerleri başlığında durmak) denendi ve sonucu kötüleştirdiği için varsayılan olmaktan çıkarıldı (katkı F1 0,70 → 0,76). Bu karar aynı 100 üründe verildi; ayrı bir test kümesi yok.
-- Tesseract motoru bu bilgisayarda kurulu olmadığı için ölçülmedi.
+- Tesseract motoru (Docker imajında kullanılan) birkaç fotoğrafta denendi ama 100 üründe ölçülmedi.
 
 ### 14. Servis (FastAPI) ve Docker
 
@@ -298,7 +298,7 @@ docker build -t gida-servis .
 docker run -p 8000:8000 --env-file .env gida-servis
 ```
 
-Servis yerelde uçtan uca denendi (metin, yerel barkod, Open Food Facts'ten barkod, fotoğraf). **Docker imajı henüz derlenip denenmedi:** geliştirme bilgisayarında Docker çalışmıyordu.
+Servis hem yerelde hem Docker imajında uçtan uca denendi: metin, Open Food Facts'ten barkod, fotoğraf (imajda Tesseract ile) ve sağlık kontrolü. İmaj yaklaşık 1,7 GB; servis yetkisiz bir kullanıcıyla çalışır. Tesseract'ın okuma kalitesi ayrıca ölçülmedi (13. bölümdeki sayılar Vision motoruna ait).
 
 ### 15. Nutri-Score için dil modelleri (BERTurk, XLM-R)
 
@@ -349,7 +349,7 @@ Temel modelin buradaki 0,559'u 8. bölümdeki 0,505'ten farklı, çünkü o böl
 - [x] Açıklamanın Gemini ile akıcılaştırılması (hibrit: bilgi kurallardan, denetim ve şablona dönüş)
 - [x] Gemini açıklamalarının 50 üründe değerlendirilmesi
 - [x] FastAPI servisi (metin, barkod, fotoğraf)
-- [ ] Docker imajının derlenip denenmesi (Dockerfile hazır)
+- [x] Docker imajının derlenip denenmesi
 - [ ] Gemini açıklamalarının okunabilirlik açısından insan gözüyle değerlendirilmesi
 
 ## Nasıl çalıştırılır?
