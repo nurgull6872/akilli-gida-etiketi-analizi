@@ -1,0 +1,3 @@
+deney,kume,n,dogruluk,makro_f1,pm1_dogruluk,qwk
+temel_tfidf_logreg,val,442,0.5905,0.5361,0.8326,0.5964
+temel_tfidf_logreg,test,472,0.5869,0.5594,0.8665,0.675
