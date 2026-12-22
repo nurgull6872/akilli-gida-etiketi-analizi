@@ -1,6 +1,6 @@
 # Akıllı Gıda Etiketi Analizi
 
-> **Durum: Devam ediyor.** Veri hattı, Nutri-Score temel modeli, keşifsel analiz ve alerjen çıkarımının ilk sürümü tamamlandı. Katkı maddesi çıkarımı ve dil modelleri sırada.
+> **Durum:** Veri hattı, Nutri-Score temel modeli, alerjen ve katkı çıkarımı, sade Türkçe açıklama (şablon + Gemini), fotoğraftan metin okuma (OCR) ve FastAPI servisi tamamlandı. Dil modellerinin (BERTurk, XLM-R) kodu hazır; eğitim GPU gerektirdiği için Colab'da çalıştırılacak.
 
 Ambalajın arkasındaki içindekiler listesi küçük puntoyla yazılır, E-kodlu katkı maddeleri anlaşılmaz, alerjen uyarıları gözden kaçabilir. Bu projede bir ürünün içindekiler metni ve ambalaj görsellerinden yola çıkarak:
 
@@ -15,7 +15,7 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 
 ![Akıllı Gıda Etiketi uygulama akışı: Tara, Analiz et, Açıkla](docs/uygulama-akisi.svg)
 
-> Bu görsel, proje tamamlandığında ulaşmak istediğim kullanıcı deneyimini gösteren bir **konsept tasarım**. Uygulama henüz geliştirilmedi. Ürün ve değerler örnek amaçlı.
+> Bu görsel, proje tamamlandığında ulaşmak istediğim kullanıcı deneyimini gösteren bir **konsept tasarım**. Mobil arayüz geliştirilmedi; arkada çalışan bileşenler bir servis olarak hazır (14. bölüm). Ürün ve değerler örnek amaçlı.
 
 | Adım | Kullanıcı ne yapıyor? | Arkada çalışan bileşen |
 |---|---|---|
@@ -44,6 +44,11 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 | `src/gida/model/katki_degerlendir.py` | Katkı çıkarımının Open Food Facts etiketleriyle ve elle etiketlenmiş ürünlerle değerlendirilmesi |
 | `src/gida/aciklama.py` | Ürün için sade Türkçe açıklama: alerjenler, uygunluk, katkı maddeleri, besin değeri |
 | `src/gida/llm_aciklama.py` | Açıklamanın Gemini ile akıcılaştırılması: bilgi paketi, few-shot, JSON şeması, denetim ve şablona dönüş |
+| `src/gida/ocr.py` | Etiket fotoğrafından metin okuma (macOS'ta Vision, Linux / Docker'da Tesseract) ve içindekiler bölümünü ayıklama |
+| `src/gida/model/ocr_degerlendir.py` | OCR'ın 100 Türkiye ürününün etiket fotoğrafında değerlendirilmesi |
+| `src/gida/servis.py` | FastAPI servisi: metinden, barkoddan ya da fotoğraftan analiz |
+| `src/gida/model/nutriscore_bert.py` | Nutri-Score için BERTurk ve XLM-R ince ayarı (Colab'da çalıştırılır) |
+| `Dockerfile` | Servisi Tesseract ile birlikte tek imajda çalıştırır |
 | `src/gida/onisleme.py` | Metin ön işleme: eğitimde ve serviste aynı fonksiyon |
 | `tests/` | Veri kümesi, bölme, dil tespiti, ön işleme, ölçüt ve model testleri |
 | `notebooks/01_veri_hazirlama.ipynb` | Veri hattının ilk yarısını çalıştırır ve veriyi keşfeder: sütun doluluğu, Türkiye etiket varyantları, eleme tablosu |
@@ -52,6 +57,8 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 | `notebooks/04_kesifsel_analiz.ipynb` | Keşifsel analiz: sınıf dağılımı, metin uzunlukları, alerjenler, katkı maddeleri, görsel örnekleri |
 | `notebooks/05_alerjen_cikarimi.ipynb` | Alerjen çıkarımının yöntemi, sonuçları ve hata incelemesi |
 | `notebooks/06_katki_cikarimi.ipynb` | Katkı maddesi çıkarımının yöntemi, sonuçları ve hata incelemesi |
+| `notebooks/07_nutriscore_dil_modelleri.ipynb` | BERTurk ve XLM-R eğitimini Google Colab'da (GPU) çalıştırır |
+| `data/nutriscore_bert_veri.csv.gz` | Dil modeli eğitimi için küçük veri dosyası (Türkiye ürünleri + Avrupa havuzundan bir alt küme) |
 | `data/kaynak.json` | Kullanılan Open Food Facts dökümünün indirme tarihi ve SHA-256 özeti |
 | `data/alerjen_etiketli.csv` | Alerjen çıkarımı için elle etiketlenmiş 100 Türkiye ürünü (geliştirme kümesi) |
 | `data/alerjen_etiketli_test.csv` | Elle etiketlenmiş ayrı 50 Türkiye ürünü (test kümesi, asıl ölçüt) |
@@ -59,7 +66,7 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 | `data/katki_aciklamalari.csv` | Açıklama için bilgi tabanı: sık görülen katkıların sade Türkçe açıklamaları, vegan bilgisi ve notlar |
 | `data/aciklama_ornekleri.json` | Gemini için few-shot örnekleri (bilgi paketi → beklenen açıklama) |
 | `data/dil_dogrulama_etiketli.csv` | Dil tespitini elle kontrol etmek için her gruptan 20 olmak üzere etiketlenmiş 60 örnek |
-| `reports/` | Veri hattının özet tabloları; `reports/nutriscore/` altında deney sonuçları, `reports/eda/` altında keşifsel analiz, `reports/alerjen/` altında alerjen değerlendirme tabloları ve grafikler, `reports/katki/` altında katkı değerlendirme tabloları |
+| `reports/` | Veri hattının özet tabloları; `reports/nutriscore/` altında deney sonuçları, `reports/eda/` altında keşifsel analiz, `reports/alerjen/` altında alerjen değerlendirme tabloları ve grafikler, `reports/katki/` altında katkı değerlendirme tabloları, `reports/aciklama/` altında Gemini denemesi, `reports/ocr/` altında OCR değerlendirmesi |
 
 ## Şimdiye kadar yapılanlar
 
@@ -212,7 +219,7 @@ Dikkat edilmesi gerekenler:
 
 #### Gemini ile akıcılaştırma (isteğe bağlı)
 
-`src/gida/llm_aciklama.py` aynı açıklamayı Gemini'ye (`gemini-3.5-flash`) yazdırıyor. Hibrit bir yapı:
+`src/gida/llm_aciklama.py` aynı açıklamayı Gemini'ye (`gemini-3.5-flash-lite`) yazdırıyor. Hibrit bir yapı:
 
 1. **Bilgi kurallardan ve bilgi tabanından gelir**, Gemini'den değil: alerjenler, dikkat edilmesi gerekenler, katkı sayısı, Nutri-Score ve besin değeri yorumları bir JSON paketinde toplanır. Bu, E koduyla doğrudan bakılan, vektör araması kullanmayan basit bir RAG yapısıdır.
 2. **Gemini yalnızca cümle kurar:** System Instruction ile kurallar, Few-Shot örnekleri (`data/aciklama_ornekleri.json`) ve Structured Outputs (JSON Schema) ile sabit biçimli cevap. Özet, alerjen, dikkat ve besin bölümlerini yazar.
@@ -227,9 +234,84 @@ python -m gida.llm_aciklama "Buğday unu, şeker, süt tozu. Fındık içerebili
 python -m gida.llm_aciklama deneme --n 50  # rastgele Türkiye ürünlerinde deneme, reports/aciklama/
 ```
 
-Notlar: `gemini-2.5-flash` yeni kullanıcılara kapatıldığı için `gemini-3.5-flash` kullanılıyor (`.env` içinde `GEMINI_MODEL` ile değiştirilebilir). Intel işlemcili Mac'te kurulum `cryptography` paketini derlemeye çalışırsa: `pip install --only-binary cryptography -e ".[llm]"`. Testler gerçek API'yi çağırmaz.
+**50 ürünlük deneme** (rastgele Türkiye ürünleri, `reports/aciklama/gemini_deneme.csv`):
 
-50 ürünlük deneme henüz tamamlanmadı: ilk denemede Google tarafındaki yoğunluk (503 ve 504 hataları) sonuçları ölçülemez hâle getirdi.
+| | Ürün |
+|---|---|
+| Gemini cevabı denetimden geçti | 45 |
+| Denetim reddetti, şablon gösterildi | 5 |
+| Google hatası yüzünden şablon | 0 (2 üründe ikinci denemede cevap geldi) |
+
+Cevap süresi medyan 1,2 saniye. Reddedilen 5 ürünün hepsinde sebep aynıydı: etiket İngilizceydi, Gemini "wheat" kelimesini doğru biçimde "buğday" diye çevirdi, denetim ise bu kelimeyi bilgi paketinde bulamadığı için uydurma saydı. Denetime yabancı dil karşılıkları eklendi (`_KARSILIK`); bu 5 ürün yeniden denendiğinde hepsi geçti. Yani denetim, şüphelendiği yerde hatayı güvenli tarafa yapıyor: kullanıcı yanlış bilgi değil, şablonu görüyor. Bu deneme yalnızca "denetimden geçti mi" sorusunu ölçer; açıklamaların okunabilirliği ayrıca insan gözüyle değerlendirilmedi.
+
+Notlar: Varsayılan model `gemini-3.5-flash-lite` (`.env` içinde `GEMINI_MODEL` ile değiştirilebilir). `gemini-2.5-flash` yeni kullanıcılara kapalı; `gemini-3.5-flash` ise ücretsiz kullanımda günde 20 istekle sınırlı olduğu için 50 ürünlük deneme bile tamamlanamadı. Intel işlemcili Mac'te kurulum `cryptography` paketini derlemeye çalışırsa: `pip install --only-binary cryptography -e ".[llm]"`. Testler gerçek API'yi çağırmaz.
+
+### 13. Fotoğraftan metin okuma (OCR)
+
+`src/gida/ocr.py` etiket fotoğrafındaki metni okuyor ve "İçindekiler:" başlığından sonrasını alıyor (çok dilli etikette Türkçe başlık öncelikli). macOS'ta işletim sisteminin kendi metin tanıma aracı (Vision), Linux ve Docker'da Tesseract kullanılıyor; ikisi de yerelde çalışır, fotoğraf dışarı gönderilmez.
+
+**Değerlendirme** (`python -m gida.model.ocr_degerlendir`): Open Food Facts'te içindekiler fotoğrafı ve Türkçe içindekiler metni olan 100 rastgele Türkiye ürünü. Fotoğraf OCR ile okundu; bulunan alerjen ve katkılar, aynı kuralların Open Food Facts'teki metinde bulduklarıyla karşılaştırıldı (Vision motoru):
+
+| | Kesinlik | Duyarlılık | F1 |
+|---|---|---|---|
+| Alerjen (içerir) | 0,87 | 0,78 | 0,82 |
+| Alerjen (içerebilir) | 0,60 | 0,86 | 0,71 |
+| Katkı maddesi | 0,93 | 0,64 | 0,76 |
+
+Fotoğrafların yarısı iyi okunuyor (metindeki kelimelerin en az %80'i bulunuyor); bu yarıda alerjen (içerir) F1 0,96, katkı F1 0,91. Kalan yarıda sorun çoğunlukla fotoğrafın kendisi: kıvrık şişe yüzeyi, düşük çözünürlük, içindekilerle besin tablosunun yan yana durup satırların karışması ya da fotoğrafın içindekiler kısmını hiç göstermemesi. Notlar:
+
+- Bu bir **uyum** ölçümü: karşılaştırılan metin de gönüllülerin girdiği (bazen kendisi OCR çıktısı olan) metin, elle doğrulanmış bir referans değil.
+- "İçerebilir" kesinliği düşük, çünkü fotoğrafta "eser miktarda ... içerebilir" uyarısı çoğu zaman var ama Open Food Facts metnine yazılmamış.
+- İçindekiler bölümünü sonundan kesmek (besin değerleri başlığında durmak) denendi ve sonucu kötüleştirdiği için varsayılan olmaktan çıkarıldı (katkı F1 0,70 → 0,76). Bu karar aynı 100 üründe verildi; ayrı bir test kümesi yok.
+- Tesseract motoru bu bilgisayarda kurulu olmadığı için ölçülmedi.
+
+### 14. Servis (FastAPI) ve Docker
+
+`src/gida/servis.py` bütün parçaları tek bir serviste topluyor:
+
+| Uç | Ne yapar? |
+|---|---|
+| `POST /analiz` | İçindekiler metninden alerjenler, katkılar, Nutri-Score ve sade Türkçe açıklama |
+| `GET /urun/{barkod}` | Barkoddan aynı analiz: önce yerel veri kümesine, bulunamazsa Open Food Facts'e canlı sorar |
+| `POST /ocr` | Etiket fotoğrafından aynı analiz |
+| `GET /saglik` | Model, veri, Gemini anahtarı ve OCR hazır mı? |
+
+Nutri-Score ürünün kendi kaydında varsa o gösterilir; yoksa temel model tahmin eder ve cevapta bunun bir tahmin olduğu açıkça yazılır (`kaynak: "tahmin"`, olasılıklar ve not). Tahmin edilen değer açıklama metnine girmez. Açıklama varsayılan olarak şablonla üretilir; `llm=true` ile Gemini kullanılır.
+
+```bash
+pip install -e ".[api,ocr,llm]"
+python -m gida.model.nutriscore kaydet          # Nutri-Score modelini üretir (data/modeller/)
+uvicorn gida.servis:app                         # http://127.0.0.1:8000/docs
+```
+
+```bash
+curl -X POST http://127.0.0.1:8000/analiz -H "Content-Type: application/json" \
+     -d '{"icindekiler": "Buğday unu, şeker, yağsız süt tozu, koruyucu (potasyum sorbat). Fındık içerebilir."}'
+curl http://127.0.0.1:8000/urun/3017620422003
+curl -X POST http://127.0.0.1:8000/ocr -F "dosya=@etiket.jpg"
+```
+
+Docker ile (imaj Tesseract'ı içerir; büyük veri kümesi imaja girmez, barkodlar Open Food Facts'ten sorulur):
+
+```bash
+docker build -t gida-servis .
+docker run -p 8000:8000 --env-file .env gida-servis
+```
+
+Servis yerelde uçtan uca denendi (metin, yerel barkod, Open Food Facts'ten barkod, fotoğraf). **Docker imajı henüz derlenip denenmedi:** geliştirme bilgisayarında Docker çalışmıyordu.
+
+### 15. Nutri-Score için dil modelleri (BERTurk, XLM-R)
+
+Kod hazır, **eğitim henüz çalıştırılmadı**: ince ayar GPU gerektiriyor ve geliştirme bilgisayarında (Intel Mac) güncel PyTorch kurulamıyor. `notebooks/07_nutriscore_dil_modelleri.ipynb` Google Colab'da tek seferde çalışacak biçimde hazırlandı; eğitim kodu küçük bir modelle uçtan uca denendi.
+
+Temel modelle aynı girdi (ürün adı + içindekiler), aynı marka bazlı bölme, aynı ölçütler. Dört deney: BERTurk ve XLM-R, her biri yalnızca Türkiye verisiyle ve Türkiye + Avrupa verisiyle. Seçim doğrulama kümesinde yapılır, teste yalnızca seçilen deneyle bir kez bakılır. Geçilmesi gereken çıta, temel modelin aynı ürünlerdeki sonucu (`reports/nutriscore/bert_temel.csv`): Türkiye test kümesinde makro-F1 **0,559**, doğrulamada 0,536. (8. bölümdeki 0,505 daha eski veri dökümüne ait; karşılaştırma aynı döküm üzerinde yapılmalı.)
+
+```bash
+python -m gida.model.nutriscore_bert veri     # Colab için veri dosyasını yeniden üretir
+python -m gida.model.nutriscore_bert temel    # temel modelin aynı verideki sonucu
+```
+
+Colab'da: not defterini aç, çalışma zamanını T4 GPU yap, "Tümünü çalıştır" de (yaklaşık 30-40 dakika). İnen üç dosya `reports/nutriscore/` altına konur.
 
 ## Yol haritası
 
@@ -238,8 +320,8 @@ Notlar: `gemini-2.5-flash` yeni kullanıcılara kapatıldığı için `gemini-3.
 - [x] Kodun pakete taşınması, testler ve CI
 - [x] Nutri-Score temel modeli (TF-IDF + doğrusal modeller), Avrupa verisi ve bölme deneyleri
 - [x] Keşifsel veri analizi (sınıf dağılımı, metin uzunlukları, alerjen ve katkı maddeleri, görsel örnekleri)
-- [ ] Nutri-Score için Türkçe ve çok dilli dil modelleri (BERTurk, XLM-R)
-- [ ] Ambalaj görsellerinden OCR ile içindekiler metni çıkarma
+- [ ] Nutri-Score için Türkçe ve çok dilli dil modelleri (BERTurk, XLM-R): kod ve Colab not defteri hazır, eğitim çalıştırılacak
+- [x] Ambalaj görsellerinden OCR ile içindekiler metni çıkarma ve 100 üründe değerlendirme
 - [x] Alerjen çıkarımı (kural tabanlı) ve Open Food Facts etiketleriyle değerlendirme
 - [x] Alerjen çıkarımının elle etiketlenmiş 100 ürünle değerlendirilmesi ve geliştirilmesi
 - [x] Alerjen çıkarımının ayrı test kümesiyle (50 ürün) değerlendirilmesi
@@ -247,8 +329,10 @@ Notlar: `gemini-2.5-flash` yeni kullanıcılara kapatıldığı için `gemini-3.
 - [x] Katkı çıkarımının elle etiketlenmiş ürünlerle (50 geliştirme + 50 test) değerlendirilmesi
 - [x] Sade Türkçe açıklama (şablonla, kural tabanlı)
 - [x] Açıklamanın Gemini ile akıcılaştırılması (hibrit: bilgi kurallardan, denetim ve şablona dönüş)
-- [ ] Gemini açıklamalarının 50 üründe değerlendirilmesi
-- [ ] FastAPI servisi ve Docker
+- [x] Gemini açıklamalarının 50 üründe değerlendirilmesi
+- [x] FastAPI servisi (metin, barkod, fotoğraf)
+- [ ] Docker imajının derlenip denenmesi (Dockerfile hazır)
+- [ ] Gemini açıklamalarının okunabilirlik açısından insan gözüyle değerlendirilmesi
 
 ## Nasıl çalıştırılır?
 
