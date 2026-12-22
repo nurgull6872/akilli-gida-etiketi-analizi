@@ -1,0 +1,130 @@
+"""Etiket fotoğrafından içindekiler metni (OCR).
+
+İki motor desteklenir; hangisi kuruluysa o kullanılır (`GIDA_OCR_MOTORU` ile seçilebilir):
+
+- vision     macOS'un yerleşik metin tanıması (`pip install ocrmac`). Kurulum gerektirmez,
+             Türkçe destekler. Yalnızca macOS'ta çalışır.
+- tesseract  Tesseract (`pip install pytesseract` + sistemde `tesseract` ve Türkçe dil paketi).
+             Linux ve Docker için.
+
+Akış: görsel → ham metin (`metin_oku`) → içindekiler bölümü (`icindekiler_ayikla`) →
+alerjen ve katkı çıkarımı. OCR hataları (ör. "maltodekstrin" → "maltodet") çıkarımı etkiler;
+ne kadar etkilediği `gida.model.ocr_degerlendir` ile ölçülür.
+"""
+
+import io
+import os
+import re
+import shutil
+import sys
+from pathlib import Path
+
+DILLER_VISION = ["tr-TR", "en-US", "de-DE", "fr-FR"]
+DILLER_TESSERACT = "tur+eng+deu+fra"
+
+# İçindekiler bölümünün başlangıcı ve bittiği yerler (sadeleştirilmemiş metinde, harf duyarsız)
+_BASLANGIC = re.compile(
+    r"(?:[iİıI][çc][iİıI]ndek[iİıI]ler|ingredients?|zutaten|ingr[ée]dients)\s*[:;.\-]?\s*",
+    re.IGNORECASE,
+)
+_TR_BASLANGIC = re.compile(r"[iİıI][çc][iİıI]ndek[iİıI]ler\s*[:;.\-]?\s*", re.IGNORECASE)
+_BITIS = re.compile(
+    r"(?:besin de[ğg]er|enerji ve besin|nutrition|n[äa]hrwert|valeurs nutritionnelles|"
+    r"saklama ko[şs]ul|muhafaza|serin ve kuru|[üu]retici|imalat[çc][ıi]|[üu]retim yeri|"
+    r"son t[üu]ketim|tavsiye edilen t[üu]ketim|t\.?e\.?t\.?t|net\s*(?:miktar|a[ğg][ıi]rl[ıi]k)|"
+    r"parti no|best before|storage|produced by|manufactured)",
+    re.IGNORECASE,
+)
+
+
+def _motor() -> str | None:
+    istenen = os.environ.get("GIDA_OCR_MOTORU")
+    adaylar = [istenen] if istenen else ["vision", "tesseract"]
+    for motor in adaylar:
+        if motor == "vision" and sys.platform == "darwin":
+            try:
+                import ocrmac  # noqa: F401
+            except ImportError:
+                continue
+            return "vision"
+        if motor == "tesseract" and shutil.which("tesseract"):
+            try:
+                import pytesseract  # noqa: F401
+            except ImportError:
+                continue
+            return "tesseract"
+    return None
+
+
+def ocr_hazir() -> str | None:
+    """Kullanılabilir OCR motorunun adı; yoksa None."""
+    return _motor()
+
+
+def _gorsel(kaynak):
+    from PIL import Image, ImageOps, UnidentifiedImageError
+
+    try:
+        if isinstance(kaynak, (str, Path)):
+            gorsel = Image.open(kaynak)
+        else:
+            gorsel = Image.open(io.BytesIO(kaynak))
+        return ImageOps.exif_transpose(gorsel).convert("RGB")
+    except (UnidentifiedImageError, OSError) as e:
+        raise ValueError("Dosya bir görsel olarak açılamadı.") from e
+
+
+def _satirlari_birlestir(satirlar: list[str]) -> str:
+    """Satır sonunda tireyle bölünmüş kelimeleri birleştirir: 'emül-' + 'gatör' → 'emülgatör'."""
+    metin = ""
+    for satir in (s.strip() for s in satirlar if s and s.strip()):
+        if metin.endswith("-") and satir[:1].islower():
+            metin = metin[:-1] + satir
+        else:
+            metin = f"{metin} {satir}" if metin else satir
+    return re.sub(r"\s+", " ", metin).strip()
+
+
+def metin_oku(kaynak, motor: str | None = None) -> str:
+    """Görseldeki (dosya yolu ya da bayt) bütün metin, okuma sırasıyla tek satır."""
+    motor = motor or _motor()
+    if motor is None:
+        raise RuntimeError("OCR motoru yok: macOS'ta `pip install ocrmac`, Linux'ta Tesseract.")
+    gorsel = _gorsel(kaynak)
+    if motor == "vision":
+        from ocrmac import ocrmac
+
+        sonuc = ocrmac.OCR(gorsel, language_preference=DILLER_VISION, unit="line").recognize()
+        # Kutu (x, y, genişlik, yükseklik), y aşağıdan yukarı: yukarıdan aşağı, soldan sağa sırala
+        sonuc.sort(key=lambda s: (-round(s[2][1] + s[2][3], 2), s[2][0]))
+        return _satirlari_birlestir([s[0] for s in sonuc])
+    import pytesseract
+
+    return _satirlari_birlestir(
+        pytesseract.image_to_string(gorsel, lang=DILLER_TESSERACT).splitlines()
+    )
+
+
+def icindekiler_ayikla(ham: str, kirp: bool = False) -> str:
+    """Ham OCR metninden içindekiler bölümü.
+
+    "İçindekiler:" (ya da Ingredients / Zutaten / Ingrédients) başlığından sonra başlar; çok dilli
+    etikette Türkçe başlık önceliklidir. Başlık bulunamazsa metnin tamamı döner: fotoğraf çoğu
+    zaman yalnızca içindekiler kısmını gösterir.
+
+    `kirp=True` ise metin bir sonraki bölümde (besin değerleri, saklama koşulları, üretici) ya da
+    başka bir dilin başlığında kesilir. Varsayılan kesmemektir: etiketlerde içindekiler çoğu zaman
+    besin tablosuyla yan yana durur ve OCR satırları karıştırır; erken kesmek alerjen ve katkıları
+    kaçırır (100 üründe ölçüldü, bkz. reports/ocr/). Alerjen ve katkı kuralları fazladan metne
+    dayanıklıdır.
+    """
+    if not isinstance(ham, str) or not ham.strip():
+        return ""
+    bas = _TR_BASLANGIC.search(ham) or _BASLANGIC.search(ham)
+    metin = ham[bas.end() :] if bas else ham
+    if kirp:
+        for bit in (_BITIS.search(metin), _BASLANGIC.search(metin)):
+            if bit and bit.start() > 5:
+                metin = metin[: bit.start()]
+        metin = re.sub(r"\s*\(?\b[A-Z]{2}\)?\s*$", "", metin)
+    return metin.strip(" .:;-(")
