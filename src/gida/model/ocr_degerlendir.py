@@ -11,7 +11,10 @@ Fotoğraf OCR ile okunur ve iki açıdan ölçülür:
 
 Dikkat: Open Food Facts metni "doğru" değil, referanstır. Kimi zaman fotoğraftan farklı bir
 sürümü, başka bir dili ya da yalnızca bir kısmını içerir; bu durum skoru düşürür.
-Çıktı: reports/ocr/ozet.csv ve urunler.csv. Görseller data/ara/ocr_gorseller altında saklanır.
+Çıktı: reports/ocr/ozet.csv, urunler.csv ve kelime.csv (Vision dışındaki motorlarda dosya adına
+motor eklenir: ozet_tesseract.csv gibi). Görseller data/ara/ocr_gorseller altında saklanır.
+
+Tesseract'ı macOS'ta ölçmek için Docker imajı kullanılabilir (bkz. README, 13. bölüm).
 """
 
 import argparse
@@ -94,15 +97,16 @@ def degerlendir(n: int = 100) -> pd.DataFrame:
     ozet = pd.DataFrame([*ozet_satirlari(urunler.code.notna(), "hepsi"),
                          *ozet_satirlari(iyi, "okunakli (kelime geri çağırma >= 0,8)")])  # fmt: skip
     RAPOR.mkdir(parents=True, exist_ok=True)
-    urunler.round(3).to_csv(RAPOR / "urunler.csv", index=False)
-    ozet.to_csv(RAPOR / "ozet.csv", index=False)
+    ek = "" if motor == "vision" else f"_{motor}"
+    urunler.round(3).to_csv(RAPOR / f"urunler{ek}.csv", index=False)
+    ozet.to_csv(RAPOR / f"ozet{ek}.csv", index=False)
     kgc = urunler.kelime_geri_cagirma
     dagilim = pd.DataFrame([{
         "motor": motor, "urun": len(urunler), "kelime_geri_cagirma_ortalama": round(kgc.mean(), 3),
         "medyan": round(kgc.median(), 3), "orani_0.8_ustu": round((kgc >= 0.8).mean(), 3),
         "orani_0.5_alti": round((kgc < 0.5).mean(), 3),
     }])  # fmt: skip
-    dagilim.to_csv(RAPOR / "kelime.csv", index=False)
+    dagilim.to_csv(RAPOR / f"kelime{ek}.csv", index=False)
     print(dagilim.to_string(index=False))
     print(ozet.to_string(index=False))
     return ozet

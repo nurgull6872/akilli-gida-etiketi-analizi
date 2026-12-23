@@ -1,0 +1,7 @@
+kume,urun,olcu,dp,yp,yn,kesinlik,duyarlilik,f1
+hepsi,100,alerjen_icerir,58,7,82,0.892,0.414,0.566
+hepsi,100,alerjen_icerebilir,34,17,37,0.667,0.479,0.557
+hepsi,100,katki,58,7,213,0.892,0.214,0.345
+"okunakli (kelime geri çağırma >= 0,8)",17,alerjen_icerir,16,2,0,0.889,1.0,0.941
+"okunakli (kelime geri çağırma >= 0,8)",17,alerjen_icerebilir,18,8,0,0.692,1.0,0.818
+"okunakli (kelime geri çağırma >= 0,8)",17,katki,32,0,4,1.0,0.889,0.941
