@@ -119,3 +119,19 @@ def test_bilinmeyen_nutriscore_tahmin_edilir(istemci):
     c = istemci.post("/analiz", json={"icindekiler": METIN, "nutriscore": None}).json()
     assert c["nutriscore"]["kaynak"] == "tahmin"
     assert servis._harf("unknown") is None and servis._harf("not-applicable") is None
+
+
+def test_ocr_icindekiler_bulunamazsa_okunan_metin_doner(istemci, monkeypatch):
+    from gida import ocr
+
+    monkeypatch.setattr(ocr, "ocr_hazir", lambda: "vision")
+    monkeypatch.setattr(ocr, "metin_oku", lambda veri: "Kaynak suyu. Sülfat 5 mg/L")
+    monkeypatch.setattr(ocr, "icindekiler_bul", lambda ham: ("", "model"))
+    r = istemci.post("/ocr", files={"dosya": ("e.jpg", b"x", "image/jpeg")})
+    assert r.status_code == 422
+    assert "içindekiler listesi bulunamadı" in r.json()["detail"]["mesaj"]
+    assert r.json()["detail"]["ocr_metni"] == "Kaynak suyu. Sülfat 5 mg/L"
+
+    monkeypatch.setattr(ocr, "icindekiler_bul", lambda ham: (METIN, "model"))
+    r = istemci.post("/ocr", files={"dosya": ("e.jpg", b"x", "image/jpeg")})
+    assert r.status_code == 200 and r.json()["icindekiler_kaynagi"] == "model"

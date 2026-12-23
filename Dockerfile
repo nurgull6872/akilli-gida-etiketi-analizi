@@ -1,5 +1,6 @@
 # Akıllı Gıda Etiketi servisi
 #   python -m gida.model.nutriscore kaydet      # önce: Nutri-Score modelini üretir (data/modeller/)
+#   python -m gida.model.icindekiler_ayirici kaydet   # ve fotoğrafta içindekiler listesini bulan model
 #   docker build -t gida-servis .
 #   docker run -p 8000:8000 --env-file .env gida-servis      # .env isteğe bağlı (Gemini anahtarı)
 #   Arayüz: http://127.0.0.1:8000/
@@ -28,7 +29,7 @@ RUN pip install --no-cache-dir -e ".[api,ocr,llm]"
 # Küçük veri dosyaları: katkı sözlüğü, bilgi tabanı, few-shot örnekleri ve eğitilmiş model.
 # Büyük veri kümesi imaja girmez; yerelde bulunmayan barkodlar Open Food Facts'ten sorulur.
 COPY data/katki_sozlugu.json data/katki_aciklamalari.csv data/aciklama_ornekleri.json ./data/
-COPY data/modeller/nutriscore_temel.joblib ./data/modeller/
+COPY data/modeller/nutriscore_temel.joblib data/modeller/icindekiler_ayirici.joblib ./data/modeller/
 COPY --from=arayuz /web/dist ./web/dist
 
 RUN useradd --create-home gida && chown -R gida /app

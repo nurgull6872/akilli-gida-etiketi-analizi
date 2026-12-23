@@ -277,7 +277,7 @@ def ara(q: str) -> list[dict]:
 
 @app.post("/ocr")
 async def ocr(dosya: UploadFile, llm: bool = False) -> dict:
-    from gida.ocr import icindekiler_ayikla, metin_oku, ocr_hazir
+    from gida.ocr import icindekiler_bul, metin_oku, ocr_hazir
 
     if not ocr_hazir():
         raise HTTPException(503, "OCR kurulu değil (bkz. README).")
@@ -288,10 +288,18 @@ async def ocr(dosya: UploadFile, llm: bool = False) -> dict:
         ham = metin_oku(veri)
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
-    icindekiler = icindekiler_ayikla(ham)
-    if not icindekiler:
+    icindekiler, yontem = icindekiler_bul(ham)
+    if yontem == "bos":
         raise HTTPException(422, "Görselde okunabilir bir metin bulunamadı.")
-    return {"ocr_metni": ham, **analiz_et(icindekiler, llm=llm)}
+    if not icindekiler:
+        # Metin okundu ama içindekiler listesine benzeyen bir kısım yok (su etiketi, adres, tablo):
+        # okunan metin geri verilir, kullanıcı isterse düzenleyip metin olarak analiz eder.
+        raise HTTPException(422, {
+            "mesaj": "Fotoğrafta içindekiler listesi bulunamadı. Etiketin içindekiler kısmını "
+                     "çekmeyi dene ya da okunan metni düzenleyip analiz et.",
+            "ocr_metni": ham,
+        })  # fmt: skip
+    return {"ocr_metni": ham, "icindekiler_kaynagi": yontem, **analiz_et(icindekiler, llm=llm)}
 
 
 # Derlenmiş web arayüzü (web/dist) varsa ana adreste; API uçları önce tanımlandığı için öncelikli

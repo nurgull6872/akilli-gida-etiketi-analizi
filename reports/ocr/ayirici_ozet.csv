@@ -1,0 +1,9 @@
+yontem,olcu,urun,dp,yp,yn,kesinlik,duyarlilik,f1,listesiz_reddedilen,listesiz
+eski,alerjen_icerir,100,109.0,17.0,31.0,0.865,0.779,0.82,,
+eski,alerjen_icerebilir,100,61.0,41.0,10.0,0.598,0.859,0.705,,
+eski,katki,100,173.0,13.0,98.0,0.93,0.638,0.757,,
+yeni,alerjen_icerir,100,103.0,15.0,37.0,0.873,0.736,0.798,,
+yeni,alerjen_icerebilir,100,61.0,42.0,10.0,0.592,0.859,0.701,,
+yeni,katki,100,169.0,13.0,102.0,0.929,0.624,0.746,,
+eski,"liste_bulma (başlıksız, elle)",29,,,,0.345,1.0,,0.0,19.0
+yeni,"liste_bulma (başlıksız, elle)",29,,,,1.0,0.7,,19.0,19.0

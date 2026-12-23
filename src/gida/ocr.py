@@ -37,6 +37,55 @@ _BITIS = re.compile(
 )
 
 
+_HEDEF_BASLIK = "icindekiler"
+_KELIME = re.compile(r"[^\W\d_]+")
+
+
+def _uzaklik(a: str, b: str) -> int:
+    """Levenshtein uzaklığı: birini ötekine çeviren en az harf ekleme, silme ya da değiştirme."""
+    onceki = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        simdi = [i]
+        for j, cb in enumerate(b, 1):
+            simdi.append(min(onceki[j] + 1, simdi[j - 1] + 1, onceki[j - 1] + (ca != cb)))
+        onceki = simdi
+    return onceki[-1]
+
+
+def _yakin_baslik(ham: str) -> re.Match | None:
+    """OCR'ın bozduğu "İçindekiler" başlığı: "İçindekil r:", "Jondekiler." gibi.
+
+    Bir kelime en fazla 3, arada boşluk kalmış iki parça en fazla 2 harf farkla "içindekiler"e
+    benziyor ve hemen ardından iki nokta, nokta ya da noktalı virgül geliyorsa başlık sayılır.
+    Noktalama şartı, cümle içinde geçen benzer kelimeleri ayıklar.
+    """
+    from gida.alerjen import sadelestir
+
+    kelimeler = list(_KELIME.finditer(ham))
+    for i, k in enumerate(kelimeler):
+        for son in kelimeler[i : i + 2]:
+            parca = ham[k.start() : son.end()]
+            if son is not k and son.start() - k.end() > 2:
+                break
+            aday = re.sub(r"\s+", "", sadelestir(parca))
+            sinir = 3 if son is k else 2  # iki parçada daha sıkı: "için değildir" benzemesin
+            if not 7 <= len(aday) <= 13 or _uzaklik(aday, _HEDEF_BASLIK) > sinir:
+                continue
+            m = re.compile(r"\s*[:;.]\s*").match(ham, son.end())
+            if m:
+                return m
+    return None
+
+
+def _baslik_sonu(ham: str) -> int | None:
+    """İçindekiler başlığının bittiği yer; başlık yoksa None. Türkçe başlık önceliklidir."""
+    for desen in (_TR_BASLANGIC, _BASLANGIC):
+        if m := desen.search(ham):
+            return m.end()
+    m = _yakin_baslik(ham)
+    return m.end() if m else None
+
+
 def _motor() -> str | None:
     istenen = os.environ.get("GIDA_OCR_MOTORU")
     adaylar = [istenen] if istenen else ["vision", "tesseract"]
@@ -105,6 +154,26 @@ def metin_oku(kaynak, motor: str | None = None) -> str:
     )
 
 
+def icindekiler_bul(ham: str) -> tuple[str, str]:
+    """Uygulamada kullanılan ayıklama: (içindekiler metni, nasıl bulundu).
+
+    Başlık varsa ondan sonrası alınır ("baslik"). Başlık yoksa metnin tamamını içindekiler saymak
+    yerine, veriden eğitilmiş model içindekiler listesine benzeyen parçaları seçer ("model"; bkz.
+    gida.model.icindekiler_ayirici). Model hiçbir parçayı seçmezse metin boş döner: fotoğrafta
+    içindekiler listesi yok demektir. Model dosyası yoksa eski davranış sürer ("tamami").
+    """
+    if not isinstance(ham, str) or not ham.strip():
+        return "", "bos"
+    if _baslik_sonu(ham) is not None:
+        return icindekiler_ayikla(ham), "baslik"
+    from gida.model.icindekiler_ayirici import ayikla, yukle
+
+    model = yukle()
+    if model is None:
+        return icindekiler_ayikla(ham), "tamami"
+    return ayikla(model, ham), "model"
+
+
 def icindekiler_ayikla(ham: str, kirp: bool = False) -> str:
     """Ham OCR metninden içindekiler bölümü.
 
@@ -120,8 +189,8 @@ def icindekiler_ayikla(ham: str, kirp: bool = False) -> str:
     """
     if not isinstance(ham, str) or not ham.strip():
         return ""
-    bas = _TR_BASLANGIC.search(ham) or _BASLANGIC.search(ham)
-    metin = ham[bas.end() :] if bas else ham
+    bas = _baslik_sonu(ham)
+    metin = ham[bas:] if bas is not None else ham
     if kirp:
         for bit in (_BITIS.search(metin), _BASLANGIC.search(metin)):
             if bit and bit.start() > 5:

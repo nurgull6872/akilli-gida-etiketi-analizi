@@ -433,3 +433,5 @@ textarea:focus { outline: none; border-color: var(--yesil); background: #fff; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+.kart-not { font-size: 0.85rem; color: var(--metin-2); background: var(--ada); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }

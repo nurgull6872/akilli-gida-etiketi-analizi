@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ScanBarcode } from 'lucide-react'
-import { api, ORNEKLER, type Analiz, type Saglik } from './api'
+import { api, OkumaHatasi, ORNEKLER, type Analiz, type Saglik } from './api'
 import Sonuc from './Sonuc'
 import TaramaPaneli, { type Istek } from './TaramaPaneli'
 
@@ -10,6 +10,8 @@ export default function App() {
   const [sonuc, setSonuc] = useState<Analiz | null>(null)
   const [yukleniyor, setYukleniyor] = useState(false)
   const [hata, setHata] = useState<string | null>(null)
+  // İçindekiler bulunamayan fotoğrafta okunan metin: kullanıcı düzenleyip analiz edebilsin
+  const [okunan, setOkunan] = useState<string | null>(null)
   // Telefonda tek ekran gösterilir: tarama ya da sonuç
   const [ekran, setEkran] = useState<'tara' | 'sonuc'>('tara')
   const sonucAlani = useRef<HTMLDivElement>(null)
@@ -24,6 +26,7 @@ export default function App() {
       const no = ++sira.current
       setYukleniyor(true)
       setHata(null)
+      setOkunan(null)
       setEkran('sonuc')
       try {
         const r =
@@ -46,6 +49,7 @@ export default function App() {
       } catch (e) {
         if (no !== sira.current) return
         setHata((e as Error).message)
+        setOkunan(e instanceof OkumaHatasi && e.ocrMetni ? e.ocrMetni : null)
         setEkran('tara')
       } finally {
         if (no === sira.current) setYukleniyor(false)
@@ -65,7 +69,7 @@ export default function App() {
 
   return (
     <div className={`uygulama ekran-${ekran}`}>
-      <TaramaPaneli saglik={saglik} llm={llm} setLlm={setLlm} yukleniyor={yukleniyor} hata={hata} gonder={gonder} />
+      <TaramaPaneli saglik={saglik} llm={llm} setLlm={setLlm} yukleniyor={yukleniyor} hata={hata} okunan={okunan} gonder={gonder} />
       <main className="sonuc-alani" ref={sonucAlani} aria-busy={yukleniyor} aria-live="polite">
         {yukleniyor ? (
           <Iskelet />

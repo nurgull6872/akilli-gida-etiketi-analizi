@@ -5,6 +5,7 @@ import {
   Camera,
   CameraOff,
   ClipboardType,
+  FileText,
   ImageUp,
   Loader2,
   Search,
@@ -32,10 +33,11 @@ interface Props {
   setLlm: (v: boolean) => void
   yukleniyor: boolean
   hata: string | null
+  okunan: string | null
   gonder: (istek: Istek) => void
 }
 
-export default function TaramaPaneli({ saglik, llm, setLlm, yukleniyor, hata, gonder }: Props) {
+export default function TaramaPaneli({ saglik, llm, setLlm, yukleniyor, hata, okunan, gonder }: Props) {
   const [sekme, setSekme] = useState<Sekme>('barkod')
   const [barkod, setBarkod] = useState('')
   const [metinModu, setMetinModu] = useState(false)
@@ -163,6 +165,18 @@ export default function TaramaPaneli({ saglik, llm, setLlm, yukleniyor, hata, go
               </>
             ) : (
               <FotoSec dosya={dosya} setDosya={setDosya} ocr={saglik?.ocr} />
+            )}
+            {okunan && !metinModu && (
+              <button
+                type="button"
+                className="metin-dugme"
+                onClick={() => {
+                  setMetin(okunan)
+                  setMetinModu(true)
+                }}
+              >
+                <FileText size={16} aria-hidden="true" /> Okunan metni düzenleyip analiz et
+              </button>
             )}
             <button type="button" className="metin-dugme" onClick={() => setMetinModu(!metinModu)}>
               {metinModu ? <ImageUp size={16} aria-hidden="true" /> : <ClipboardType size={16} aria-hidden="true" />}
