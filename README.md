@@ -15,7 +15,7 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 
 ![Akıllı Gıda Etiketi uygulama akışı: Tara, Analiz et, Açıkla](docs/uygulama-akisi.svg)
 
-> Bu görsel, proje tamamlandığında ulaşmak istediğim kullanıcı deneyimini gösteren bir **konsept tasarım**. Mobil arayüz geliştirilmedi; arkada çalışan bileşenler bir servis olarak hazır (14. bölüm). Ürün ve değerler örnek amaçlı.
+> Bu görsel, projenin başında hedeflediğim kullanıcı deneyimini gösteren **konsept tasarım**. Bu tasarım artık çalışan bir web arayüzü olarak var (16. bölüm); arkasında 14. bölümdeki servis çalışıyor. Görseldeki ürün ve değerler örnek amaçlı.
 
 | Adım | Kullanıcı ne yapıyor? | Arkada çalışan bileşen |
 |---|---|---|
@@ -46,7 +46,8 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 | `src/gida/llm_aciklama.py` | Açıklamanın Gemini ile akıcılaştırılması: bilgi paketi, few-shot, JSON şeması, denetim ve şablona dönüş |
 | `src/gida/ocr.py` | Etiket fotoğrafından metin okuma (macOS'ta Vision, Linux / Docker'da Tesseract) ve içindekiler bölümünü ayıklama |
 | `src/gida/model/ocr_degerlendir.py` | OCR'ın 100 Türkiye ürününün etiket fotoğrafında değerlendirilmesi |
-| `src/gida/servis.py` | FastAPI servisi: metinden, barkoddan ya da fotoğraftan analiz |
+| `src/gida/servis.py` | FastAPI servisi: metinden, barkoddan ya da fotoğraftan analiz, ürün adıyla arama |
+| `web/` | Web arayüzü (React + Vite + TypeScript): barkod, ürün adı ya da etiket fotoğrafıyla analiz |
 | `src/gida/model/nutriscore_bert.py` | Nutri-Score için BERTurk ve XLM-R ince ayarı (Colab'da çalıştırılır) |
 | `Dockerfile` | Servisi Tesseract ile birlikte tek imajda çalıştırır |
 | `src/gida/onisleme.py` | Metin ön işleme: eğitimde ve serviste aynı fonksiyon |
@@ -197,7 +198,7 @@ Ayrıntılar: `notebooks/06_katki_cikarimi.ipynb`.
 - Katkıların ne işe yaradığı `data/katki_aciklamalari.csv` bilgi tabanından. Türkiye ürünlerinde en sık görülen 60 katkı (bütün katkı geçişlerinin %82'si) ve böcekten elde edilen karmin ile şellak için elle yazılmış kısa açıklamalar; vegan açısından "değil" ya da "kaynağa bağlı" bilgisi ve gerekiyorsa not (aspartam: fenilketonüri, sülfit: astım). Bilgi E koduyla doğrudan çekiliyor; bilgi tabanında olmayan katkıların yalnızca adı yazılıyor.
 - Katkıların aşırı tüketim riski, Open Food Facts katkı sözlüğündeki EFSA değerlendirmesinden.
 - Yağ, doymuş yağ, şeker ve tuz için "düşük / orta / yüksek", Birleşik Krallık gıda ajansının (FSA) 100 g eşiklerinden.
-- Yalnızca kesin sonuçlar söyleniyor: süt bulunduysa "vegan değil" deniyor, ama alerjen bulunmaması "vegan" ya da "glutensiz" olduğu anlamına gelmediği için böyle bir şey söylenmiyor.
+- Yalnızca kesin sonuçlar söyleniyor: süt, yumurta, jelatin ya da karmin gibi hayvansal bir içerik bulunduysa "vegan değil" deniyor, ama alerjen bulunmaması "vegan" ya da "glutensiz" olduğu anlamına gelmediği için böyle bir şey söylenmiyor.
 
 ```bash
 python -m gida.aciklama "Buğday unu, şeker, yağsız süt tozu, koruyucu (potasyum sorbat). Fındık içerebilir."
@@ -250,20 +251,27 @@ Notlar: Varsayılan model `gemini-3.5-flash-lite` (`.env` içinde `GEMINI_MODEL`
 
 `src/gida/ocr.py` etiket fotoğrafındaki metni okuyor ve "İçindekiler:" başlığından sonrasını alıyor (çok dilli etikette Türkçe başlık öncelikli). macOS'ta işletim sisteminin kendi metin tanıma aracı (Vision), Linux ve Docker'da Tesseract kullanılıyor; ikisi de yerelde çalışır, fotoğraf dışarı gönderilmez.
 
-**Değerlendirme** (`python -m gida.model.ocr_degerlendir`): Open Food Facts'te içindekiler fotoğrafı ve Türkçe içindekiler metni olan 100 rastgele Türkiye ürünü. Fotoğraf OCR ile okundu; bulunan alerjen ve katkılar, aynı kuralların Open Food Facts'teki metinde bulduklarıyla karşılaştırıldı (Vision motoru):
+**Değerlendirme** (`python -m gida.model.ocr_degerlendir`): Open Food Facts'te içindekiler fotoğrafı ve Türkçe içindekiler metni olan 100 rastgele Türkiye ürünü. Fotoğraf OCR ile okundu; bulunan alerjen ve katkılar, aynı kuralların Open Food Facts'teki metinde bulduklarıyla karşılaştırıldı. Aynı 100 fotoğraf iki motorla okundu (F1):
 
-| | Kesinlik | Duyarlılık | F1 |
-|---|---|---|---|
-| Alerjen (içerir) | 0,87 | 0,78 | 0,82 |
-| Alerjen (içerebilir) | 0,60 | 0,86 | 0,71 |
-| Katkı maddesi | 0,93 | 0,64 | 0,76 |
+| | Vision (macOS) | Tesseract (Docker) |
+|---|---|---|
+| Alerjen (içerir) | **0,82** | 0,57 |
+| Alerjen (içerebilir) | **0,71** | 0,56 |
+| Katkı maddesi | **0,76** | 0,35 |
+| Fotoğraflardaki kelimelerin en az %80'i okunan ürün | %50 | %17 |
 
-Fotoğrafların yarısı iyi okunuyor (metindeki kelimelerin en az %80'i bulunuyor); bu yarıda alerjen (içerir) F1 0,96, katkı F1 0,91. Kalan yarıda sorun çoğunlukla fotoğrafın kendisi: kıvrık şişe yüzeyi, düşük çözünürlük, içindekilerle besin tablosunun yan yana durup satırların karışması ya da fotoğrafın içindekiler kısmını hiç göstermemesi. Notlar:
+Vision ile fotoğrafların yarısı iyi okunuyor (metindeki kelimelerin en az %80'i bulunuyor); bu yarıda alerjen (içerir) F1 0,96, katkı F1 0,91. Kalan yarıda sorun çoğunlukla fotoğrafın kendisi: kıvrık şişe yüzeyi, düşük çözünürlük, içindekilerle besin tablosunun yan yana durup satırların karışması ya da fotoğrafın içindekiler kısmını hiç göstermemesi. Notlar:
 
 - Bu bir **uyum** ölçümü: karşılaştırılan metin de gönüllülerin girdiği (bazen kendisi OCR çıktısı olan) metin, elle doğrulanmış bir referans değil.
 - "İçerebilir" kesinliği düşük, çünkü fotoğrafta "eser miktarda ... içerebilir" uyarısı çoğu zaman var ama Open Food Facts metnine yazılmamış.
 - İçindekiler bölümünü sonundan kesmek (besin değerleri başlığında durmak) denendi ve sonucu kötüleştirdiği için varsayılan olmaktan çıkarıldı (katkı F1 0,70 → 0,76). Bu karar aynı 100 üründe verildi; ayrı bir test kümesi yok.
-- Tesseract motoru (Docker imajında kullanılan) birkaç fotoğrafta denendi ama 100 üründe ölçülmedi.
+- **Tesseract çok daha zayıf.** Fotoğrafların üçte birinde hiç kelime okuyamıyor; yan ya da ters çekilmiş, kıvrık ya da düşük kontrastlı etiketlerde başarısız. Döndürmeyi otomatik düzeltme (Tesseract'ın yön tahmini), gri tonlama, büyütme ve farklı sayfa düzeni ayarları denendi; hiçbiri sonucu iyileştirmedi (yön tahmini 40 fotoğrafı döndürdü ve sonucu kötüleştirdi), bu yüzden kod değiştirilmedi. Okuyabildiği iyi fotoğraflarda (17 ürün) sonuçlar Vision'a yakın (alerjen F1 0,94, katkı 0,94). Docker'da fotoğraftan analiz çalışıyor ama güvenilir değil; bunun için daha güçlü bir OCR motoru gerekir.
+- Tesseract ölçümü Docker imajı içinde çalıştırıldı (`reports/ocr/*_tesseract.csv`):
+
+  ```bash
+  docker run --rm -e GIDA_OCR_MOTORU=tesseract -v "$PWD/data:/app/data" -v "$PWD/reports:/app/reports" \
+      gida-servis python -m gida.model.ocr_degerlendir --n 100
+  ```
 
 ### 14. Servis (FastAPI) ve Docker
 
@@ -273,8 +281,10 @@ Fotoğrafların yarısı iyi okunuyor (metindeki kelimelerin en az %80'i bulunuy
 |---|---|
 | `POST /analiz` | İçindekiler metninden alerjenler, katkılar, Nutri-Score ve sade Türkçe açıklama |
 | `GET /urun/{barkod}` | Barkoddan aynı analiz: önce yerel veri kümesine, bulunamazsa Open Food Facts'e canlı sorar |
+| `GET /ara?q=` | Yerel veri kümesinde ürün adıyla arama (en fazla 8 sonuç; içindekiler metni olan ürünler önce) |
 | `POST /ocr` | Etiket fotoğrafından aynı analiz |
 | `GET /saglik` | Model, veri, Gemini anahtarı ve OCR hazır mı? |
+| `GET /` | Web arayüzü (`web/dist` derlenmişse) |
 
 Nutri-Score ürünün kendi kaydında varsa o gösterilir; yoksa temel model tahmin eder ve cevapta bunun bir tahmin olduğu açıkça yazılır (`kaynak: "tahmin"`, olasılıklar ve not). Tahmin edilen değer açıklama metnine girmez. Açıklama varsayılan olarak şablonla üretilir; `llm=true` ile Gemini kullanılır.
 
@@ -291,14 +301,14 @@ curl http://127.0.0.1:8000/urun/3017620422003
 curl -X POST http://127.0.0.1:8000/ocr -F "dosya=@etiket.jpg"
 ```
 
-Docker ile (imaj Tesseract'ı içerir; büyük veri kümesi imaja girmez, barkodlar Open Food Facts'ten sorulur):
+Docker ile (imaj Tesseract'ı ve derlenmiş web arayüzünü içerir; büyük veri kümesi imaja girmez, barkodlar Open Food Facts'ten sorulur, bu yüzden ürün adıyla arama imajda sonuç vermez):
 
 ```bash
 docker build -t gida-servis .
 docker run -p 8000:8000 --env-file .env gida-servis
 ```
 
-Servis hem yerelde hem Docker imajında uçtan uca denendi: metin, Open Food Facts'ten barkod, fotoğraf (imajda Tesseract ile) ve sağlık kontrolü. İmaj yaklaşık 1,7 GB; servis yetkisiz bir kullanıcıyla çalışır. Tesseract'ın okuma kalitesi ayrıca ölçülmedi (13. bölümdeki sayılar Vision motoruna ait).
+Servis hem yerelde hem Docker imajında uçtan uca denendi: metin, Open Food Facts'ten barkod, fotoğraf (imajda Tesseract ile) ve sağlık kontrolü. İmaj yaklaşık 1,7 GB; servis yetkisiz bir kullanıcıyla çalışır. İmajdaki OCR motoru Tesseract, Mac'teki Vision'dan belirgin biçimde zayıf (13. bölüm).
 
 ### 15. Nutri-Score için dil modelleri (BERTurk, XLM-R)
 
@@ -331,6 +341,29 @@ Yorum ve sınırlar:
 
 Temel modelin buradaki 0,559'u 8. bölümdeki 0,505'ten farklı, çünkü o bölüm daha eski veri dökümüne ait; buradaki karşılaştırma aynı döküm ve aynı ürünler üzerinde (`reports/nutriscore/bert_temel.csv`, `bert_test.csv`, `bert_dogrulama_en_iyi.csv`).
 
+### 16. Web arayüzü
+
+Konsept tasarımı (yukarıdaki görsel) çalışan bir web arayüzüne dönüştürdüm. Arayüz `web/` klasöründe; React, Vite ve TypeScript ile yazıldı ve yalnızca 14. bölümdeki servisi kullanıyor.
+
+![Web arayüzü, bilgisayarda: solda tarama paneli, sağda ürünün analizi](docs/arayuz-masaustu.png)
+
+<img src="docs/arayuz-mobil.png" alt="Web arayüzü, telefonda: tarama ekranı" width="260">
+
+- **Tara:** Üç yol var: barkod (destekleyen tarayıcılarda kamerayla okutulabilir), ürün adıyla arama ve etiket fotoğrafı. Fotoğraf yerine içindekiler metni de yapıştırılabilir. Denemek için dört örnek ürün hazır.
+- **Analiz:** Ürünün fotoğrafı, alerjenler ve uygunluk (vegan, glutensiz), Nutri-Score, 100 gramdaki yağ, doymuş yağ, şeker ve tuz düzeyleri, içindekiler listesi ve katkı maddeleri. İçindekiler listesinde alerjenler turuncu, katkılar mor işaretlenir.
+- **Açıkla:** Sade Türkçe açıklama. Gemini anahtarı tanımlıysa açıklamayı Gemini'nin yazması bir düğmeyle seçilebilir; bilgiler yine kurallardan gelir.
+- **Dürüstlük:** Nutri-Score ürünün kaydında yoksa "tahmini" etiketiyle ve olasılığıyla gösterilir. Alerjen bulunmadığında bunun garanti olmadığı yazılır. "Bu sonuç nasıl bulundu?" bölümünde kaynaklar ve modelin olasılıkları görülür.
+- Telefonda tarama ve sonuç ayrı ekranlardır; bilgisayarda yan yana durur. Barkodla açılan ürünün adresi paylaşılabilir (`/?barkod=8690526075228`).
+
+Çalıştırmak için Node.js 20 veya üstü gerekir:
+
+```bash
+cd web && npm ci && npm run build      # arayüzü web/dist'e derler
+cd .. && uvicorn gida.servis:app        # arayüz: http://127.0.0.1:8000/
+```
+
+Arayüz üzerinde çalışırken `cd web && npm run dev` (http://127.0.0.1:5173) kullanılabilir; istekler 8000 portundaki servise yönlendirilir.
+
 ## Yol haritası
 
 - [x] Veri hazırlama ve veri kümesi oluşturma
@@ -350,7 +383,8 @@ Temel modelin buradaki 0,559'u 8. bölümdeki 0,505'ten farklı, çünkü o böl
 - [x] Gemini açıklamalarının 50 üründe değerlendirilmesi
 - [x] FastAPI servisi (metin, barkod, fotoğraf)
 - [x] Docker imajının derlenip denenmesi
-- [ ] Gemini açıklamalarının okunabilirlik açısından insan gözüyle değerlendirilmesi
+- [x] Web arayüzü (React): konsept tasarımın çalışan hali
+- [ ] Gemini açıklamalarının okunabilirlik açısından insan gözüyle değerlendirilmesi (15 ürünlük kör karşılaştırma dosyası hazır: `data/aciklama_degerlendirme.csv`)
 
 ## Nasıl çalıştırılır?
 

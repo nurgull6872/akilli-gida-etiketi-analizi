@@ -285,6 +285,7 @@ _DISLANAN = [
     r"lactic acid",
     r"acide lactique",
     r"milchsaure",
+    r"soya(?:rak|cak)\w*",  # "soymak" fiili: "kılıfını soyarak tüketiniz"
     r"un islem maddesi",  # "un işlem maddesi" katkı maddesi sınıfıdır, unla ilgisi yok
     # Adresler: üretici bilgisindeki yer adları ("Balıkesir", "Maltepe", "Cevizli Mahallesi")
     r"balikesir\w*",

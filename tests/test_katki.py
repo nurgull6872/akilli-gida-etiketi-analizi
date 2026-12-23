@@ -84,3 +84,8 @@ def test_kisa_kisaltmalar_ve_jelatin():
 
 def test_elle_sinif_adlari_sayilmaz():
     assert _elle_kodlar("renklendirici, karamel, stevya") == frozenset({"e150", "e960"})
+
+
+def test_hidrojenize_yag_e949_degil():
+    assert katkilari_bul("graisse de palme hydrogénée, Hydrogéné") == ()
+    assert [k.kod for k in katkilari_bul("ambalaj gazı (E949)")] == ["E949"]

@@ -22,3 +22,6 @@ __pycache__/
 
 # Colab eğitimi için küçük veri dosyası (python -m gida.model.nutriscore_bert veri)
 !data/nutriscore_bert_veri.csv.gz
+
+# Tasarım aracının çalışma dosyaları
+.impeccable/

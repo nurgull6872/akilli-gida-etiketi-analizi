@@ -223,6 +223,8 @@ _BELIRSIZ = {
     "gelatinpulver",
     "gelatinieren",
     "gélatine alimentaire",
+    # "hydrogène" (E949, hidrojen gazı) aksansız yazımda "hydrogéné" (hidrojenize yağ) ile aynı
+    "hydrogène",
     "caramel",
     "karamel",
     "citrate",

@@ -6,11 +6,14 @@ Uçlar:
     GET  /saglik           servis ayakta mı, hangi bileşenler hazır
     POST /analiz           içindekiler metni (ve varsa ad, Nutri-Score, besin değerleri) → analiz
     GET  /urun/{barkod}    önce yerel veri kümesinde, yoksa Open Food Facts'te arar → analiz
+    GET  /ara?q=...        yerel veri kümesinde ürün adıyla arama (en çok 8 sonuç)
     POST /ocr              etiket fotoğrafı → içindekiler metni → analiz (OCR kuruluysa)
 
 Analiz: Nutri-Score (üründe varsa o, yoksa modelin tahmini), alerjenler, katkı maddeleri ve
 sade Türkçe açıklama. `llm=true` ile açıklama Gemini'ye yazdırılır; anahtar yoksa ya da
 denetim geçmezse şablon döner (bkz. `gida.llm_aciklama`).
+
+Web arayüzü: `web/` klasöründeki React uygulaması derlendiyse (`web/dist`) ana adreste sunulur.
 
 Ayarlar (ortam değişkenleri):
     GIDA_OFF_CANLI=0       yerelde bulunmayan barkod için Open Food Facts'e gitme
@@ -22,17 +25,21 @@ from functools import cache
 
 import pandas as pd
 from fastapi import FastAPI, HTTPException, UploadFile
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from gida.aciklama import _bilgi, _riskler, aciklama_olustur
-from gida.alerjen import ALERJENLER, alerjenleri_bul
-from gida.ayarlar import yollar
+from gida.aciklama import _ESIK, _bilgi, _riskler, aciklama_olustur
+from gida.alerjen import ALERJENLER, alerjenleri_bul, sadelestir
+from gida.ayarlar import PROJE_KOKU, yollar
 from gida.katki import ana_kod, katkilari_bul
 from gida.llm_aciklama import aciklama_uret
 from gida.model.nutriscore import modeli_yukle
 
 OFF_URL = "https://world.openfoodfacts.org/api/v2/product/{barkod}.json"
-OFF_ALANLAR = "code,product_name,ingredients_text,ingredients_text_tr,nutriscore_grade,nutriments"
+OFF_ALANLAR = (
+    "code,product_name,brands,image_front_url,ingredients_text,ingredients_text_tr,"
+    "nutriscore_grade,nutriments"
+)
 BESIN_SUTUNLARI = ["fat_100g", "saturated_fat_100g", "sugars_100g", "salt_100g"]
 TAHMIN_NOTU = (
     "Nutri-Score, ürün adı ve içindekiler metninden modelle tahmin edildi; resmî değer "
@@ -63,19 +70,27 @@ def _urunler() -> pd.DataFrame | None:
     yol = yollar().dataset_dil
     if not yol.exists():
         return None
-    sutunlar = ["code", "grup", "product_name", "ingredients_text", "nutriscore_grade",
-                *BESIN_SUTUNLARI]  # fmt: skip
+    sutunlar = ["code", "grup", "product_name", "brands", "image_url", "ingredients_text",
+                "nutriscore_grade", *BESIN_SUTUNLARI]  # fmt: skip
     df = pd.read_parquet(yol, columns=sutunlar)
-    return df[df.grup != "AB"].drop_duplicates("code").set_index("code")
+    df = df[df.grup != "AB"].drop_duplicates("code").set_index("code")
+    df["_ad_arama"] = df.product_name.fillna("").map(sadelestir)
+    return df
 
 
 def _metin(deger) -> str | None:
     return deger.strip() if isinstance(deger, str) and deger.strip() else None
 
 
+def _harf(deger) -> str | None:
+    """Nutri-Score harfi (A-E); "unknown", "not-applicable" ya da boşsa None."""
+    harf = (_metin(deger) or "").upper()
+    return harf if harf in {"A", "B", "C", "D", "E"} else None
+
+
 def nutriscore_bul(urun_adi: str | None, icindekiler: str | None, verilen: str | None) -> dict:
-    verilen = (_metin(verilen) or "").upper()
-    if verilen in list("ABCDE"):
+    verilen = _harf(verilen)
+    if verilen:
         return {"deger": verilen, "kaynak": "urun", "olasiliklar": None, "not": None}
     model = _model()
     if model is None or not _metin(icindekiler):
@@ -89,6 +104,19 @@ def nutriscore_bul(urun_adi: str | None, icindekiler: str | None, verilen: str |
         "olasiliklar": {c: round(float(p), 3) for c, p in zip(siniflar, olasilik, strict=True)},
         "not": TAHMIN_NOTU,
     }
+
+
+def besin_duzeyleri(besin: dict | None) -> list[dict]:
+    """Yağ, doymuş yağ, şeker ve tuz için 100 g'daki değer ve FSA düzeyi (düşük / orta / yüksek)."""
+    sonuc = []
+    for sutun, (ad, dusuk, yuksek) in _ESIK.items():
+        deger = (besin or {}).get(sutun)
+        if deger is None or pd.isna(deger):
+            continue
+        duzey = "yüksek" if deger > yuksek else "düşük" if deger <= dusuk else "orta"
+        sonuc.append({"anahtar": sutun, "ad": ad, "deger": round(float(deger), 2), "duzey": duzey,
+                      "esik_dusuk": dusuk, "esik_yuksek": yuksek})  # fmt: skip
+    return sonuc
 
 
 def analiz_et(icindekiler, urun_adi=None, nutriscore=None, besin=None, llm=False) -> dict:
@@ -127,6 +155,12 @@ def analiz_et(icindekiler, urun_adi=None, nutriscore=None, besin=None, llm=False
             "icerebilir": [{"alerjen": a, "ad": ALERJENLER[a]} for a in alerjen.icerebilir],
         },
         "katkilar": katkilar,
+        "besin_duzeyleri": besin_duzeyleri(besin),
+        # İçindekiler metninde bulunan ifadeler (arayüz metni vurgulamak için kullanır)
+        "vurgular": [
+            *({"ifade": b.ifade, "tur": "alerjen", "alerjen": b.alerjen} for b in alerjen.bulgular),
+            *({"ifade": k["metindeki_ifade"], "tur": "katki", "kod": k["kod"]} for k in katkilar),
+        ],
         "aciklama": {
             "ozet": aciklama.ozet,
             "bolumler": {b: m for b, m in aciklama.bolumler.items() if m},
@@ -157,6 +191,8 @@ def off_urun(barkod: str) -> dict | None:
     besin = u.get("nutriments") or {}
     return {
         "product_name": u.get("product_name"),
+        "brands": u.get("brands"),
+        "image_url": u.get("image_front_url"),
         "ingredients_text": u.get("ingredients_text_tr") or u.get("ingredients_text"),
         "nutriscore_grade": u.get("nutriscore_grade"),
         "fat_100g": besin.get("fat_100g"),
@@ -216,7 +252,27 @@ def urun(barkod: str, llm: bool = False) -> dict:
     besin = {s: (None if pd.isna(u.get(s)) else float(u[s])) for s in BESIN_SUTUNLARI}
     sonuc = analiz_et(u.get("ingredients_text"), u.get("product_name"), u.get("nutriscore_grade"),
                       besin, llm)  # fmt: skip
-    return {"barkod": barkod, "urun_kaynagi": kaynak, "besin": besin, **sonuc}
+    return {"barkod": barkod, "urun_kaynagi": kaynak, "besin": besin,
+            "marka": _metin(u.get("brands")), "gorsel": _metin(u.get("image_url")), **sonuc}  # fmt: skip
+
+
+@app.get("/ara")
+def ara(q: str) -> list[dict]:
+    """Yerel veri kümesinde ürün adıyla arama: önce adı sorguyla başlayanlar, sonra içerenler."""
+    urunler = _urunler()
+    sorgu = sadelestir(q).strip()
+    if urunler is None or len(sorgu) < 2:
+        return []
+    ad = urunler._ad_arama
+    bulunan = urunler[ad.str.contains(sorgu, regex=False)]
+    bulunan = bulunan.assign(_bas=~bulunan._ad_arama.str.startswith(sorgu),
+                             _icerik=bulunan.ingredients_text.isna())  # fmt: skip
+    bulunan = bulunan.sort_values(["_icerik", "_bas", "product_name"]).head(8)
+    return [
+        {"barkod": kod, "ad": r.product_name, "marka": _metin(r.brands), "gorsel": _metin(r.image_url),
+         "nutriscore": _harf(r.nutriscore_grade)}
+        for kod, r in bulunan.iterrows()
+    ]  # fmt: skip
 
 
 @app.post("/ocr")
@@ -236,3 +292,9 @@ async def ocr(dosya: UploadFile, llm: bool = False) -> dict:
     if not icindekiler:
         raise HTTPException(422, "Görselde okunabilir bir metin bulunamadı.")
     return {"ocr_metni": ham, **analiz_et(icindekiler, llm=llm)}
+
+
+# Derlenmiş web arayüzü (web/dist) varsa ana adreste; API uçları önce tanımlandığı için öncelikli
+_ARAYUZ = PROJE_KOKU / "web" / "dist"
+if _ARAYUZ.is_dir():
+    app.mount("/", StaticFiles(directory=_ARAYUZ, html=True), name="arayuz")

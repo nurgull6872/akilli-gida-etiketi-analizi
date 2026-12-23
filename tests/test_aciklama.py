@@ -81,3 +81,21 @@ def test_bilgi_tabani_kullanilir():
 def test_bos_nutriscore_ve_ad():
     a = aciklama_olustur("Su, tuz.", nutriscore=float("nan"), urun_adi=float("nan"))
     assert "Nutri-Score" not in a.metin
+
+
+def test_jelatin_vegan_degil():
+    def uygun(metin):
+        return aciklama_olustur(metin).bolumler.get("Dikkat edilmesi gerekenler", [])
+
+    assert "Jelatin içerdiği için vegan değil." in uygun("Glikoz şurubu, şeker, jelatin, aroma.")
+    assert "Süt ve jelatin içerdiği için vegan değil." in uygun("Şeker, süt tozu, sığır jelatini.")
+    assert "Jelatin içerdiği için vegan değil." in uygun("Sugar, glucose syrup, GELATINE.")
+    assert "Jelatin içerdiği için vegan değil." in uygun("Glukosesirup, Zucker, Rindergelatine.")
+    assert "Jelatin içerdiği için vegan değil." in uygun("Şeker, YENİLEBİLİR SIĞIR JELATİNİ.")
+    for metin in (
+        "Şeker, bitkisel jelatin.",
+        "Şeker, glikoz şurubu. Jelatinsizdir.",
+        "Mısır unu, jelatinize mısır nişastası.",
+        "Zucker, gelatinierte Maisstärke.",
+    ):
+        assert not any("vegan değil" in u for u in uygun(metin)), metin

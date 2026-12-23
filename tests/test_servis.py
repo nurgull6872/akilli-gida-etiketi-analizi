@@ -24,6 +24,10 @@ def istemci(monkeypatch):
         {
             "grup": ["TR_ulke"],
             "product_name": ["Bisküvi"],
+            "brands": ["Örnek Marka"],
+            "image_url": [
+                "https://images.openfoodfacts.org/images/products/869/front_tr.3.400.jpg"
+            ],
             "ingredients_text": [METIN],
             "nutriscore_grade": ["e"],
             "fat_100g": [20.0],
@@ -33,6 +37,7 @@ def istemci(monkeypatch):
         },
         index=pd.Index(["8690000000001"], name="code"),
     )
+    urunler["_ad_arama"] = urunler.product_name.map(servis.sadelestir)
     monkeypatch.setattr(servis, "_model", lambda: SahteModel())
     monkeypatch.setattr(servis, "_urunler", lambda: urunler)
     monkeypatch.setattr(servis, "off_urun", lambda barkod: None)
@@ -52,6 +57,8 @@ def test_analiz(istemci):
     assert "Nutri-Score" not in c["aciklama"]["metin"]
     assert c["aciklama"]["kaynak"] == "sablon"
     assert c["aciklama"]["ozet"].startswith("Bisküvi: Gluten ve süt içeriyor")
+    vurgu = {(v["ifade"].lower(), v["tur"]) for v in c["vurgular"]}
+    assert {("buğday", "alerjen"), ("süt", "alerjen"), ("potasyum sorbat", "katki")} <= vurgu
 
 
 def test_verilen_nutriscore_kullanilir(istemci):
@@ -89,3 +96,26 @@ def test_urun_open_food_facts_ve_bulunamayan(istemci, monkeypatch):
 def test_saglik(istemci):
     c = istemci.get("/saglik").json()
     assert c["durum"] == "ok" and c["nutriscore_modeli"] is True and c["yerel_urun_sayisi"] == 1
+
+
+def test_urunde_gorsel_marka_ve_besin_duzeyi(istemci):
+    c = istemci.get("/urun/8690000000001").json()
+    assert c["marka"] == "Örnek Marka" and c["gorsel"].startswith("https://images.openfoodfacts")
+    duzey = {b["anahtar"]: b["duzey"] for b in c["besin_duzeyleri"]}
+    # doymuş yağ bilinmiyor: listede yok
+    assert duzey == {"fat_100g": "yüksek", "sugars_100g": "yüksek", "salt_100g": "orta"}
+
+
+def test_ad_ile_arama(istemci):
+    sonuc = istemci.get("/ara", params={"q": "BISKUVI"}).json()
+    assert [(s["barkod"], s["ad"], s["nutriscore"]) for s in sonuc] == [
+        ("8690000000001", "Bisküvi", "E")
+    ]
+    assert istemci.get("/ara", params={"q": "b"}).json() == []
+    assert istemci.get("/ara", params={"q": "çikolata"}).json() == []
+
+
+def test_bilinmeyen_nutriscore_tahmin_edilir(istemci):
+    c = istemci.post("/analiz", json={"icindekiler": METIN, "nutriscore": None}).json()
+    assert c["nutriscore"]["kaynak"] == "tahmin"
+    assert servis._harf("unknown") is None and servis._harf("not-applicable") is None
