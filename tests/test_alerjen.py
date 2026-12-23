@@ -123,3 +123,8 @@ def test_olcutler():
     assert (t.loc["nuts", "dp"], t.loc["nuts", "yp"], t.loc["nuts", "yn"]) == (0, 1, 1)
     assert t.loc["mikro", "kesinlik"] == pytest.approx(2 / 3, abs=1e-3)
     assert t.loc["mikro", "duyarlilik"] == pytest.approx(2 / 3, abs=1e-3)
+
+
+def test_soymak_fiili_soya_degil():
+    assert alerjenleri_bul("Dana eti, tuz. Kılıfını soyarak tüketiniz.").icerir == ()
+    assert alerjenleri_bul("Şeker, soya lesitini.").icerir == ("soybeans",)
