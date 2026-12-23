@@ -33,7 +33,7 @@ export default function Sonuc({ r, geri }: { r: Analiz; geri: () => void }) {
       <Uygunluk r={r} />
       <NutriScoreSeridi ns={r.nutriscore} />
       {r.besin_duzeyleri.length > 0 && <Besinler duzeyler={r.besin_duzeyleri} />}
-      {r.icindekiler && <Icindekiler metin={r.icindekiler} vurgular={r.vurgular} />}
+      {r.icindekiler && <Icindekiler metin={r.icindekiler} vurgular={r.vurgular} secildi={r.icindekiler_kaynagi === 'model'} />}
       <Katkilar katkilar={r.katkilar} />
       <Aciklama r={r} />
       <NasilBulundu r={r} />
@@ -253,7 +253,7 @@ function parcala(metin: string): string[] {
   )
 }
 
-function Icindekiler({ metin, vurgular }: { metin: string; vurgular: Vurgu[] }) {
+function Icindekiler({ metin, vurgular, secildi }: { metin: string; vurgular: Vurgu[]; secildi: boolean }) {
   const [hepsi, setHepsi] = useState(false)
   const parcalar = useMemo(() => parcala(metin), [metin])
   const desen = useMemo(() => {
@@ -281,6 +281,11 @@ function Icindekiler({ metin, vurgular }: { metin: string; vurgular: Vurgu[] }) 
           <span className="nokta katki" aria-hidden="true" /> katkı
         </span>
       </div>
+      {secildi && (
+        <p className="kart-not">
+          Fotoğrafta "İçindekiler" başlığı bulunamadı. Okunan metinden içindekiler listesine benzeyen kısımlar seçildi; eksik ya da fazla olabilir.
+        </p>
+      )}
       <ul className="icerik-hap">
         {gosterilen.map((p, i) => {
           const bolum = desen ? p.split(desen) : [p]

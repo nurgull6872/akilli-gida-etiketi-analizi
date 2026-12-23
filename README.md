@@ -46,6 +46,9 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 | `src/gida/llm_aciklama.py` | Açıklamanın Gemini ile akıcılaştırılması: bilgi paketi, few-shot, JSON şeması, denetim ve şablona dönüş |
 | `src/gida/ocr.py` | Etiket fotoğrafından metin okuma (macOS'ta Vision, Linux / Docker'da Tesseract) ve içindekiler bölümünü ayıklama |
 | `src/gida/model/ocr_degerlendir.py` | OCR'ın 100 Türkiye ürününün etiket fotoğrafında değerlendirilmesi |
+| `src/gida/model/icindekiler_ayirici.py` | Başlıksız fotoğrafta içindekiler listesini bulan model: veri toplama, eğitim, değerlendirme |
+| `data/ayirici_ocr_metinleri.csv` | Bu model için okunan 225 etiket fotoğrafının metni ve Open Food Facts içindekiler metni |
+| `data/ayirici_egitim_elle.csv`, `data/ayirici_test_elle.csv` | Başlıksız fotoğraflarda içindekiler listesi var mı (elle işaretlendi; 30 eğitim + 29 test) |
 | `src/gida/servis.py` | FastAPI servisi: metinden, barkoddan ya da fotoğraftan analiz, ürün adıyla arama |
 | `web/` | Web arayüzü (React + Vite + TypeScript): barkod, ürün adı ya da etiket fotoğrafıyla analiz |
 | `src/gida/model/nutriscore_bert.py` | Nutri-Score için BERTurk ve XLM-R ince ayarı (Colab'da çalıştırılır) |
@@ -273,6 +276,31 @@ Vision ile fotoğrafların yarısı iyi okunuyor (metindeki kelimelerin en az %8
       gida-servis python -m gida.model.ocr_degerlendir --n 100
   ```
 
+**Başlık bulunamadığında: içindekiler listesini bulan model.** Fotoğrafta "İçindekiler" başlığı yoksa eskiden okunan metnin tamamı içindekiler sayılıyordu. Bu yüzden örneğin bir su şişesinin etiketindeki adres, izin numarası ve mineral tablosu analize giriyor, ürüne Nutri-Score tahmini ve "alerjen yok" sonucu veriliyordu. Bu durum iki adımda düzeltildi; ikisinde de belirli kelimelere bakan bir kural yok:
+
+1. **Bozuk okunmuş başlık:** OCR başlığı çoğu zaman bozuyor ("Jondekiler.", "İçindekil r:", "Içimdekiler:"). En fazla 3 harf farkla "içindekiler"e benzeyen ve ardından iki nokta ya da nokta gelen kelime başlık sayılıyor. 225 fotoğrafta 9 bozuk başlık bulundu, hepsi doğru.
+2. **Başlık hiç yoksa:** Metni parçalara bölüp her parçanın içindekiler listesine ait olma olasılığını veren küçük bir model (harf ve kelime parçalarıyla lojistik regresyon; `src/gida/model/icindekiler_ayirici.py`).
+   - **Eğitim verisi elle etiketlenmedi.** 125 ürünün etiket fotoğrafı okundu ve her parça o ürünün Open Food Facts'teki içindekiler metniyle karşılaştırıldı. Open Food Facts metinlerine bazen saklama koşulu ya da üretici adresi de yazılmış oluyor; karşılaştırmadan önce bu kısımlar mevcut bölüm sonu kontrolüyle kesildi.
+   - **Karar blok olarak veriliyor:** Metindeki en olası tek içindekiler bloğu aranıyor. Blok yeterince güçlü değilse "fotoğrafta içindekiler listesi yok" deniyor. Bu eşik, eğitim kümesindeki 30 başlıksız fotoğraf elle işaretlenerek seçildi (`data/ayirici_egitim_elle.csv`).
+   - **Blok bulunduğunda** bloğun başından metnin sonuna kadar alınıyor; başlıklı fotoğraflarda olduğu gibi, erken kesmek alerjen kaçırtıyor.
+
+Test: OCR değerlendirmesindeki aynı 100 fotoğraf (eğitimde kullanılmadı). Bunların 29'unda başlık bulunamadı; bu fotoğrafların her biri elle "listesi var / yok" diye işaretlendi (`data/ayirici_test_elle.csv`):
+
+| Başlıksız 29 fotoğraf | Eski (metnin tamamı) | Yeni |
+|---|---|---|
+| Listesi olmayan 19 fotoğraftan reddedilen (besin tablosu, adres, iki su etiketi, okunamayan) | 0 | **19** |
+| Listesi olan 10 fotoğraftan bulunan | 10 | 7 |
+
+100 fotoğrafın tamamında alerjen (içerir) kesinliği 0,865'ten 0,873'e çıktı, duyarlılığı 0,779'dan 0,736'ya indi. Katkı F1 0,757'den 0,746'ya indi. Kaybın çoğu listesi olmayan fotoğraflardan geliyor: eski yöntem orada alerjeni, örneğin besin tablosunun üstündeki "Yer Fıstığı" ürün adından tesadüfen buluyordu. Kaçan 3 liste Sırpça, Azerice ya da çok bozuk okunmuş listeler. Ayrıntılar: `reports/ocr/ayirici_ozet.csv`.
+
+Liste bulunamadığında servis analiz yapmıyor ve okunan metni geri veriyor. Arayüz bunu söylüyor ve "Okunan metni düzenleyip analiz et" düğmesi gösteriyor.
+
+```bash
+python -m gida.model.icindekiler_ayirici degerlendir     # reports/ocr/ayirici_*.csv
+python -m gida.model.icindekiler_ayirici kaydet          # data/modeller/icindekiler_ayirici.joblib
+python -m gida.model.icindekiler_ayirici topla --n 400   # daha fazla fotoğraf okur (macOS)
+```
+
 ### 14. Servis (FastAPI) ve Docker
 
 `src/gida/servis.py` bütün parçaları tek bir serviste topluyor:
@@ -291,6 +319,7 @@ Nutri-Score ürünün kendi kaydında varsa o gösterilir; yoksa temel model tah
 ```bash
 pip install -e ".[api,ocr,llm]"
 python -m gida.model.nutriscore kaydet          # Nutri-Score modelini üretir (data/modeller/)
+python -m gida.model.icindekiler_ayirici kaydet # fotoğrafta içindekiler listesini bulan model
 uvicorn gida.servis:app                         # http://127.0.0.1:8000/docs
 ```
 
@@ -373,6 +402,7 @@ Arayüz üzerinde çalışırken `cd web && npm run dev` (http://127.0.0.1:5173)
 - [x] Keşifsel veri analizi (sınıf dağılımı, metin uzunlukları, alerjen ve katkı maddeleri, görsel örnekleri)
 - [x] Nutri-Score için Türkçe ve çok dilli dil modelleri (BERTurk, XLM-R): temel modeli geçemedi
 - [x] Ambalaj görsellerinden OCR ile içindekiler metni çıkarma ve 100 üründe değerlendirme
+- [x] Başlıksız fotoğrafta içindekiler listesini bulan model (listesiz fotoğraflar artık analiz edilmiyor)
 - [x] Alerjen çıkarımı (kural tabanlı) ve Open Food Facts etiketleriyle değerlendirme
 - [x] Alerjen çıkarımının elle etiketlenmiş 100 ürünle değerlendirilmesi ve geliştirilmesi
 - [x] Alerjen çıkarımının ayrı test kümesiyle (50 ürün) değerlendirilmesi

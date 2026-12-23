@@ -7,6 +7,7 @@
 - Görseller: ürün fotoğraflarının küçük sürümlerini indirip yerelde saklama.
 """
 
+import http.client
 import re
 import time
 import urllib.error
@@ -132,7 +133,7 @@ def gorsel_indir(url: str, klasor: Path, deneme: int = 3) -> Path | None:
         except urllib.error.HTTPError as hata:
             if hata.code == 404:
                 return None
-        except (urllib.error.URLError, TimeoutError, OSError):
+        except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException):
             pass
         time.sleep(2**i)
     return None

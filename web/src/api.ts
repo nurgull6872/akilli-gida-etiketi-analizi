@@ -65,6 +65,8 @@ export interface Analiz {
   gorsel?: string | null
   // Yalnızca fotoğraftan gelen sonuçlarda
   ocr_metni?: string
+  // "baslik": İçindekiler başlığından sonrası; "model": başlık yoktu, model seçti
+  icindekiler_kaynagi?: 'baslik' | 'model' | 'tamami'
 }
 
 export interface AramaSonucu {
@@ -82,6 +84,15 @@ export interface Saglik {
   ocr: string | null
 }
 
+// Fotoğraf okundu ama içinde içindekiler listesi bulunamadı: okunan metin de taşınır
+export class OkumaHatasi extends Error {
+  ocrMetni: string
+  constructor(mesaj: string, ocrMetni: string) {
+    super(mesaj)
+    this.ocrMetni = ocrMetni
+  }
+}
+
 async function cevapOku<T>(istek: Promise<Response>): Promise<T> {
   let cevap: Response
   try {
@@ -91,7 +102,9 @@ async function cevapOku<T>(istek: Promise<Response>): Promise<T> {
   }
   const veri = await cevap.json().catch(() => null)
   if (!cevap.ok) {
-    const detay = veri && typeof veri.detail === 'string' ? veri.detail : null
+    const d = veri?.detail
+    if (d && typeof d === 'object' && typeof d.mesaj === 'string') throw new OkumaHatasi(d.mesaj, d.ocr_metni ?? '')
+    const detay = typeof d === 'string' ? d : null
     throw new Error(detay ?? `Bir hata oluştu (${cevap.status}). Biraz sonra yeniden dene.`)
   }
   return veri as T
