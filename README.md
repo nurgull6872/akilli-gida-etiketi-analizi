@@ -246,7 +246,7 @@ python -m gida.llm_aciklama deneme --n 50  # rastgele Türkiye ürünlerinde den
 | Denetim reddetti, şablon gösterildi | 5 |
 | Google hatası yüzünden şablon | 0 (2 üründe ikinci denemede cevap geldi) |
 
-Cevap süresi medyan 1,2 saniye. Reddedilen 5 ürünün hepsinde sebep aynıydı: etiket İngilizceydi, Gemini "wheat" kelimesini doğru biçimde "buğday" diye çevirdi, denetim ise bu kelimeyi bilgi paketinde bulamadığı için uydurma saydı. Denetime yabancı dil karşılıkları eklendi (`_KARSILIK`); bu 5 ürün yeniden denendiğinde hepsi geçti. Yani denetim, şüphelendiği yerde hatayı güvenli tarafa yapıyor: kullanıcı yanlış bilgi değil, şablonu görüyor. Bu deneme yalnızca "denetimden geçti mi" sorusunu ölçer; açıklamaların okunabilirliği ayrıca insan gözüyle değerlendirilmedi.
+Cevap süresi medyan 1,2 saniye. Reddedilen 5 ürünün hepsinde sebep aynıydı: etiket İngilizceydi, Gemini "wheat" kelimesini doğru biçimde "buğday" diye çevirdi, denetim ise bu kelimeyi bilgi paketinde bulamadığı için uydurma saydı. Denetime yabancı dil karşılıkları eklendi (`_KARSILIK`); bu 5 ürün yeniden denendiğinde hepsi geçti. Yani denetim, şüphelendiği yerde hatayı güvenli tarafa yapıyor: kullanıcı yanlış bilgi değil, şablonu görüyor. Bu deneme yalnızca "denetimden geçti mi" sorusunu ölçer. Açıklamalar genel olarak gözden geçirildi ve anlaşılır bulundu, ama okunabilirlik sistematik olarak ölçülmedi: 15 ürünlük kör karşılaştırma dosyası (`data/aciklama_degerlendirme.csv`) hazır, ancak doldurulmadı.
 
 Notlar: Varsayılan model `gemini-3.5-flash-lite` (`.env` içinde `GEMINI_MODEL` ile değiştirilebilir). `gemini-2.5-flash` yeni kullanıcılara kapalı; `gemini-3.5-flash` ise ücretsiz kullanımda günde 20 istekle sınırlı olduğu için 50 ürünlük deneme bile tamamlanamadı. Intel işlemcili Mac'te kurulum `cryptography` paketini derlemeye çalışırsa: `pip install --only-binary cryptography -e ".[llm]"`. Testler gerçek API'yi çağırmaz.
 
@@ -414,7 +414,7 @@ Arayüz üzerinde çalışırken `cd web && npm run dev` (http://127.0.0.1:5173)
 - [x] FastAPI servisi (metin, barkod, fotoğraf)
 - [x] Docker imajının derlenip denenmesi
 - [x] Web arayüzü (React): konsept tasarımın çalışan hali
-- [ ] Gemini açıklamalarının okunabilirlik açısından insan gözüyle değerlendirilmesi (15 ürünlük kör karşılaştırma dosyası hazır: `data/aciklama_degerlendirme.csv`)
+- [ ] (İsteğe bağlı) Gemini açıklamalarının okunabilirliğinin kör karşılaştırmayla ölçülmesi: genel bakışta iyi bulundu; 15 ürünlük dosya hazır (`data/aciklama_degerlendirme.csv`)
 
 ## Nasıl çalıştırılır?
 
