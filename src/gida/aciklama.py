@@ -23,6 +23,7 @@ import argparse
 import csv
 import json
 import math
+import re
 from dataclasses import dataclass, field
 from functools import cache
 
@@ -61,6 +62,15 @@ assert _ALERJEN_KISA.keys() == ALERJENLER.keys()
 # Hayvansal kaynaklı alerjenler: bulunursa ürün vegan değildir (bulunmaması vegan olduğunu göstermez)
 _HAYVANSAL = {"milk": "süt", "eggs": "yumurta", "fish": "balık",
               "crustaceans": "kabuklu deniz ürünü", "molluscs": "yumuşakça"}  # fmt: skip
+
+# Alerjen ya da katkı sayılmayan ama kesin hayvansal olan içerik: jelatin (AB'de katkı maddesi
+# değil, bu yüzden katkı çıkarımı onu atlar). Hariç: "bitkisel / vegan jelatin", "jelatinsiz" ve
+# jelatinleştirilmiş nişasta ("jelatinize", "gelatinierte Stärke"; bitkisel).
+_JELATIN = re.compile(
+    r"(?<!bitkisel )(?<!vegan )(?:\b|(?<=rinder)|(?<=runder)|(?<=schweine)|(?<=speise)|(?<=fisch))"
+    r"(?:jelatin|gelatin|gélatin)(?!i[zs]|ier|siz|\s*i[çc]ermez)",
+    re.IGNORECASE,
+)
 
 _NUTRISCORE = {
     "a": "besin kalitesi en yüksek grupta",
@@ -210,6 +220,8 @@ def aciklama_olustur(
         uygunluk.append("Gluten bulaşma riski var; çölyak hastaları için uygun olmayabilir.")
     hayvansal = [ad for a, ad in _HAYVANSAL.items() if a in alerjen.icerir]
     hayvansal += [_katki_adi(k) for k in katkilar if (_bilgi(k) or {}).get("vegan") == "değil"]
+    if metin_var and _JELATIN.search(icindekiler):
+        hayvansal.append("jelatin")
     if hayvansal:
         uygunluk.append(_bas_harf(f"{_liste(hayvansal)} içerdiği için vegan değil."))
     else:
