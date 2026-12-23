@@ -2,6 +2,16 @@
 #   python -m gida.model.nutriscore kaydet      # önce: Nutri-Score modelini üretir (data/modeller/)
 #   docker build -t gida-servis .
 #   docker run -p 8000:8000 --env-file .env gida-servis      # .env isteğe bağlı (Gemini anahtarı)
+#   Arayüz: http://127.0.0.1:8000/
+
+# 1. aşama: React arayüzünü derle (web/dist)
+FROM node:24-slim AS arayuz
+WORKDIR /web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci
+COPY web/ ./
+RUN npm run build
+
 FROM python:3.12-slim
 
 # OCR için Tesseract ve dil paketleri (Türkçe, İngilizce, Almanca, Fransızca)
@@ -19,6 +29,7 @@ RUN pip install --no-cache-dir -e ".[api,ocr,llm]"
 # Büyük veri kümesi imaja girmez; yerelde bulunmayan barkodlar Open Food Facts'ten sorulur.
 COPY data/katki_sozlugu.json data/katki_aciklamalari.csv data/aciklama_ornekleri.json ./data/
 COPY data/modeller/nutriscore_temel.joblib ./data/modeller/
+COPY --from=arayuz /web/dist ./web/dist
 
 RUN useradd --create-home gida && chown -R gida /app
 USER gida

@@ -15,7 +15,7 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 
 ![Akıllı Gıda Etiketi uygulama akışı: Tara, Analiz et, Açıkla](docs/uygulama-akisi.svg)
 
-> Bu görsel, proje tamamlandığında ulaşmak istediğim kullanıcı deneyimini gösteren bir **konsept tasarım**. Mobil arayüz geliştirilmedi; arkada çalışan bileşenler bir servis olarak hazır (14. bölüm). Ürün ve değerler örnek amaçlı.
+> Bu görsel, projenin başında hedeflediğim kullanıcı deneyimini gösteren **konsept tasarım**. Bu tasarım artık çalışan bir web arayüzü olarak var (16. bölüm); arkasında 14. bölümdeki servis çalışıyor. Görseldeki ürün ve değerler örnek amaçlı.
 
 | Adım | Kullanıcı ne yapıyor? | Arkada çalışan bileşen |
 |---|---|---|
@@ -46,7 +46,8 @@ uçtan uca bir sistem kuruyorum. Projenin odağı Türkiye pazarındaki ürünle
 | `src/gida/llm_aciklama.py` | Açıklamanın Gemini ile akıcılaştırılması: bilgi paketi, few-shot, JSON şeması, denetim ve şablona dönüş |
 | `src/gida/ocr.py` | Etiket fotoğrafından metin okuma (macOS'ta Vision, Linux / Docker'da Tesseract) ve içindekiler bölümünü ayıklama |
 | `src/gida/model/ocr_degerlendir.py` | OCR'ın 100 Türkiye ürününün etiket fotoğrafında değerlendirilmesi |
-| `src/gida/servis.py` | FastAPI servisi: metinden, barkoddan ya da fotoğraftan analiz |
+| `src/gida/servis.py` | FastAPI servisi: metinden, barkoddan ya da fotoğraftan analiz, ürün adıyla arama |
+| `web/` | Web arayüzü (React + Vite + TypeScript): barkod, ürün adı ya da etiket fotoğrafıyla analiz |
 | `src/gida/model/nutriscore_bert.py` | Nutri-Score için BERTurk ve XLM-R ince ayarı (Colab'da çalıştırılır) |
 | `Dockerfile` | Servisi Tesseract ile birlikte tek imajda çalıştırır |
 | `src/gida/onisleme.py` | Metin ön işleme: eğitimde ve serviste aynı fonksiyon |
@@ -280,8 +281,10 @@ Vision ile fotoğrafların yarısı iyi okunuyor (metindeki kelimelerin en az %8
 |---|---|
 | `POST /analiz` | İçindekiler metninden alerjenler, katkılar, Nutri-Score ve sade Türkçe açıklama |
 | `GET /urun/{barkod}` | Barkoddan aynı analiz: önce yerel veri kümesine, bulunamazsa Open Food Facts'e canlı sorar |
+| `GET /ara?q=` | Yerel veri kümesinde ürün adıyla arama (en fazla 8 sonuç; içindekiler metni olan ürünler önce) |
 | `POST /ocr` | Etiket fotoğrafından aynı analiz |
 | `GET /saglik` | Model, veri, Gemini anahtarı ve OCR hazır mı? |
+| `GET /` | Web arayüzü (`web/dist` derlenmişse) |
 
 Nutri-Score ürünün kendi kaydında varsa o gösterilir; yoksa temel model tahmin eder ve cevapta bunun bir tahmin olduğu açıkça yazılır (`kaynak: "tahmin"`, olasılıklar ve not). Tahmin edilen değer açıklama metnine girmez. Açıklama varsayılan olarak şablonla üretilir; `llm=true` ile Gemini kullanılır.
 
@@ -298,7 +301,7 @@ curl http://127.0.0.1:8000/urun/3017620422003
 curl -X POST http://127.0.0.1:8000/ocr -F "dosya=@etiket.jpg"
 ```
 
-Docker ile (imaj Tesseract'ı içerir; büyük veri kümesi imaja girmez, barkodlar Open Food Facts'ten sorulur):
+Docker ile (imaj Tesseract'ı ve derlenmiş web arayüzünü içerir; büyük veri kümesi imaja girmez, barkodlar Open Food Facts'ten sorulur, bu yüzden ürün adıyla arama imajda sonuç vermez):
 
 ```bash
 docker build -t gida-servis .
@@ -338,6 +341,29 @@ Yorum ve sınırlar:
 
 Temel modelin buradaki 0,559'u 8. bölümdeki 0,505'ten farklı, çünkü o bölüm daha eski veri dökümüne ait; buradaki karşılaştırma aynı döküm ve aynı ürünler üzerinde (`reports/nutriscore/bert_temel.csv`, `bert_test.csv`, `bert_dogrulama_en_iyi.csv`).
 
+### 16. Web arayüzü
+
+Konsept tasarımı (yukarıdaki görsel) çalışan bir web arayüzüne dönüştürdüm. Arayüz `web/` klasöründe; React, Vite ve TypeScript ile yazıldı ve yalnızca 14. bölümdeki servisi kullanıyor.
+
+![Web arayüzü, bilgisayarda: solda tarama paneli, sağda ürünün analizi](docs/arayuz-masaustu.png)
+
+<img src="docs/arayuz-mobil.png" alt="Web arayüzü, telefonda: tarama ekranı" width="260">
+
+- **Tara:** Üç yol var: barkod (destekleyen tarayıcılarda kamerayla okutulabilir), ürün adıyla arama ve etiket fotoğrafı. Fotoğraf yerine içindekiler metni de yapıştırılabilir. Denemek için dört örnek ürün hazır.
+- **Analiz:** Ürünün fotoğrafı, alerjenler ve uygunluk (vegan, glutensiz), Nutri-Score, 100 gramdaki yağ, doymuş yağ, şeker ve tuz düzeyleri, içindekiler listesi ve katkı maddeleri. İçindekiler listesinde alerjenler turuncu, katkılar mor işaretlenir.
+- **Açıkla:** Sade Türkçe açıklama. Gemini anahtarı tanımlıysa açıklamayı Gemini'nin yazması bir düğmeyle seçilebilir; bilgiler yine kurallardan gelir.
+- **Dürüstlük:** Nutri-Score ürünün kaydında yoksa "tahmini" etiketiyle ve olasılığıyla gösterilir. Alerjen bulunmadığında bunun garanti olmadığı yazılır. "Bu sonuç nasıl bulundu?" bölümünde kaynaklar ve modelin olasılıkları görülür.
+- Telefonda tarama ve sonuç ayrı ekranlardır; bilgisayarda yan yana durur. Barkodla açılan ürünün adresi paylaşılabilir (`/?barkod=8690526075228`).
+
+Çalıştırmak için Node.js 20 veya üstü gerekir:
+
+```bash
+cd web && npm ci && npm run build      # arayüzü web/dist'e derler
+cd .. && uvicorn gida.servis:app        # arayüz: http://127.0.0.1:8000/
+```
+
+Arayüz üzerinde çalışırken `cd web && npm run dev` (http://127.0.0.1:5173) kullanılabilir; istekler 8000 portundaki servise yönlendirilir.
+
 ## Yol haritası
 
 - [x] Veri hazırlama ve veri kümesi oluşturma
@@ -357,6 +383,7 @@ Temel modelin buradaki 0,559'u 8. bölümdeki 0,505'ten farklı, çünkü o böl
 - [x] Gemini açıklamalarının 50 üründe değerlendirilmesi
 - [x] FastAPI servisi (metin, barkod, fotoğraf)
 - [x] Docker imajının derlenip denenmesi
+- [x] Web arayüzü (React): konsept tasarımın çalışan hali
 - [ ] Gemini açıklamalarının okunabilirlik açısından insan gözüyle değerlendirilmesi (15 ürünlük kör karşılaştırma dosyası hazır: `data/aciklama_degerlendirme.csv`)
 
 ## Nasıl çalıştırılır?

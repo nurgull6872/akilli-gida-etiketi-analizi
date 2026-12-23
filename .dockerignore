@@ -13,3 +13,5 @@ data/ara
 data/islenmis
 *.parquet
 *.csv.gz
+web/node_modules
+web/dist
