@@ -35,17 +35,52 @@ interface Props {
   hata: string | null
   okunan: string | null
   gonder: (istek: Istek) => void
+  hatayiTemizle: () => void
+  ilkBarkod: string | null
 }
 
-export default function TaramaPaneli({ saglik, llm, setLlm, yukleniyor, hata, okunan, gonder }: Props) {
-  const [sekme, setSekme] = useState<Sekme>('barkod')
-  const [barkod, setBarkod] = useState('')
-  const [metinModu, setMetinModu] = useState(false)
-  const [metin, setMetin] = useState('')
-  const [dosya, setDosya] = useState<File | null>(null)
-  const [uyari, setUyari] = useState<string | null>(null)
+type Kamera = 'kapali' | 'acik' | 'hata'
 
-  useEffect(() => setUyari(null), [sekme, metinModu])
+export default function TaramaPaneli({ saglik, llm, setLlm, yukleniyor, hata, okunan, gonder: gonderUst, hatayiTemizle, ilkBarkod }: Props) {
+  const [sekme, setSekmeHam] = useState<Sekme>('barkod')
+  const [barkod, setBarkod] = useState(ilkBarkod ?? '')
+  const [metinModu, setMetinModuHam] = useState(false)
+  const [metin, setMetin] = useState('')
+  const [dosya, setDosyaHam] = useState<File | null>(null)
+  const [uyari, setUyari] = useState<string | null>(null)
+  const [kamera, setKamera] = useState<Kamera>('kapali')
+  const sekmeDugmeleri = useRef<(HTMLButtonElement | null)[]>([])
+
+  // Sekme, mod ya da dosya değişince eski uyarı ve hata kalmasın
+  const setSekme = (s: Sekme) => {
+    setSekmeHam(s)
+    setUyari(null)
+    hatayiTemizle()
+  }
+  const setMetinModu = (m: boolean) => {
+    setMetinModuHam(m)
+    setUyari(null)
+  }
+  const setDosya = (f: File | null) => {
+    setDosyaHam(f)
+    setUyari(null)
+    hatayiTemizle()
+  }
+  // Gönderince kamera kapanır (sonuç ekranında arkada açık kalmasın)
+  const gonder = (istek: Istek) => {
+    setKamera('kapali')
+    gonderUst(istek)
+  }
+
+  // Sekmeler arasında ok tuşlarıyla geçiş (WAI-ARIA tablist)
+  const sekmeTusu = (e: React.KeyboardEvent, i: number) => {
+    const yon = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+    const hedef = e.key === 'Home' ? 0 : e.key === 'End' ? SEKMELER.length - 1 : yon ? (i + yon + SEKMELER.length) % SEKMELER.length : -1
+    if (hedef < 0) return
+    e.preventDefault()
+    setSekme(SEKMELER[hedef].id)
+    sekmeDugmeleri.current[hedef]?.focus()
+  }
 
   const barkodGonder = (kod = barkod) => {
     const temiz = kod.replace(/\D/g, '')
@@ -84,11 +119,16 @@ export default function TaramaPaneli({ saglik, llm, setLlm, yukleniyor, hata, ok
         </div>
 
         <div className="sekmeler" role="tablist" aria-label="Arama yöntemi">
-          {SEKMELER.map((s) => (
+          {SEKMELER.map((s, i) => (
             <button
               key={s.id}
+              ref={(el) => {
+                sekmeDugmeleri.current[i] = el
+              }}
               role="tab"
               type="button"
+              tabIndex={sekme === s.id ? 0 : -1}
+              onKeyDown={(e) => sekmeTusu(e, i)}
               aria-selected={sekme === s.id}
               aria-controls={`panel-${s.id}`}
               id={`sekme-${s.id}`}
@@ -99,7 +139,7 @@ export default function TaramaPaneli({ saglik, llm, setLlm, yukleniyor, hata, ok
           ))}
         </div>
 
-        <Vizor sekme={sekme} onBarkod={(kod) => { setBarkod(kod); barkodGonder(kod) }} dosya={dosya} />
+        <Vizor sekme={sekme} kamera={kamera} setKamera={setKamera} onBarkod={(kod) => { setBarkod(kod); barkodGonder(kod) }} dosya={dosya} />
       </div>
 
       <div className="sayfa-alt" role="tabpanel" id={`panel-${sekme}`} aria-labelledby={`sekme-${sekme}`}>
@@ -119,7 +159,7 @@ export default function TaramaPaneli({ saglik, llm, setLlm, yukleniyor, hata, ok
                 id="barkod"
                 inputMode="numeric"
                 autoComplete="off"
-                placeholder="8690526075228"
+                placeholder="Ör. 13 haneli numara"
                 value={barkod}
                 onChange={(e) => setBarkod(e.target.value)}
               />
@@ -158,6 +198,7 @@ export default function TaramaPaneli({ saglik, llm, setLlm, yukleniyor, hata, ok
                 <textarea
                   id="metin"
                   rows={5}
+                  maxLength={10000}
                   placeholder="Buğday unu, şeker, yağsız süt tozu, koruyucu (potasyum sorbat). Fındık içerebilir."
                   value={metin}
                   onChange={(e) => setMetin(e.target.value)}
@@ -193,8 +234,7 @@ export default function TaramaPaneli({ saglik, llm, setLlm, yukleniyor, hata, ok
 }
 
 /* Vizör: barkod sekmesinde kamera (tarayıcı destekliyorsa), fotoğraf sekmesinde seçilen görsel */
-function Vizor({ sekme, onBarkod, dosya }: { sekme: Sekme; onBarkod: (kod: string) => void; dosya: File | null }) {
-  const [kamera, setKamera] = useState<'kapali' | 'acik' | 'hata'>('kapali')
+function Vizor({ sekme, kamera, setKamera, onBarkod, dosya }: { sekme: Sekme; kamera: Kamera; setKamera: (k: Kamera) => void; onBarkod: (kod: string) => void; dosya: File | null }) {
   const video = useRef<HTMLVideoElement>(null)
   const destek = typeof window !== 'undefined' && 'BarcodeDetector' in window && !!navigator.mediaDevices
   const onizleme = useOnizleme(dosya)
@@ -211,7 +251,11 @@ function Vizor({ sekme, onBarkod, dosya }: { sekme: Sekme; onBarkod: (kod: strin
     ;(async () => {
       try {
         akis = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
-        if (bitti || !video.current) return
+        // Kamera izni gelene kadar sekme değiştiyse ya da kapatıldıysa akış hemen durdurulur
+        if (bitti || !video.current) {
+          akis.getTracks().forEach((t) => t.stop())
+          return
+        }
         video.current.srcObject = akis
         await video.current.play()
         // @ts-expect-error BarcodeDetector her tarayıcıda tanımlı değil
@@ -228,7 +272,7 @@ function Vizor({ sekme, onBarkod, dosya }: { sekme: Sekme; onBarkod: (kod: strin
         }
         tara()
       } catch {
-        setKamera('hata')
+        if (!bitti) setKamera('hata')
       }
     })()
     return () => {
@@ -236,7 +280,7 @@ function Vizor({ sekme, onBarkod, dosya }: { sekme: Sekme; onBarkod: (kod: strin
       clearTimeout(zamanlayici)
       akis?.getTracks().forEach((t) => t.stop())
     }
-  }, [kamera, sekme])
+  }, [kamera, sekme, setKamera])
 
   if (sekme === 'ad') return null
 
@@ -330,13 +374,12 @@ function FotoSec({ dosya, setDosya, ocr }: { dosya: File | null; setDosya: (f: F
         <input
           type="file"
           accept="image/*"
-          capture="environment"
           onChange={(e) => setDosya(e.target.files?.[0] ?? null)}
         />
         <Camera size={22} aria-hidden="true" />
         <span>
           <b>{dosya ? dosya.name : 'Fotoğraf çek ya da seç'}</b>
-          <small>{dosya ? `${(dosya.size / 1024 / 1024).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} MB · değiştirmek için dokun` : 'JPG, PNG ya da HEIC · en çok 10 MB'}</small>
+          <small>{dosya ? `${boyut(dosya.size)} · değiştirmek için dokun` : 'JPG, PNG ya da HEIC · en çok 10 MB'}</small>
         </span>
       </label>
       <p className="ipucu">
@@ -350,6 +393,12 @@ function FotoSec({ dosya, setDosya, ocr }: { dosya: File | null; setDosya: (f: F
       </p>
     </>
   )
+}
+
+function boyut(bayt: number) {
+  return bayt < 1024 * 1024
+    ? `${Math.max(1, Math.round(bayt / 1024)).toLocaleString('tr-TR')} KB`
+    : `${(bayt / 1024 / 1024).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} MB`
 }
 
 function Ornekler({ onSec, disabled }: { onSec: (kod: string) => void; disabled: boolean }) {
@@ -378,6 +427,7 @@ function AdArama({ onSec, yukleniyor, hata, yerelSayi }: { onSec: (kod: string) 
     const sorgu = q.trim()
     if (sorgu.length < 2) {
       setSonuc(null)
+      setAraniyor(false)
       return
     }
     const iptal = new AbortController()

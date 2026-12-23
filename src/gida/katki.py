@@ -23,7 +23,7 @@ import re
 from dataclasses import dataclass
 from functools import cache
 
-from gida.alerjen import _sadelestir_eslemeli
+from gida.alerjen import _sadelestir_eslemeli, cekince_araliklari
 from gida.ayarlar import PROJE_KOKU
 
 SOZLUK = PROJE_KOKU / "data" / "katki_sozlugu.json"
@@ -35,6 +35,7 @@ TR_EK = {
     "e100": ["kurkumin"],
     "e101": ["riboflavin"],
     "e102": ["tartrazin"],
+    "e104": ["kinolin sarısı"],
     "e110": ["gün batımı sarısı", "sunset yellow"],
     "e120": ["karmin", "koşinil"],
     "e122": ["azorubin", "karmoisin"],
@@ -256,7 +257,23 @@ _BELIRSIZ = {
     "azote",
     "stickstoff",
     "water",
+    # Tek başına yağ asitleri bir besin öğesidir (stearik asit, E570, değil); "Lactate" ise
+    # hangi laktat olduğunu söylemez
+    "fettsäuren",
+    "speisefettsäuren",
+    "fatty acids",
+    "acides gras",
+    "yağ asitleri",
+    "lactate",
+    "lactates",
+    "laktat",
 }
+
+# Vitamin ve mineral listesindeki adlar ("vitaminler (riboflavin, niasin)", "vitamin B2
+# (riboflavin)") besin takviyesidir, katkı maddesi değil
+_VITAMIN_LISTESI = re.compile(
+    r"\bvitamin\w*(?: [a-z]\d{0,2})?(?: (?:ve|and|et|und) mineral\w*)?\s*[(:]\s*$"
+)
 
 # "E330", "E 322", "e-471", "E150d", "E322(i)", "E 500 ii". Parantez yalnızca açılıp
 # kapanıyorsa alınır: "(E150d)" içindeki kapanış parantezi ifadeye girmez.
@@ -347,6 +364,27 @@ def _sadele(metin: str) -> str:
     return _sadelestir_eslemeli(metin)[0].strip()
 
 
+def _vitamin_listesinde(sade: str, konum: int) -> bool:
+    """Konum, kapanmamış bir "vitamin(ler) (" parantezinin ya da "vitaminler:" listesinin içinde mi?"""
+    once = sade[max(0, konum - 200) : konum]
+    derinlik, acilis = 0, None
+    for i in range(len(once) - 1, -1, -1):
+        c = once[i]
+        if c == ")":
+            derinlik += 1
+        elif c == "(":
+            if derinlik == 0:
+                acilis = i
+                break
+            derinlik -= 1
+        elif c in ".;" and derinlik == 0:
+            break
+    if acilis is not None:
+        return bool(_VITAMIN_LISTESI.search(once[: acilis + 1]))
+    # "Vitaminler: riboflavin, niasin" (parantezsiz liste, cümle sonuna kadar)
+    return bool(re.search(r"\bvitamin\w*\s*:[^.;:]*$", once))
+
+
 def katkilari_bul(metin) -> tuple[Katki, ...]:
     """İçindekiler metnindeki katkı maddeleri, metindeki ilk geçiş sırasıyla."""
     if not isinstance(metin, str) or not metin.strip():
@@ -365,6 +403,8 @@ def katkilari_bul(metin) -> tuple[Katki, ...]:
     kalip, ad_kod = _ad_kalibi()
     for m in kalip.finditer(sade):
         a = ad_kod[m.group(0)]
+        if _vitamin_listesinde(sade, m.start()):
+            continue
         # Aynı katkı hem ad hem kodla yazılmışsa ("sitrik asit (E330)") ad gerekçe olur
         onceki = bulunan.get(a)
         if onceki is None or sade[onceki[0]] == "e":
@@ -373,6 +413,10 @@ def katkilari_bul(metin) -> tuple[Katki, ...]:
     if not any(a.startswith("e150") for a in bulunan):
         for m in _KARAMEL_RENK.finditer(sade):
             bulunan.setdefault("e150", (m.start(1), m.end(1), m.start(1)))
+
+    # Çapraz bulaşma uyarısındaki ad ("kükürt dioksit içerebilir") katkı maddesi değildir
+    cekince = cekince_araliklari(sade)
+    bulunan = {a: v for a, v in bulunan.items() if not any(b <= v[0] < s for b, s in cekince)}
 
     sonuc = []
     for a, (bas, son, _) in sorted(bulunan.items(), key=lambda x: x[1][2]):
