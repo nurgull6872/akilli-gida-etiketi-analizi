@@ -135,3 +135,21 @@ def test_ocr_icindekiler_bulunamazsa_okunan_metin_doner(istemci, monkeypatch):
     monkeypatch.setattr(ocr, "icindekiler_bul", lambda ham: (METIN, "model"))
     r = istemci.post("/ocr", files={"dosya": ("e.jpg", b"x", "image/jpeg")})
     assert r.status_code == 200 and r.json()["icindekiler_kaynagi"] == "model"
+
+
+def test_servis_dogrulamalari(istemci):
+    assert istemci.post("/analiz", json={"icindekiler": "12345"}).status_code == 422
+    cevap = istemci.post("/analiz", json={"icindekiler": "Su", "besin": {"salt_100g": 500}})
+    assert cevap.status_code == 422 and "0 ile 100" in cevap.json()["detail"]
+    cevap = istemci.post("/analiz", json={})
+    assert cevap.json()["detail"] == "icindekiler alanı eksik."
+    assert istemci.get("/urun/١٢٣٤٥٦٧").status_code == 422
+    cevap = istemci.get("/urun/8690000000002")
+    assert cevap.status_code == 404 and "8690000000002" in cevap.json()["detail"]
+
+
+def test_upc_a_basina_sifir(istemci, monkeypatch):
+    urunler = servis._urunler().rename(index={"8690000000001": "0123456789012"})
+    monkeypatch.setattr(servis, "_urunler", lambda: urunler)
+    # 12 haneli UPC-A, başına 0 eklenmiş EAN-13 olarak bulunur
+    assert istemci.get("/urun/123456789012").json()["urun_kaynagi"] == "yerel"

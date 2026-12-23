@@ -79,6 +79,9 @@ _SOZLUK = {
         r"\w*hafer",
         r"\w*dinkel",
         r"gries",
+        r"seitan",
+        r"ekmek kirinti",
+        r"breadcrumb",
     ],
     "crustaceans": [
         r"karides",
@@ -105,13 +108,23 @@ _SOZLUK = {
         r"ei\b",
         r"eier",
         r"eigelb",
-        r"eiweiss",
+        r"\w*eiklar",
+        r"huhnereiweiss",  # tek başına "Eiweiß" protein demek (besin tablosu), yumurta değil
         r"vollei",
         r"huhnerei",
+        r"mayonez",
+        r"mayonnaise",
+        r"(?<!sut )(?<!milk )(?<!whey )albumin",
+        r"lizozim",
+        r"lysozym",
     ],
     "fish": [
         r"balik",
+        r"balig",  # "ton balığı": ğ sadeleşince "balig" olur
         r"alabalik",
+        r"alabalig",
+        r"morina",
+        r"ancuez",
         r"hamsi",
         r"somon",
         r"sardalya",
@@ -208,6 +221,7 @@ _SOZLUK = {
         r"pikan",
         r"pekan",
         r"makademya",
+        r"makadamya",
         r"sert kabuklu",
         r"almond",
         r"hazelnut",
@@ -236,6 +250,7 @@ _SOZLUK = {
     "sulphur-dioxide-and-sulphites": [
         r"\w*sul(?:ph|f)it",
         r"kukurt ?dioksit",
+        r"sulfur ?dioksit",
         r"sul(?:ph|f)ur dioxide",
         r"anhydride sulfureux",
         r"schwefeldioxid",
@@ -264,6 +279,14 @@ _SOZLUK = {
 }
 
 # Eşleşmeden ÖNCE metinden çıkarılan ifadeler: alerjen gibi görünen ama olmayanlar.
+# Glutensiz olarak belirtilmiş tahıllar (AB 828/2014: glutensiz yulaf ve glutensiz buğday
+# nişastası çölyak hastalarının çoğu için uygundur): gluten sayılmaz, açıklamada ayrıca söylenir
+_GLUTENSIZ_TAHIL_KALIPLARI = [
+    r"(?:glutensiz|gluten ?free|glutenfrei|sans gluten) (?:\w+ )?(?:yulaf|oats?|hafer|avoine|bugday nisasta|wheat starch|weizenstarke)\w*",
+    r"(?:yulaf|oats?|hafer|bugday nisasta|wheat starch|weizenstarke)\w* \(?(?:glutensiz|gluten ?free|glutenfrei)\)?",
+]
+_GLUTENSIZ_TAHIL = re.compile(r"\b(?:" + "|".join(_GLUTENSIZ_TAHIL_KALIPLARI) + r")")
+
 _DISLANAN = [
     r"hindistan ?cevizi\w*",
     r"muskat ?cevizi\w*",
@@ -285,12 +308,19 @@ _DISLANAN = [
     r"lactic acid",
     r"acide lactique",
     r"milchsaure",
-    r"soya(?:rak|cak)\w*",  # "soymak" fiili: "kılıfını soyarak tüketiniz"
+    r"soya(?:rak|cak)\w*",
+    # Sülfitli karamel renklendiricisi (E150b, E150d): kalıntı sülfit sınırın altında, alerjen
+    # bildirimi gerektirmez
+    r"(?:amonyum |ammonia |caustic )?sul(?:ph|f)it\w* karamel\w*",
+    r"sul(?:ph|f)ite? (?:ammonia )?caramel\w*",
+    r"caramel\w* (?:au )?sulfite\w*",
+    r"(?:ammonium)?sulfit ?zuckerkul\w*",  # "soymak" fiili: "kılıfını soyarak tüketiniz"
     r"un islem maddesi",  # "un işlem maddesi" katkı maddesi sınıfıdır, unla ilgisi yok
     # Adresler: üretici bilgisindeki yer adları ("Balıkesir", "Maltepe", "Cevizli Mahallesi")
     r"balikesir\w*",
     r"maltepe\w*",
     r"\w+ (?:mahallesi|mah|caddesi|cad|sokak|sokagi|sok|bulvari|osb)\b",
+    *_GLUTENSIZ_TAHIL_KALIPLARI,
     # Olumsuzlar: "glutensiz", "gluten free", "sans gluten", "X içermez"
     r"\w+[ -]?(?:free|frei)\b",
     r"sans \w+",
@@ -308,6 +338,7 @@ _BITKI_SUTU = re.compile(
 # Çapraz bulaşma (iz miktar) ifadeleri
 _IZ_BASLANGIC = re.compile(
     r"eser miktar|iz miktar|may contain|traces?\b|peut contenir|kann \w*\s*\w*\s*spuren|spuren"
+    r"|\bkann\b(?=.*\benthalt)"
 )
 # Bu ifadeler geçen cümlenin tamamı çapraz bulaşma uyarısıdır; alerjenler ifadeden ÖNCE de
 # yazılabilir ("Süt ürünü içeren ürünlerle aynı hatta üretilmektedir")
@@ -322,6 +353,11 @@ _ICERIR = re.compile(r"icerir|contains?\b|contient|enthalt")
 _CUMLE = re.compile(r"(?<!\d)\.(?!\d)|[;\n!]|(?<=\w)\.(?=\s)")
 
 _KELIME_SONU = re.compile(r"\w*")
+# "fındık aroması", "almond flavour": aroma vericinin kaynağı alerjen olabilir ama alerjenin
+# kendisi olmayabilir; "içerebilir" sayılır
+_AROMA = re.compile(r"\s*(?:aroma|flavou?r|arome|aroma\w*)")
+# Cinsi belirtilmemiş un: Türkiye'de çoğu zaman buğday unudur ama kesin değildir
+_BELIRSIZ_UN = re.compile(r"(?:^|[,;:(\[]\s*)(?:un|flour|farine|mehl)\b(?! \()")
 _OLUMSUZ_EK = re.compile(r"(?:siz|suz)(?:dir|dur|lik|luk)?$")
 
 _DERLENMIS = {
@@ -381,21 +417,133 @@ class Sonuc:
     bulgular: tuple[Bulgu, ...]
 
 
+# Yalnızca alerjen adlarından oluşan bir öğede alerjen adı dışında geçebilecek bağlaçlar ve
+# dolgu kelimeleri ("fındık ve yer fıstığı", "süt ürünleri", "bu ürün fındık")
+_DOLGU = frozenset(
+    [
+        "ve",
+        "veya",
+        "ile",
+        "ya",
+        "da",
+        "and",
+        "or",
+        "et",
+        "ou",
+        "und",
+        "oder",
+        "bu",
+        "urun",
+        "urunu",
+        "urunleri",
+        "urunlerini",
+        "products",
+        "product",
+        "this",
+        "of",
+        "de",
+        "des",
+        "du",
+        "la",
+        "le",
+        "les",
+        "eser",
+        "miktarda",
+        "iz",
+        "traces",
+    ]
+)
+
+
+def _yalniz_alerjen(oge: str) -> bool:
+    """Virgüller arasındaki öğe yalnızca alerjen adlarından mı oluşuyor? ("fındık ve susam")"""
+    bos = list(oge)
+    bulundu = False
+    for _, bas, son in _eslesmeler(oge):
+        bulundu = True
+        bos[bas:son] = " " * (son - bas)
+    kalan = re.findall(r"[a-z]+", "".join(bos))
+    return bulundu and all(k in _DOLGU for k in kalan)
+
+
+def _oge_sinirlari(metin: str) -> list[int]:
+    """Öğe sınırları: virgüller ile açılıp kapanmamış "(" ve "[" ("... [Fındık, badem içerebilir")."""
+    sinirlar, acik = [], []
+    for i, c in enumerate(metin):
+        if c == ",":
+            sinirlar.append(i)
+        elif c in "([":
+            acik.append(i)
+        elif c in ")]" and acik:
+            acik.pop()
+    return sorted(sinirlar + acik)
+
+
+def _geri_uzat(cumle: str, konum: int) -> int:
+    """Çapraz bulaşma ifadesinin geriye doğru başladığı yer.
+
+    İfadenin bulunduğu öğenin (virgüller arası) başından başlar ve öncesindeki öğeler yalnızca
+    alerjen adlarından oluştuğu sürece geriye uzar: "Şeker, buğday unu, süt tozu, fındık ve yer
+    fıstığı içerebilir" cümlesinde yalnızca "fındık ve yer fıstığı" çapraz bulaşmadır; "süt
+    tozu" bir içerik öğesi olduğu için orada durulur. "Fındık, badem ve susam içerebilir"
+    cümlesinin ise tamamı uyarıdır. Etiketlerde ve OCR metinlerinde nokta sık eksik olduğu için
+    cümlenin tamamını uyarı saymak içindekiler listesini de "içerebilir"e düşürüyordu.
+
+    OCR'ın bozduğu tek bir öğe ("susam, balık, yer istakla, sülfit içerebilir"), öncesinde yine
+    alerjen öğesi varsa atlanır.
+    """
+    sinirlar = _oge_sinirlari(cumle[:konum])
+    bas = sinirlar[-1] + 1 if sinirlar else 0
+    # Öğenin kendi başlangıç sözcüğü varsa ("..., yumurta, bu ürün eser miktarda susam
+    # içerebilir") uyarı orada başlar: öncesindeki öğeler içeriktir
+    if isaret := _IZ_BASLANGIC.search(cumle, bas, konum):
+        return isaret.start()
+    onceki = [-1, *sinirlar][:-1]
+    ogeler = [cumle[o + 1 : s] for o, s in zip(onceki, sinirlar, strict=True)]
+    alerjen = [_yalniz_alerjen(o) for o in ogeler]
+    i = len(ogeler) - 1
+    while i >= 0:
+        if alerjen[i]:
+            bas = onceki[i] + 1
+            i -= 1
+            continue
+        # OCR'ın bozduğu en çok iki kısa öğe ("yer istakla, sültif"), ancak öncesinde en az üç
+        # alerjen öğesi art arda geliyorsa atlanır: tek tek alerjen adlarından oluşan uzun bir
+        # liste içindekiler değil uyarıdır. "Buğday unu, şeker, tuz, fındık içerebilir"de
+        # öncesinde tek alerjen öğesi olduğu için atlanmaz.
+        atla = 0
+        while (
+            atla < 2
+            and i - atla >= 0
+            and not alerjen[i - atla]
+            and len(ogeler[i - atla].split()) <= 2
+        ):
+            atla += 1
+        j = i - atla
+        if atla and j >= 2 and all(alerjen[j - 2 : j + 1]):
+            i = j
+            continue
+        break
+    return bas
+
+
 def _iz_araliklari(cumle: str) -> list[tuple[int, int]]:
     """Cümlenin çapraz bulaşma uyarısı olan kısımları (başlangıç, bitiş)."""
-    if _IZ_TUM_CUMLE.search(cumle):
-        return [(0, len(cumle))]
     araliklar = []
+    tum = _IZ_TUM_CUMLE.search(cumle)
+    if tum:
+        # "aynı hatta üretilmiştir": alerjenler ifadeden ÖNCE yazılır; sonrası da uyarıdır
+        araliklar.append((_geri_uzat(cumle, tum.start()), len(cumle)))
     bas = _IZ_BASLANGIC.search(cumle)
     if bas:
         araliklar.append((bas.start(), len(cumle)))
     for son in _IZ_SON.finditer(cumle):
         # "... içerir, fındık ve susam içerebilir": aralık son "içerir" ya da ":" sonrasından
-        # başlar. Nokta konmamış uzun metinlerde içindekiler listesinin tamamı "içerebilir"
-        # sayılmasın diye en fazla _IZ_EN_FAZLA karakter geriye gidilir.
+        # başlar; virgüllü öğeler boyunca ancak yalnızca alerjen adlarından oluşuyorsa geriye
+        # uzar (bkz. _geri_uzat) ve en fazla _IZ_EN_FAZLA karakter geriye gider.
         once = cumle[: son.start()]
         sinirlar = [m.end() for m in _ICERIR.finditer(once)] + [once.rfind(":") + 1, 0]
-        bas = max(*sinirlar, son.start() - _IZ_EN_FAZLA)
+        bas = max(*sinirlar, son.start() - _IZ_EN_FAZLA, _geri_uzat(cumle, son.start()))
         araliklar.append((bas, son.end()))
     return araliklar
 
@@ -409,12 +557,39 @@ def _eslesmeler(metin: str):
             yield alerjen, m.start(), m.start() + len(kelime.rstrip())
 
 
+def glutensiz_tahil(metin) -> bool:
+    """ "Glutensiz yulaf", "buğday nişastası (glutensiz)" gibi glutensiz belirtilmiş tahıl var mı?"""
+    return isinstance(metin, str) and bool(_GLUTENSIZ_TAHIL.search(sadelestir(metin)))
+
+
+def belirsiz_un(metin) -> bool:
+    """Metinde cinsi yazılmamış "un" geçiyor mu? ("un, su, maya"; "buğday unu" değil)
+
+    Gluten olarak sayılmaz (pirinç ya da mısır unu da olabilir) ama kullanıcıya söylenmelidir.
+    """
+    if not isinstance(metin, str):
+        return False
+    return bool(_BELIRSIZ_UN.search(sadelestir(metin)))
+
+
 def iz_uyarisi_var(metin) -> bool:
     """Metinde çapraz bulaşma uyarısı ("içerebilir", "may contain", ...) geçiyor mu?"""
     if not isinstance(metin, str):
         return False
     metin = sadelestir(metin)
     return any(k.search(metin) for k in (_IZ_BASLANGIC, _IZ_SON, _IZ_TUM_CUMLE))
+
+
+def cekince_araliklari(sade: str) -> list[tuple[int, int]]:
+    """Sadeleştirilmiş metinde çapraz bulaşma uyarısı olan kısımlar (başlangıç, bitiş).
+
+    Katkı çıkarımı da kullanır: "kükürt dioksit içerebilir" katkı maddesi değil uyarıdır.
+    """
+    araliklar, bas = [], 0
+    for cumle_sonu in [m.start() for m in _CUMLE.finditer(sade)] + [len(sade)]:
+        araliklar += [(bas + a, bas + b) for a, b in _iz_araliklari(sade[bas:cumle_sonu])]
+        bas = cumle_sonu
+    return araliklar
 
 
 def alerjenleri_bul(metin) -> Sonuc:
@@ -434,6 +609,8 @@ def alerjenleri_bul(metin) -> Sonuc:
         iz = _iz_araliklari(cumle)
         for alerjen, e_bas, e_son in _eslesmeler(cumle):
             tur = "icerebilir" if any(a <= e_bas < b for a, b in iz) else "icerir"
+            if _AROMA.match(cumle, e_son):
+                tur = "icerebilir"
             ifade = ozgun[konum[bas + e_bas] : konum[bas + e_son - 1] + 1]
             bulgular.setdefault((alerjen, tur), Bulgu(alerjen, tur, ifade))
         bas = cumle_sonu + 1

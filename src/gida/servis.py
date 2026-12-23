@@ -24,11 +24,13 @@ from contextlib import asynccontextmanager
 from functools import cache
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException, UploadFile
+from fastapi import FastAPI, HTTPException, Request, UploadFile
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
-from gida.aciklama import _ESIK, _bilgi, _riskler, aciklama_olustur
+from gida.aciklama import _ESIK, _bilgi, _riskler, aciklama_olustur, icerik_metni_mi
 from gida.alerjen import ALERJENLER, alerjenleri_bul, sadelestir
 from gida.ayarlar import PROJE_KOKU, yollar
 from gida.katki import ana_kod, katkilari_bul
@@ -57,6 +59,14 @@ class Istek(BaseModel):
         None, description="100 g için: fat_100g, saturated_fat_100g, sugars_100g, salt_100g"
     )
     llm: bool = Field(False, description="Açıklamayı Gemini ile akıcılaştır")
+
+    @field_validator("besin")
+    @classmethod
+    def _besin_araligi(cls, besin):
+        for anahtar, deger in (besin or {}).items():
+            if deger is not None and not 0 <= deger <= 100:
+                raise ValueError(f"{anahtar} 100 g için 0 ile 100 arasında olmalı.")
+        return besin
 
 
 @cache
@@ -121,6 +131,9 @@ def besin_duzeyleri(besin: dict | None) -> list[dict]:
 
 def analiz_et(icindekiler, urun_adi=None, nutriscore=None, besin=None, llm=False) -> dict:
     icindekiler, urun_adi = _metin(icindekiler), _metin(urun_adi)
+    if not icerik_metni_mi(icindekiler):
+        # ".", "12345" gibi metinlerle tahmin yapılmaz ve "alerjen yok" denmez
+        icindekiler = None
     ns = nutriscore_bul(urun_adi, icindekiler, nutriscore)
     alerjen = alerjenleri_bul(icindekiler)
     ifade = {}
@@ -183,11 +196,19 @@ def off_urun(barkod: str) -> dict | None:
             headers={"User-Agent": "akilli-gida-etiketi/0.1"},
             timeout=10,
         )
-    except httpx.HTTPError:
+        veri = cevap.json() if cevap.status_code == 200 else {}
+    except (
+        httpx.HTTPError,
+        ValueError,
+    ):  # bağlantı hatası ya da JSON olmayan cevap (bakım sayfası)
         return None
-    if cevap.status_code != 200 or cevap.json().get("status") != 1:
+    if (
+        not isinstance(veri, dict)
+        or veri.get("status") != 1
+        or not isinstance(veri.get("product"), dict)
+    ):
         return None
-    u = cevap.json()["product"]
+    u = veri["product"]
     besin = u.get("nutriments") or {}
     return {
         "product_name": u.get("product_name"),
@@ -217,6 +238,27 @@ app = FastAPI(
 )
 
 
+@app.exception_handler(RequestValidationError)
+async def _dogrulama_hatasi(istek: Request, hata: RequestValidationError) -> JSONResponse:
+    """Doğrulama hataları Türkçe tek bir mesajla (arayüz `detail` metnini gösterir)."""
+    mesajlar = []
+    for h in hata.errors():
+        alan = ".".join(str(p) for p in h.get("loc", ())[1:]) or "istek"
+        if h.get("type") == "missing":
+            mesajlar.append(f"{alan} alanı eksik.")
+        elif h.get("type") == "string_too_long":
+            mesajlar.append(f"{alan} en çok {h['ctx']['max_length']} karakter olabilir.")
+        elif h.get("type") == "string_too_short":
+            mesajlar.append(f"{alan} boş olamaz.")
+        elif alan == "nutriscore":
+            mesajlar.append("Nutri-Score A ile E arasında bir harf olmalı.")
+        elif h.get("type") == "value_error":
+            mesajlar.append(str(h.get("ctx", {}).get("error") or h.get("msg")))
+        else:
+            mesajlar.append(f"{alan} geçersiz.")
+    return JSONResponse(status_code=422, content={"detail": " ".join(dict.fromkeys(mesajlar))})
+
+
 @app.get("/saglik")
 def saglik() -> dict:
     from gida.llm_aciklama import env_yukle
@@ -235,20 +277,29 @@ def saglik() -> dict:
 
 @app.post("/analiz")
 def analiz(istek: Istek) -> dict:
+    if not icerik_metni_mi(istek.icindekiler):
+        raise HTTPException(422, "İçindekiler metni bir içerik listesine benzemiyor; etiketteki "
+                                 "içindekiler yazısını gir.")  # fmt: skip
     return analiz_et(istek.icindekiler, istek.urun_adi, istek.nutriscore, istek.besin, istek.llm)
 
 
 @app.get("/urun/{barkod}")
 def urun(barkod: str, llm: bool = False) -> dict:
-    if not barkod.isdigit() or not 6 <= len(barkod) <= 14:
+    barkod = barkod.strip().replace(" ", "")
+    # isascii: "١٢٣" (Arapça rakam) gibi değerler de isdigit sayılır
+    if not (barkod.isascii() and barkod.isdigit()) or not 6 <= len(barkod) <= 14:
         raise HTTPException(422, "Barkod 6-14 haneli bir sayı olmalı.")
     urunler = _urunler()
-    if urunler is not None and barkod in urunler.index:
-        u, kaynak = urunler.loc[barkod].to_dict(), "yerel"
+    # 12 haneli UPC-A, veri kümesinde başına 0 eklenmiş 13 haneli EAN olarak durabilir
+    adaylar = [barkod, barkod.zfill(13)] if len(barkod) == 12 else [barkod]
+    yerel = next((b for b in adaylar if urunler is not None and b in urunler.index), None)
+    if yerel:
+        u, kaynak = urunler.loc[yerel].to_dict(), "yerel"
     elif os.environ.get("GIDA_OFF_CANLI", "1") != "0" and (u := off_urun(barkod)):
         kaynak = "openfoodfacts"
     else:
-        raise HTTPException(404, "Ürün bulunamadı.")
+        raise HTTPException(404, f"{barkod} barkodlu ürün bulunamadı. Numarayı kontrol et ya da "
+                                 "etiketin fotoğrafıyla dene.")  # fmt: skip
     besin = {s: (None if pd.isna(u.get(s)) else float(u[s])) for s in BESIN_SUTUNLARI}
     sonuc = analiz_et(u.get("ingredients_text"), u.get("product_name"), u.get("nutriscore_grade"),
                       besin, llm)  # fmt: skip
@@ -264,10 +315,13 @@ def ara(q: str) -> list[dict]:
     if urunler is None or len(sorgu) < 2:
         return []
     ad = urunler._ad_arama
-    bulunan = urunler[ad.str.contains(sorgu, regex=False)]
+    # Barkodu 14 haneden uzun kayıtlar (/urun ucunun kabul etmediği) gösterilmez
+    kod = urunler.index.to_series()
+    gecerli = kod.str.len().between(6, 14) & kod.str.isdigit()
+    bulunan = urunler[gecerli & ad.str.contains(sorgu, regex=False)]
     bulunan = bulunan.assign(_bas=~bulunan._ad_arama.str.startswith(sorgu),
                              _icerik=bulunan.ingredients_text.isna())  # fmt: skip
-    bulunan = bulunan.sort_values(["_icerik", "_bas", "product_name"]).head(8)
+    bulunan = bulunan.sort_values(["_icerik", "_bas", "_ad_arama"]).head(8)
     return [
         {"barkod": kod, "ad": r.product_name, "marka": _metin(r.brands), "gorsel": _metin(r.image_url),
          "nutriscore": _harf(r.nutriscore_grade)}
@@ -276,12 +330,14 @@ def ara(q: str) -> list[dict]:
 
 
 @app.post("/ocr")
-async def ocr(dosya: UploadFile, llm: bool = False) -> dict:
+def ocr(dosya: UploadFile, llm: bool = False) -> dict:
+    # async değil: OCR saniyeler sürer, düz fonksiyon iş parçacığı havuzunda çalışır ve servis
+    # bu sırada diğer isteklere cevap vermeye devam eder
     from gida.ocr import icindekiler_bul, metin_oku, ocr_hazir
 
     if not ocr_hazir():
         raise HTTPException(503, "OCR kurulu değil (bkz. README).")
-    veri = await dosya.read()
+    veri = dosya.file.read(10 * 1024 * 1024 + 1)
     if len(veri) > 10 * 1024 * 1024:
         raise HTTPException(413, "Görsel 10 MB'tan büyük olamaz.")
     try:

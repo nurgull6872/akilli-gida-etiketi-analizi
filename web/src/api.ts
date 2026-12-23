@@ -93,18 +93,26 @@ export class OkumaHatasi extends Error {
   }
 }
 
-async function cevapOku<T>(istek: Promise<Response>): Promise<T> {
+// İptal edilen istek (kullanıcı "Vazgeç"e bastı ya da yeni istek gönderdi): hata gösterilmez
+export class IptalHatasi extends Error {}
+
+async function cevapOku<T>(istek: Promise<Response>, sinyal?: AbortSignal): Promise<T> {
   let cevap: Response
   try {
     cevap = await istek
   } catch {
+    if (sinyal?.aborted) {
+      if (sinyal.reason === 'zaman') throw new Error('Cevap çok uzun sürdü. Biraz sonra yeniden dene.')
+      throw new IptalHatasi('İptal edildi')
+    }
     throw new Error('Servise ulaşılamadı. Bilgisayarda servis çalışıyor mu? (uvicorn gida.servis:app)')
   }
   const veri = await cevap.json().catch(() => null)
   if (!cevap.ok) {
     const d = veri?.detail
     if (d && typeof d === 'object' && typeof d.mesaj === 'string') throw new OkumaHatasi(d.mesaj, d.ocr_metni ?? '')
-    const detay = typeof d === 'string' ? d : null
+    // FastAPI doğrulama hatası liste olarak gelebilir ([{msg, loc}]); ayrıntısı kullanıcıya anlamsız
+    const detay = typeof d === 'string' ? d : Array.isArray(d) ? 'Girilen bilgi geçersiz; kontrol edip yeniden dene.' : null
     throw new Error(detay ?? `Bir hata oluştu (${cevap.status}). Biraz sonra yeniden dene.`)
   }
   return veri as T
@@ -112,22 +120,24 @@ async function cevapOku<T>(istek: Promise<Response>): Promise<T> {
 
 export const api = {
   saglik: () => cevapOku<Saglik>(fetch('/saglik')),
-  urun: (barkod: string, llm: boolean) =>
-    cevapOku<Analiz>(fetch(`/urun/${encodeURIComponent(barkod)}?llm=${llm}`)),
+  urun: (barkod: string, llm: boolean, sinyal?: AbortSignal) =>
+    cevapOku<Analiz>(fetch(`/urun/${encodeURIComponent(barkod)}?llm=${llm}`, { signal: sinyal }), sinyal),
   ara: (q: string, sinyal?: AbortSignal) =>
-    cevapOku<AramaSonucu[]>(fetch(`/ara?q=${encodeURIComponent(q)}`, { signal: sinyal })),
-  metin: (icindekiler: string, llm: boolean) =>
+    cevapOku<AramaSonucu[]>(fetch(`/ara?q=${encodeURIComponent(q)}`, { signal: sinyal }), sinyal),
+  metin: (icindekiler: string, llm: boolean, sinyal?: AbortSignal) =>
     cevapOku<Analiz>(
       fetch('/analiz', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ icindekiler, llm }),
+        signal: sinyal,
       }),
+      sinyal,
     ),
-  foto: (dosya: File, llm: boolean) => {
+  foto: (dosya: File, llm: boolean, sinyal?: AbortSignal) => {
     const veri = new FormData()
     veri.append('dosya', dosya)
-    return cevapOku<Analiz>(fetch(`/ocr?llm=${llm}`, { method: 'POST', body: veri }))
+    return cevapOku<Analiz>(fetch(`/ocr?llm=${llm}`, { method: 'POST', body: veri, signal: sinyal }), sinyal)
   },
 }
 

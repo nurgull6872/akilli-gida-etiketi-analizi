@@ -27,7 +27,7 @@ import re
 from dataclasses import dataclass, field
 from functools import cache
 
-from gida.alerjen import ALERJENLER, alerjenleri_bul
+from gida.alerjen import ALERJENLER, alerjenleri_bul, belirsiz_un, glutensiz_tahil, sadelestir
 from gida.ayarlar import PROJE_KOKU
 from gida.katki import Katki, ana_kod, katkilari_bul
 
@@ -71,6 +71,64 @@ _JELATIN = re.compile(
     r"(?:jelatin|gelatin|gélatin)(?!i[zs]|ier|siz|\s*i[çc]ermez)",
     re.IGNORECASE,
 )
+
+# Alerjen ya da katkı olmayan hayvansal içerikler (sadeleştirilmiş metinde aranır). Fransızca
+# "et" (ve) yüzünden tek başına "et" aranmaz; "bal kabağı", "balık", "balsamik" bal değildir;
+# "vegan / bitkisel tavuk", "tavuk aroması" (aroma vericinin kaynağı belli değil) sayılmaz.
+_HAYVANSAL_ICERIK = [
+    (
+        "et",
+        r"(?<!vegan )(?<!bitkisel )\b(?:(?:dana|sigir|kuzu|koyun|keci|hindi|tavuk|pilic|domuz|at) )?eti\b(?! ?aroma)",
+    ),
+    ("et", r"\bet (?:suyu|ozu|parca\w*|bulyon\w*)\b"),
+    ("et", r"(?<!vegan )(?<!bitkisel )\b(?:kiyma\w*|sucuk\w*|pastirma\w*|kavurma\w*)"),
+    (
+        "et",
+        r"(?<!vegan )(?<!plant based )\b(?:chicken|beef|pork|lamb|turkey meat|meat|bacon|ham)\b(?! ?(?:flavou?r|aroma|substitute|free))",
+    ),
+    ("et", r"\b(?:viande|poulet|boeuf|porc|fleisch|huhn|rind|schwein\w*|speck)\b(?! ?aroma)"),
+    ("tavuk", r"(?<!vegan )(?<!bitkisel )\btavuk\b(?! ?(?:aroma|cesni|lezzet))"),
+    (
+        "hayvansal yağ",
+        r"\b(?:hayvansal yag\w*|ic yag\w*|kuyruk yag\w*|domuz yag\w*|animal fat|lard|tallow|saindoux|schmalz)\b",
+    ),
+    ("bal", r"(?<!bal )\b(?:bal|honey|miel|honig)\b(?! ?(?:kabag\w*|mumu|aroma\w*|flavou?r))"),
+    ("arı ürünü", r"\b(?:ari sutu|propolis|royal jelly)\b"),
+    ("kolajen", r"\b(?:kolajen|kollajen|collagen\w*|kollagen\w*)"),
+    ("kemik suyu", r"\b(?:kemik suyu|bone broth)\b"),
+]
+_HAYVANSAL_ICERIK_RE = [(ad, re.compile(k)) for ad, k in _HAYVANSAL_ICERIK]
+
+# Katkının kaynağı yazılmışsa ("E471 (bitkisel)", "ayçiçek lesitini", "émulsifiant végétal")
+# vegan durumu "kaynağa bağlı" değildir
+_BITKISEL_KAYNAK = re.compile(
+    r"\b(?:bitkisel|vegetable|vegetal\w*|pflanzlich\w*|plant|aycicek\w*|soya|soy|sunflower|"
+    r"palm\w*|kanola|kolza|rapeseed|colza|tournesol|misir|corn|vegan)\b"
+)
+_HAYVANSAL_KAYNAK = re.compile(
+    r"\b(?:hayvansal|animal|tierisch\w*|sigir|domuz|pork|beef|yumurta|egg)\b"
+)
+
+
+def icerik_metni_mi(metin) -> bool:
+    """İçindekiler metni olarak değerlendirilebilir mi? En az iki harfli bir sözcük olmalı.
+
+    E-kodu da yeter ("E102, E441"). ".", "a", "12345" ya da barkod numarası içindekiler
+    değildir; bunlar için "alerjen yok"
+    demek yanlış güven verir.
+    """
+    return isinstance(metin, str) and bool(
+        re.search(r"[^\W\d_]{2,}", metin) or re.search(r"\b[eE] ?-?\d{3,4}", metin)
+    )
+
+
+def _kucuk(metin: str) -> str:
+    """Türkçe küçük harf: "PEYNİR" → "peynir" (str.lower "peyni̇r" yapar)."""
+    return metin.replace("İ", "i").replace("I", "ı").lower()
+
+
+_YABANCI_HARF = re.compile(r"[äßéèêàâëïîôœûùÿñwqx]")
+
 
 _NUTRISCORE = {
     "a": "besin kalitesi en yüksek grupta",
@@ -144,15 +202,31 @@ def _liste(ogeler: list[str]) -> str:
 
 def _katki_adi(k: Katki) -> str:
     ad = k.ad if k.ad.upper() != k.kod.upper() else ""
-    ad = ad[:1].lower() + ad[1:]
+    ad = _kucuk(ad[:1]) + ad[1:]
     return f"{ad} ({k.kod})" if ad else k.kod
 
 
 def _alerjen_adi(alerjen: str, ifade: str | None) -> str:
-    """'süt' ya da metindeki ifade farklıysa 'gluten (buğday unu)'."""
+    """'süt' ya da metindeki ifade farklıysa 'gluten (buğday unu)'.
+
+    Yabancı dildeki ifade ("Eiweiß", "milk") parantezde gösterilmez: Türkçe açıklamaya bir
+    şey katmaz.
+    """
     ad = _ALERJEN_KISA[alerjen]
-    ifade = (ifade or "").strip().lower()
-    return f"{ad} ({ifade})" if ifade and ifade != ad else ad
+    ifade = _kucuk((ifade or "").strip())
+    if not ifade or ifade == ad or _YABANCI_HARF.search(ifade) or not _turkce_mi(ifade):
+        return ad
+    return f"{ad} ({ifade})"
+
+
+def _turkce_mi(ifade: str) -> bool:
+    """Türkçe harf içeriyor ya da Türkçe alerjen sözcüklerinden biri mi?"""
+    if re.search(r"[çğıöşü]", ifade):
+        return True
+    return bool(re.search(r"\b(?:un|unu|yulaf|arpa|cavdar|kepek|irmik|bulgur|peynir\w*|krema|kaymak|"
+                          r"yumurta\w*|balik\w*|karides|midye|kalamar|soya|susam|badem|ceviz|kaju|"
+                          r"kereviz|hardal|tereyag\w*|yogurt\w*|gluten|laktoz|kazein|peynir alti suyu)\b",
+                          sadelestir(ifade)))  # fmt: skip
 
 
 def _bas_harf(metin: str) -> str:
@@ -160,7 +234,8 @@ def _bas_harf(metin: str) -> str:
 
 
 def _ondalik(sayi: float) -> str:
-    return f"{round(sayi, 1):g}".replace(".", ",")
+    """1'den küçük değerler iki basamak (0,03 g "0 g" görünmesin), diğerleri bir basamak."""
+    return f"{round(sayi, 2 if sayi < 1 else 1):g}".replace(".", ",")
 
 
 def _sayi(deger) -> float | None:
@@ -182,6 +257,21 @@ def _besin_maddeleri(besin: dict | None) -> list[str]:
     return maddeler
 
 
+def _kaynak_yazili(k: Katki, icindekiler: str) -> bool:
+    """Katkının bitkisel kaynağı metinde yazılı mı? ("E471 (bitkisel)", "ayçiçek lesitini")
+
+    Katkının metindeki ifadesinin hemen öncesine ve sonrasına (aynı öğe içinde) bakılır.
+    """
+    sade, ifade = sadelestir(icindekiler), sadelestir(k.ifade)
+    i = sade.find(ifade)
+    if i < 0:
+        return False
+    once = re.split(r"[,;]", sade[max(0, i - 30) : i])[-1]
+    sonra = re.split(r"[,;]", sade[i + len(ifade) : i + len(ifade) + 30])[0]
+    pencere = once + " " + ifade + " " + sonra
+    return bool(_BITKISEL_KAYNAK.search(pencere)) and not _HAYVANSAL_KAYNAK.search(pencere)
+
+
 def aciklama_olustur(
     icindekiler: str | None,
     nutriscore: str | None = None,
@@ -193,8 +283,12 @@ def aciklama_olustur(
     `besin` anahtarları Open Food Facts sütun adlarıdır: fat_100g, saturated_fat_100g,
     sugars_100g, salt_100g.
     """
-    metin_var = isinstance(icindekiler, str) and bool(icindekiler.strip())
+    metin_var = icerik_metni_mi(icindekiler)
+    if not metin_var:
+        icindekiler = None
+    sade = sadelestir(icindekiler) if metin_var else ""
     alerjen = alerjenleri_bul(icindekiler)
+    un_belirsiz = metin_var and "gluten" not in alerjen.icerir and belirsiz_un(icindekiler)
     katkilar = katkilari_bul(icindekiler)
     riskler = _riskler()
 
@@ -209,6 +303,8 @@ def aciklama_olustur(
     if alerjen.icerebilir:
         parcalar = [_ALERJEN_KISA[a] for a in alerjen.icerebilir]
         alerjen_maddeleri.append("Eser miktarda içerebilir: " + _liste(parcalar))
+    if un_belirsiz:
+        alerjen_maddeleri.append("Cinsi yazılmamış un var; buğday, arpa ya da çavdar unuysa gluten içerir.")  # fmt: skip
     if metin_var and not alerjen_maddeleri:
         alerjen_maddeleri.append("İçindekiler metninde yasal olarak bildirilmesi zorunlu 14 alerjenden hiçbiri bulunmadı.")  # fmt: skip
 
@@ -218,7 +314,17 @@ def aciklama_olustur(
         uygunluk.append("Gluten içerdiği için glutensiz beslenenlere uygun değil.")
     elif "gluten" in alerjen.icerebilir:
         uygunluk.append("Gluten bulaşma riski var; çölyak hastaları için uygun olmayabilir.")
+    elif un_belirsiz:
+        uygunluk.append("Unun cinsi yazılmadığı için glutensiz beslenenlere uygun olup olmadığı anlaşılamıyor.")  # fmt: skip
+    if "gluten" not in alerjen.icerir and glutensiz_tahil(icindekiler):
+        uygunluk.append(
+            "Glutensiz olarak belirtilmiş tahıl (yulaf ya da buğday nişastası) içeriyor; çölyak "
+            "hastalarının çoğu için uygundur, yulafa duyarlı olanlar dikkat etmeli."
+        )
     hayvansal = [ad for a, ad in _HAYVANSAL.items() if a in alerjen.icerir]
+    for ad, kalip in _HAYVANSAL_ICERIK_RE:
+        if ad not in hayvansal and kalip.search(sade):
+            hayvansal.append(ad)
     hayvansal += [_katki_adi(k) for k in katkilar if (_bilgi(k) or {}).get("vegan") == "değil"]
     if metin_var and _JELATIN.search(icindekiler):
         hayvansal.append("jelatin")
@@ -226,7 +332,8 @@ def aciklama_olustur(
         uygunluk.append(_bas_harf(f"{_liste(hayvansal)} içerdiği için vegan değil."))
     else:
         belirsiz = [_katki_adi(k) for k in katkilar
-                    if (_bilgi(k) or {}).get("vegan") == "kaynağa bağlı"]  # fmt: skip
+                    if (_bilgi(k) or {}).get("vegan") == "kaynağa bağlı"
+                    and not _kaynak_yazili(k, icindekiler)]  # fmt: skip
         if belirsiz:
             uygunluk.append(
                 _bas_harf(
@@ -274,6 +381,8 @@ def aciklama_olustur(
         parcalar = []
         if alerjen.icerir:
             parcalar.append(_liste([_ALERJEN_KISA[a] for a in alerjen.icerir]) + " içeriyor")
+        elif un_belirsiz:
+            parcalar.append("cinsi yazılmamış un içeriyor, gluten içerip içermediği belli değil")
         else:
             parcalar.append("bildirimi zorunlu alerjen içermiyor görünüyor")
         parcalar.append(

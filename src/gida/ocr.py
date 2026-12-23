@@ -110,16 +110,47 @@ def ocr_hazir() -> str | None:
     return _motor()
 
 
+# Açılmadan önce boyutu denetlenir: küçük bir dosya çok büyük bir görsele açılabilir
+# (sıkıştırma bombası). 50 megapiksel telefon fotoğraflarına yeter.
+EN_FAZLA_PIKSEL = 50_000_000
+
+
 def _gorsel(kaynak):
     from PIL import Image, ImageOps, UnidentifiedImageError
 
+    try:  # HEIC/HEIF (iPhone): pillow-heif kuruluysa açılır
+        from pillow_heif import register_heif_opener
+
+        register_heif_opener()
+    except ImportError:
+        pass
     try:
-        if isinstance(kaynak, (str, Path)):
-            gorsel = Image.open(kaynak)
-        else:
-            gorsel = Image.open(io.BytesIO(kaynak))
-        return ImageOps.exif_transpose(gorsel).convert("RGB")
-    except (UnidentifiedImageError, OSError) as e:
+        gorsel = Image.open(kaynak if isinstance(kaynak, (str, Path)) else io.BytesIO(kaynak))
+        if gorsel.width * gorsel.height > EN_FAZLA_PIKSEL:
+            raise ValueError("Görsel çok büyük; daha küçük bir fotoğraf yükle.")
+        gorsel = ImageOps.exif_transpose(gorsel)
+        if gorsel.mode in ("RGBA", "LA", "PA") or "transparency" in gorsel.info:
+            # Saydam PNG: saydam kısımlar siyah olmasın, beyaz zemine yerleştirilir
+            gorsel = gorsel.convert("RGBA")
+            zemin = Image.new("RGB", gorsel.size, "white")
+            zemin.paste(gorsel, mask=gorsel.getchannel("A"))
+            return zemin
+        return gorsel.convert("RGB")
+    except Image.DecompressionBombError as e:
+        raise ValueError("Görsel çok büyük; daha küçük bir fotoğraf yükle.") from e
+    except UnidentifiedImageError as e:
+        if not isinstance(kaynak, (str, Path)) and kaynak[4:12] in (
+            b"ftypheic",
+            b"ftypheix",
+            b"ftypmif1",
+            b"ftyphevc",
+        ):
+            raise ValueError(
+                "HEIC biçimindeki fotoğraf açılamadı. Telefonda JPEG olarak kaydet ya da ekran "
+                "görüntüsü yükle."
+            ) from e
+        raise ValueError("Dosya bir görsel olarak açılamadı.") from e
+    except OSError as e:
         raise ValueError("Dosya bir görsel olarak açılamadı.") from e
 
 

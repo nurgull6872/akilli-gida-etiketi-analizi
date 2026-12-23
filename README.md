@@ -149,8 +149,10 @@ Keşifsel analiz, alerjen etiketiyle model eğitmenin mümkün olmadığını g�
 
 | | Kesinlik | Duyarlılık | F1 |
 |---|---|---|---|
-| İçerir | 0,91 | 1,00 | **0,95** |
-| İçerebilir | 0,95 | 0,95 | **0,95** |
+| İçerir | 0,92 | 1,00 | **0,96** |
+| İçerebilir | 0,97 | 0,95 | **0,96** |
+
+Web arayüzünün denenmesinde bulunan hatalar düzeltildikten sonra (noktasız "içerebilir" cümlesinin içindekiler listesini de uyarıya çevirmesi, Almanca "Kann … enthalten", sülfit karamelin sülfit sayılması, glutensiz yulaf, eksik balık ve kuruyemiş adları) test kümesi 0,95 / 0,95'ten bu değerlere çıktı; geliştirme kümesi değişmedi.
 
 Hatalar çoğunlukla fazladan bulunan alerjenler: OCR ile bozulmuş kelimeler ("maltodet" gluten sanıldı) ve tatlandırıcı "Maltitsirup". 50 ürün küçük bir küme; sonuçlar birkaç puan oynayabilir.
 
@@ -184,8 +186,10 @@ Ayrıntılar ve etiketleme kılavuzu: `notebooks/05_alerjen_cikarimi.ipynb`.
 | Ölçüt | Türkiye | Avrupa |
 |---|---|---|
 | Open Food Facts ile uyum, mikro F1 (Türkiye ürünlerinin hepsi + Avrupa havuzunun ilk 50 bin ürünü) | 0,81 | 0,89 |
-| Elle etiketlenmiş geliştirme kümesi (50 ürün, kurallar buna göre düzeltildi), mikro F1 | 0,96 | |
-| Elle etiketlenmiş test kümesi (50 ürün, asıl ölçüt), mikro F1 | **0,98** (kesinlik 0,97, duyarlılık 0,98) | |
+| Elle etiketlenmiş geliştirme kümesi (50 ürün, kurallar buna göre düzeltildi), mikro F1 | 0,97 | |
+| Elle etiketlenmiş test kümesi (50 ürün, asıl ölçüt), mikro F1 | **0,99** (kesinlik 0,99, duyarlılık 0,98) | |
+
+Çapraz bulaşma uyarısındaki adlar ("kükürt dioksit içerebilir"), vitamin listesindeki adlar ("vitaminler (riboflavin)") ve tek başına "Fettsäuren", "Lactate" katkı sayılmıyor; bu düzeltmelerle test kümesi 0,98'den 0,99'a çıktı.
 
 - Türkiye'de Open Food Facts ile uyumun düşük olmasının nedeni çoğunlukla Open Food Facts etiketlerinin eksikliği: metinde yazan lesitin, renklendirici gibi katkılar işaretlenmemiş.
 - Elle etiketlerde yalnızca sınıf adıyla yazılanlar ("renklendirici", "kabartıcılar") belli bir katkıyı göstermediği için sayılmıyor.

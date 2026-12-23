@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle,
   ArrowLeft,
@@ -19,7 +19,7 @@ import {
 import { sayi, tr, type Analiz, type BesinDuzeyi, type Harf, type Katki, type Vurgu } from './api'
 
 export default function Sonuc({ r, geri }: { r: Analiz; geri: () => void }) {
-  const ad = r.urun_adi ?? (r.ocr_metni ? 'Fotoğraftaki ürün' : 'Yapıştırılan içindekiler')
+  const ad = r.urun_adi ?? (r.barkod ? 'Adı kayıtlı olmayan ürün' : r.ocr_metni ? 'Fotoğraftaki ürün' : 'Yapıştırılan içindekiler')
   return (
     <article className="sonuc" aria-label={`${ad} analizi`}>
       <header className="sonuc-ust">
@@ -34,7 +34,7 @@ export default function Sonuc({ r, geri }: { r: Analiz; geri: () => void }) {
       <NutriScoreSeridi ns={r.nutriscore} />
       {r.besin_duzeyleri.length > 0 && <Besinler duzeyler={r.besin_duzeyleri} />}
       {r.icindekiler && <Icindekiler metin={r.icindekiler} vurgular={r.vurgular} secildi={r.icindekiler_kaynagi === 'model'} />}
-      <Katkilar katkilar={r.katkilar} />
+      <Katkilar katkilar={r.katkilar} metinVar={!!r.icindekiler} />
       <Aciklama r={r} />
       <NasilBulundu r={r} />
       <p className="uyari-not">
@@ -47,6 +47,11 @@ export default function Sonuc({ r, geri }: { r: Analiz; geri: () => void }) {
 
 function UrunKarti({ r, ad }: { r: Analiz; ad: string }) {
   const [bozuk, setBozuk] = useState(false)
+  // Yeni sonuç gelince odak başlığa taşınır (klavye ve ekran okuyucu kullanıcıları için)
+  const baslik = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    baslik.current?.focus({ preventScroll: true })
+  }, [r])
   const kaynak =
     r.urun_kaynagi === 'yerel'
       ? 'Proje veri kümesi'
@@ -67,7 +72,7 @@ function UrunKarti({ r, ad }: { r: Analiz; ad: string }) {
           </div>
         )}
       </div>
-      <h2>{ad}</h2>
+      <h2 ref={baslik} tabIndex={-1}>{ad}</h2>
       <ul className="hap-liste" aria-label="Ürün bilgisi">
         {r.marka && <li>{r.marka.split(',')[0]}</li>}
         {r.barkod && <li>{r.barkod}</li>}
@@ -85,7 +90,15 @@ function Uygunluk({ r }: { r: Analiz }) {
   return (
     <section className="kart" aria-labelledby="uygunluk-baslik">
       <h3 id="uygunluk-baslik">Alerjenler ve uygunluk</h3>
-      {icerir.length === 0 && icerebilir.length === 0 ? (
+      {!r.icindekiler ? (
+        <p className="bos-durum belirsiz">
+          <Info size={18} aria-hidden="true" />
+          <span>
+            Bu ürünün içindekiler bilgisi yok; alerjenler değerlendirilemedi.
+            <small>Etiketin içindekiler kısmının fotoğrafını yükleyerek ya da metnini yapıştırarak deneyebilirsin.</small>
+          </span>
+        </p>
+      ) : icerir.length === 0 && icerebilir.length === 0 ? (
         <p className="bos-durum">
           <CircleCheck size={18} aria-hidden="true" />
           <span>
@@ -212,7 +225,7 @@ function Halka({ b }: { b: BesinDuzeyi }) {
   return (
     <svg className={`halka halka-${b.duzey === 'düşük' ? 'dusuk' : b.duzey === 'yüksek' ? 'yuksek' : 'orta'}`} viewBox="0 0 64 64" role="img" aria-label={`${BESIN_AD[b.anahtar] ?? b.ad}: 100 gramda ${sayi(b.deger)} gram, ${b.duzey}`}>
       <circle cx="32" cy="32" r={r} className="halka-zemin" />
-      <circle
+      {oran > 0 && <circle
         cx="32"
         cy="32"
         r={r}
@@ -220,7 +233,7 @@ function Halka({ b }: { b: BesinDuzeyi }) {
         strokeDasharray={`${cevre * oran} ${cevre}`}
         style={{ ['--cevre' as string]: `${cevre}` }}
         transform="rotate(-90 32 32)"
-      />
+      />}
       <text x="32" y="36" textAnchor="middle">
         {sayi(b.deger)}g
       </text>
@@ -228,44 +241,75 @@ function Halka({ b }: { b: BesinDuzeyi }) {
   )
 }
 
-/* İçindekiler: üst düzey virgüllere göre parçalara ayrılır (parantez içi bölünmez); kuralların
-   bulduğu ifadeler parçanın içinde vurgulanır */
+/* Türkçe küçük harf; uzunluk korunur ("İ" → "i"), bu yüzden konumlar özgün metinde de geçerli */
+const kucuk = (m: string) => m.toLocaleLowerCase('tr')
+
+// "İçindekiler:" / "İÇİNDEKİLER:" / "TR Ürün - İçindekiler:" başlığı (metnin başında)
+const BASLIK = /^.{0,120}?[iı]?[çc][iı]ndek[iı]ler\s*[:.]\s*/su
+// Çok dilli etikette Türkçe listeden sonra gelen başka dildeki liste kesilir
+const BASKA_DIL = /\b(?:ingredients?|zutaten|ingrédients|ingredienti|ingredientes|ingrediënten|składniki|состав)\s*:/iu
+
+/* İçindekiler: üst düzey virgüllere göre parçalara ayrılır (parantez içi ve "%0,9" gibi ondalık
+   virgüller bölünmez); kuralların bulduğu ifadeler parçanın içinde vurgulanır */
 function parcala(metin: string): string[] {
-  const temiz = metin.replace(/^.*?i̇?[çc]i̇?ndeki̇?ler\s*[:.]\s*/i, '').replace(/^(ingredients?|zutaten)\s*:\s*/i, '')
+  let temiz = metin
+  const baslik = BASLIK.exec(kucuk(temiz))
+  if (baslik) temiz = temiz.slice(baslik[0].length)
+  else temiz = temiz.replace(/^(ingredients?|zutaten)\s*:\s*/i, '')
+  const baska = BASKA_DIL.exec(temiz)
+  if (baska && baska.index > 20) temiz = temiz.slice(0, baska.index)
+  const ondalik = (i: number) => /\d/.test(temiz[i - 1] ?? '') && /\d/.test(temiz[i + 1] ?? '')
   const parcalar: string[] = []
   let derinlik = 0
   let parca = ''
-  for (const c of temiz) {
+  ;[...temiz].forEach((c, i) => {
     if ('([{'.includes(c)) derinlik++
     if (')]}'.includes(c)) derinlik = Math.max(0, derinlik - 1)
-    if ((c === ',' || c === ';') && derinlik === 0) {
+    if ((c === ';' || (c === ',' && !ondalik(i))) && derinlik === 0) {
       if (parca.trim()) parcalar.push(parca.trim())
       parca = ''
     } else parca += c
-  }
+  })
   if (parca.trim()) parcalar.push(parca.trim().replace(/\.$/, ''))
   // Parantezleri dengesiz (çoğu zaman OCR'dan gelen) metinlerde parçalar paragrafa dönüşür:
-  // uzun parçalar her virgülde ve cümle sonunda yeniden bölünür
+  // uzun parçalar her virgülde (ondalık hariç) ve cümle sonunda yeniden bölünür
   return parcalar.flatMap((p) =>
     p.length <= 90
       ? [p]
-      : p.split(/[,;]|\.\s+/).map((x) => x.trim().replace(/\.$/, '')).filter((x) => x.length > 1),
+      : p.split(/(?<!\d),|,(?!\d)|;|\.\s+/).map((x) => x.trim().replace(/\.$/, '')).filter((x) => x.length > 1),
   )
+}
+
+function vurgula(p: string, desen: RegExp | null, tur: Map<string, Vurgu['tur']>) {
+  const bolum: { metin: string; tur?: Vurgu['tur'] }[] = []
+  if (!desen) return [{ metin: p }]
+  const alt = kucuk(p)
+  let son = 0
+  for (const m of alt.matchAll(desen)) {
+    const i = m.index ?? 0
+    if (i > son) bolum.push({ metin: p.slice(son, i) })
+    bolum.push({ metin: p.slice(i, i + m[0].length), tur: tur.get(m[0]) })
+    son = i + m[0].length
+  }
+  if (son < p.length) bolum.push({ metin: p.slice(son) })
+  return bolum
 }
 
 function Icindekiler({ metin, vurgular, secildi }: { metin: string; vurgular: Vurgu[]; secildi: boolean }) {
   const [hepsi, setHepsi] = useState(false)
+  const kart = useRef<HTMLElement>(null)
   const parcalar = useMemo(() => parcala(metin), [metin])
+  // Eşleştirme Türkçe küçük harfle yapılır ("İ"/"I" JavaScript'in i bayrağında "i"/"ı" ile eşleşmez)
   const desen = useMemo(() => {
-    const ifadeler = [...new Set(vurgular.map((v) => v.ifade).filter((i) => i && i.length > 1))]
+    const ifadeler = [...new Set(vurgular.map((v) => kucuk(v.ifade)).filter((i) => i && i.length > 1))]
       .sort((a, b) => b.length - a.length)
       .map((i) => i.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-    return ifadeler.length ? new RegExp(`(${ifadeler.join('|')})`, 'giu') : null
+    return ifadeler.length ? new RegExp(ifadeler.join('|'), 'gu') : null
   }, [vurgular])
   const tur = useMemo(() => {
     const m = new Map<string, Vurgu['tur']>()
     for (const v of vurgular) {
-      const k = v.ifade.toLocaleLowerCase('tr')
+      const k = kucuk(v.ifade)
       if (m.get(k) !== 'alerjen') m.set(k, v.tur)
     }
     return m
@@ -273,7 +317,7 @@ function Icindekiler({ metin, vurgular, secildi }: { metin: string; vurgular: Vu
   const gosterilen = hepsi ? parcalar : parcalar.slice(0, 18)
 
   return (
-    <section className="kart" aria-labelledby="icindekiler-baslik">
+    <section className="kart" aria-labelledby="icindekiler-baslik" ref={kart}>
       <div className="kart-baslik">
         <h3 id="icindekiler-baslik">İçindekiler</h3>
         <span className="lejant">
@@ -288,26 +332,17 @@ function Icindekiler({ metin, vurgular, secildi }: { metin: string; vurgular: Vu
       )}
       <ul className="icerik-hap">
         {gosterilen.map((p, i) => {
-          const bolum = desen ? p.split(desen) : [p]
-          const turler = bolum.filter((_, j) => j % 2 === 1).map((b) => tur.get(b.toLocaleLowerCase('tr')))
-          const sinif = turler.includes('alerjen') ? 'alerjen' : turler.includes('katki') ? 'katki' : ''
+          const bolum = vurgula(p, desen, tur)
+          const sinif = bolum.some((b) => b.tur === 'alerjen') ? 'alerjen' : bolum.some((b) => b.tur === 'katki') ? 'katki' : ''
           return (
             <li key={i} className={sinif}>
-              {bolum.map((b, j) =>
-                j % 2 === 1 ? (
-                  <mark key={j} className={tur.get(b.toLocaleLowerCase('tr')) ?? ''}>
-                    {b}
-                  </mark>
-                ) : (
-                  b
-                ),
-              )}
+              {bolum.map((b, j) => (b.tur ? <mark key={j} className={b.tur}>{b.metin}</mark> : b.metin))}
             </li>
           )
         })}
       </ul>
       {parcalar.length > 18 && (
-        <button type="button" className="metin-dugme" onClick={() => setHepsi(!hepsi)} aria-expanded={hepsi}>
+        <button type="button" className="metin-dugme" onClick={() => { if (hepsi) kart.current?.scrollIntoView({ block: 'start' }); setHepsi(!hepsi) }} aria-expanded={hepsi}>
           <ChevronDown size={16} aria-hidden="true" className={hepsi ? 'ters' : ''} />
           {hepsi ? 'Daha az göster' : `Tümünü göster (${parcalar.length})`}
         </button>
@@ -316,16 +351,22 @@ function Icindekiler({ metin, vurgular, secildi }: { metin: string; vurgular: Vu
   )
 }
 
-function Katkilar({ katkilar }: { katkilar: Katki[] }) {
+function Katkilar({ katkilar, metinVar }: { katkilar: Katki[]; metinVar: boolean }) {
   const [hepsi, setHepsi] = useState(false)
+  const kart = useRef<HTMLElement>(null)
   const gosterilen = hepsi ? katkilar : katkilar.slice(0, 5)
   return (
-    <section className="kart" aria-labelledby="katki-baslik">
+    <section className="kart" aria-labelledby="katki-baslik" ref={kart}>
       <div className="kart-baslik">
         <h3 id="katki-baslik">Katkı maddeleri</h3>
-        <span className="ikincil">{katkilar.length === 0 ? 'bulunmadı' : `${katkilar.length} adet`}</span>
+        <span className="ikincil">{!metinVar ? 'değerlendirilemedi' : katkilar.length === 0 ? 'bulunmadı' : `${katkilar.length} adet`}</span>
       </div>
-      {katkilar.length === 0 ? (
+      {!metinVar ? (
+        <p className="bos-durum belirsiz">
+          <Info size={18} aria-hidden="true" />
+          <span>İçindekiler bilgisi olmadığı için katkı maddeleri değerlendirilemedi.</span>
+        </p>
+      ) : katkilar.length === 0 ? (
         <p className="bos-durum">
           <CircleCheck size={18} aria-hidden="true" />
           <span>İçindekiler metninde E kodlu katkı maddesi bulunmadı.</span>
@@ -354,7 +395,7 @@ function Katkilar({ katkilar }: { katkilar: Katki[] }) {
         </ul>
       )}
       {katkilar.length > 5 && (
-        <button type="button" className="metin-dugme" onClick={() => setHepsi(!hepsi)} aria-expanded={hepsi}>
+        <button type="button" className="metin-dugme" onClick={() => { if (hepsi) kart.current?.scrollIntoView({ block: 'start' }); setHepsi(!hepsi) }} aria-expanded={hepsi}>
           <ChevronDown size={16} aria-hidden="true" className={hepsi ? 'ters' : ''} />
           {hepsi ? 'Daha az göster' : `${katkilar.length - 5} katkı daha`}
         </button>
@@ -365,7 +406,8 @@ function Katkilar({ katkilar }: { katkilar: Katki[] }) {
 
 function Aciklama({ r }: { r: Analiz }) {
   const a = r.aciklama
-  const bolumler = Object.entries(a.bolumler).filter(([b]) => !b.startsWith('Katkı'))
+  const bolumler = Object.entries(a.bolumler).filter(([b, m]) => !b.startsWith('Katkı') && m.length > 0)
+  if (bolumler.length === 0 && !a.sablona_donus_sebebi) return null
   return (
     <section className="kart aciklama" aria-labelledby="aciklama-baslik">
       <div className="kart-baslik">
